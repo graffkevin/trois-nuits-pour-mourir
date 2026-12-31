@@ -198,6 +198,7 @@ const SCENES = [
     notes: { min: '15 min', but: 'Premier combat, il sert de tutoriel.', faire: [
       'Chaque héros agit une fois : clique un ennemi, puis « Attaquer ». Deux dés pour toucher, un dé pour les dégâts.',
       'Puis c’est le tour des ennemis : le joueur visé lance deux dés pour esquiver. Toi, tu ne lances jamais rien.',
+      'Les ennemis râlent dans des bulles, une par tour. Lis-les avec une voix idiote, en restant très sérieux.',
       'Demande « à quoi ça ressemble ? » à chaque joueur qui achève un ennemi.',
       'Un héros à zéro est à terre. Il peut dépenser un point de Destin pour se relever.'],
       coince: 'Si ça traîne, fais tomber une armoire sur le dernier squelette et clique « Terminer le combat ».' } },
@@ -256,6 +257,7 @@ const SCENES = [
     notes: { min: '5 min', but: 'Couper net, sur l’image du désert.', faire: [
       'Demande : « Qui passe le premier ? » Attends la réponse, puis dis « On s’arrête là. »',
       'Anselm part avec eux. C’est important : Krohl va l’enlever à la session suivante.',
+      'Un dernier appui sur → affiche le palmarès de la soirée. Lis-le comme une remise de médailles.',
       'Demande à chacun son moment préféré. C’est le meilleur moyen de préparer la suite.',
       'La partie se sauvegarde toute seule dans ce navigateur, sur cet ordinateur.'] } },
 
@@ -572,3 +574,39 @@ const VERS = {
   choix: 'Le soleil se lève. Quelque part, très loin, une taverne ouvre.',
   epilogue: 'Dehors, la pluie s’arrête.',
 }
+
+// Double 1 et double 6 : un commentaire au hasard, sans effet de jeu
+const BOURDES = [
+  'Même la chèvre détourne le regard.',
+  'Quelque part, un barde prend des notes. En riant.',
+  'Votre ancien maître vient de sentir une grande tristesse, sans savoir pourquoi.',
+  'Techniquement, vous avez bien touché quelque chose. C’était vous.',
+  'Sigmar vous a vu. Il a demandé à changer de paroisse.',
+  'On en reparlera à votre enterrement. Le prochain.',
+]
+const EXPLOITS = [
+  'Vous faites semblant de l’avoir fait exprès.',
+  'Un silence admiratif. Puis quelqu’un dit : « Refais-le, pour voir. »',
+  'Les dieux regardaient. Ils ont même posé leur verre.',
+  'Dommage, personne ne vous croira à la taverne.',
+]
+
+// Répliques des ennemis, une par tour : [ennemi, texte]
+const REPLIQUES = {
+  squelettes: [[2, 'Quatre mille ans de garde, et c’est tombé sur mon jour de repos.'], [0, 'On devait surveiller des vases. Des VASES.'], [1, 'Je vise mieux d’habitude. J’avais des yeux.'], [2, 'Je le mettrai dans mon rapport !']],
+  scorpion: [[1, 'Bzzz. (La nuée a l’air de rire.)'], [0, 'KLAK. (C’est du scorpion. Ce n’est pas un compliment.)'], [0, 'KLAK KLAK. (Il insiste.)']],
+  goules: [[1, 'Le grand, en sauce. Le petit, en apéritif.'], [2, 'Tiens-toi droit, on a des invités à dîner !'], [1, 'Des invités À dîner. Elle est bonne, maman.'], [0, 'Moi, je suis plutôt végétarien, en ce moment.']],
+  momies: [[0, 'Pardon. Vraiment. Ce n’est pas personnel.'], [1, 'Le chantier devait durer six mois. SIX MOIS.'], [0, 'Et on n’a jamais été payés.'], [1, 'Attention à la marche. On n’a pas eu le budget.']],
+  boss: [[0, 'Vous êtes virés. Tous les trois.'], [1, 'Chef, on a droit à une pause ?'], [0, 'Savez-vous combien d’années d’études il faut pour faire ça ?'], [2, 'Moi, je remplace juste un collègue.'], [0, 'La tournée, je veux qu’on me la rembourse !']],
+}
+
+// Palmarès de fin de soirée, calculé depuis le journal ; un titre par héros
+const PALMARES = [
+  { t: 'Catastrophe ambulante', d: n => `${n} double${n > 1 ? 's' : ''} 1. Les assurances ne répondent plus.` },
+  { t: 'Bouclier humain', d: n => `A aidé ou protégé ${n} fois. Personne ne l’avait demandé.` },
+  { t: 'Chouchou des dieux', d: n => `${n} double${n > 1 ? 's' : ''} 6. Une enquête est ouverte.` },
+  { t: 'Terreur des cimetières', d: n => `${n} coup${n > 1 ? 's' : ''} au but. Les morts déposent plainte.` },
+  { t: 'Abonné à l’échec', d: n => `${n} raté${n > 1 ? 's' : ''}. La constance est une qualité.` },
+  { t: 'Client préféré', d: n => `${n} achat${n > 1 ? 's' : ''}. Avec l’argent des autres.` },
+]
+const PALMARES_VIDE = { t: 'Figurant émérite', d: 'A survécu, à la surprise générale. Surtout la sienne.' }

@@ -130,6 +130,13 @@ h1{font-size:6.6rem;margin:.4rem 0 2rem}
 .carte{background:var(--voile)}.avecfig .voie,.avecfig .carte{background:rgba(12,9,16,.9)}.avecfig .carte.sel{background:rgba(96,54,14,.95)}.etal{align-items:start}.etal .voir{min-height:21rem}
 .jet:has(.verdict) .mot{max-width:22em;text-wrap:balance}
 .t-heroes{padding-top:1.4rem!important;padding-bottom:1.4rem!important}.t-heroes h1{font-size:4.4rem;margin-bottom:1rem}.t-heroes .blason{width:6.2rem;height:6.2rem;padding:.9rem}.t-heroes .lot{min-height:4.2rem}
+.aparte{font-size:2.6rem;font-style:italic;color:#ffe2a6;max-width:26em;text-shadow:0 0 6px #000}
+.bulle{position:absolute;left:50%;bottom:calc(100% - 3.4rem);translate:-50% 0;width:27rem;z-index:2;quotes:none;background:#f2dfb4;color:#2a170b;font-size:1.95rem;line-height:1.2;font-style:italic;padding:1rem 1.4rem;border-radius:1.4rem;box-shadow:0 .8rem 2.4rem rgba(0,0,0,.6),inset 0 0 2rem rgba(150,90,30,.4);animation:bulle .5s .3s cubic-bezier(.3,1.6,.5,1) both}.bulle::after{content:'';position:absolute;left:calc(50% - 1rem);top:100%;border:1rem solid transparent;border-top:1.5rem solid #e8cf9b;border-bottom:0}
+.entre .bulle{animation-delay:2.2s}@keyframes bulle{from{opacity:0;transform:scale(.3) translateY(4rem)}}.t-fight h1{margin-bottom:7.5rem}.t-fight .gagne h1{margin-bottom:1.6rem}
+.palmares{text-align:center}.palmares .voie{padding:2.4rem;animation:forgeCarte 1s both}.palmares .voie:nth-child(2){animation-delay:.7s}.palmares .voie:nth-child(3){animation-delay:1.4s}.palmares .voie p{font-size:2.2rem;margin-top:.8rem}.palmares .voie strong{font-size:3.8rem;margin-top:.4rem}.palmares .blason{width:12rem;height:12rem;padding:2rem}
+@keyframes forgeCarte{0%{opacity:0;transform:scale(1.5) rotate(-4deg);filter:brightness(4)}60%{opacity:1;transform:scale(.97);filter:none}}
+.ennemi{grid-template-columns:minmax(0,1fr)}.ennemi.chef .fig{width:40rem;height:35rem}.ennemis:has(.chef){margin-top:-3rem}.t-fight:has(.chef) h1{margin-bottom:5.5rem}.t-fight:has(.chef) .ordres{margin-top:1.4rem}.t-fight{padding-top:3rem}
+.palmares .voie>small{display:block}
 /* Fenêtre du MJ et livret : lisibles de près, sans décor */
 .mj,.livret{overflow:auto;height:auto;font-size:17px;background:#17131c}.mj #scene,.mj #jet,.mj #heros,.mj canvas,.mj #fx,.mj #aide,.livret>:not(#mj){display:none}
 .mj{--voile:#241d2b}.mj #mj{padding:18px 24px}.mj h1{font-size:36px;margin:0;text-shadow:none}.mj h3{font-size:17px;color:var(--or);margin:18px 0 6px}
@@ -149,3 +156,4 @@ h1{font-size:6.6rem;margin:.4rem 0 2rem}
 @media (prefers-reduced-motion:reduce){.jolt #scene,.jolt #jet{animation:none}}
 .mj .rang{position:static;display:inline-block;width:26px;height:26px;font-size:18px;line-height:26px;margin-right:8px}.mj .relais .voie{padding-top:10px}.mj .equipe p{font-size:14px}.mj .ic.grand,.mj .vision .carte .ic{width:60px;height:60px}.mj .vision{gap:10px}.mj .vision h1{display:block;font-size:26px}.mj .vision .carte span{font-size:15px}.mj .vision .cartes{grid-template-columns:1fr 1fr}.mj .combo{position:static;font-size:14px}.livret .mvers{color:#1c1512}
 .mj .etal .carte .ic,.mj .tresor .ic,.mj .bourse .ic{width:32px;height:32px}.mj .etal .voir{padding:8px}.mj :is(.etal strong,.tresor strong){font-size:19px}.mj :is(.etal span,.etal em,.comptoir,.bourse,.gain,.tresor small){font-size:14px}.mj .bourse b{font-size:24px}.mj .comptoir,.mj .butin{gap:8px;margin-top:10px}.mj .tresor{flex-wrap:wrap;gap:8px;padding:8px}.mj .etal .qui{padding:0 8px 8px}.mobj{margin-top:4px}
+.mj .aparte{font-size:15px}.mj .palmares .blason{width:44px;height:44px;padding:8px}
