@@ -20,6 +20,17 @@ const CAREERS = [
   { n: 'Barbier-chirurgien', ic: 'scie', s: { F: 1, A: 2, S: 2, P: 0 }, att: 'A', arme: 'Scie à os', dmg: 2, tal: 'Ça va piquer', td: 'Rend 6 Blessures au plus mal en point', k: 'heal' },
 ]
 
+// Vocation : le métier voulu passe au dé. {m} : métier demandé, {n} : métier obtenu
+// Sur un 1, on hérite du métier opposé dans la liste ; `att` renforce la caractéristique d'attaque
+const VOCATIONS = [
+  { d: 'Erreur de guichet. Vous aviez demandé {m}. On vous a formé comme {n}.', e: '+1 Destin', autre: 1, fate: 1 },
+  { d: 'Renvoyé le premier jour. Vous avez gardé l’uniforme, et couru vite.', e: '+1 Adresse', s: { A: 1 } },
+  { d: 'Votre mère raconte partout que vous êtes le meilleur {m} de l’Empire.', e: '+1 Présence', s: { P: 1 } },
+  { d: 'Appris par correspondance. Il manquait les pages 40 à 60.', e: '+1 Savoir', s: { S: 1 } },
+  { d: 'Employé du mois. Vous étiez le seul employé, et vous portiez les caisses.', e: '+1 Force', s: { F: 1 } },
+  { d: 'Un vrai don. Personne ne s’y attendait, vous non plus.', e: '+1 pour attaquer', att: 1 },
+]
+
 const SECRETS = [
   'Je dois 200 couronnes à un homme qui collectionne les doigts.',
   'J’ai laissé mourir quelqu’un que je pouvais sauver.',
@@ -89,9 +100,11 @@ const SCENES = [
       coince: 'Inutile d’en dire plus. Le reste se découvre en jouant.' } },
 
   { id: 'heros', act: 0, type: 'heroes', bg: [2, 0], k: 'Création des personnages', t: 'Qui étiez-vous, avant de mourir ?', p: [],
-    notes: { min: '20 min', but: 'Chaque joueur choisit un peuple et un métier, puis lance quatre fois un dé.', faire: [
+    notes: { min: '20 min', but: 'Chaque joueur choisit un peuple et un métier, puis lance cinq fois un dé.', faire: [
       'Commence par le métier : c’est lui qui donne envie. Les flèches ◂ ▸ font défiler les choix.',
-      'Fais lancer un dé pour chaque case : Blessures, Secret, Objet, Lien. Clique la case, puis tape le chiffre.',
+      'Commence par la Vocation : le dé dit comment ce choix de métier s’est vraiment passé. Ne préviens pas que le 1 change le métier, garde la surprise.',
+      'Changer de métier après coup efface la Vocation : il faut relancer. Accorde-le une fois, en soupirant.',
+      'Un dé pour chaque autre case : Blessures, Secret, Objet, Lien. Clique la case, puis tape le chiffre.',
       'Le Lien relie chacun à son voisin de gauche. Demande aux deux : « Comment c’est arrivé ? » C’est là que le groupe naît.',
       'Demande à chacun : « Comment tu t’appelles, et à quoi on te reconnaît dans une taverne ? »',
       'Les secrets sont connus des joueurs mais pas des autres personnages. Ils resservent en session 3, note ce qu’ils en disent.',

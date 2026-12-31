@@ -128,6 +128,8 @@ h1{font-size:6.6rem;margin:.4rem 0 2rem}
 .butin{display:grid;gap:.8rem;margin-top:1.4rem;justify-items:start}.combat .butin{justify-items:center}.gain{color:var(--or);font-size:2.4rem;animation:braise 1.4s .3s both;text-shadow:0 0 6px #000}.tresor{display:flex;align-items:center;gap:1.4rem;background:var(--voile);border:1px solid var(--or);border-radius:.4rem;padding:.8rem 1.6rem;animation:monte .7s .5s both;box-shadow:0 0 4rem rgba(255,155,47,.35)}.tresor .ic{width:5.4rem;height:5.4rem}.tresor strong{font:400 2.6rem/1 var(--titre);display:block}.tresor small{font-size:1.8rem}
 .heros .sac{flex:none;display:flex;flex-wrap:wrap;gap:.3rem;max-width:14rem;justify-content:end}.sac .ic{width:3.1rem;height:3.1rem;opacity:.85}.sac button{padding:.2rem;line-height:0;border-color:var(--or)}
 .carte{background:var(--voile)}.avecfig .voie,.avecfig .carte{background:rgba(12,9,16,.9)}.avecfig .carte.sel{background:rgba(96,54,14,.95)}.etal{align-items:start}.etal .voir{min-height:21rem}
+.jet:has(.verdict) .mot{max-width:22em;text-wrap:balance}
+.t-heroes{padding-top:1.4rem!important;padding-bottom:1.4rem!important}.t-heroes h1{font-size:4.4rem;margin-bottom:1rem}.t-heroes .blason{width:6.2rem;height:6.2rem;padding:.9rem}.t-heroes .lot{min-height:4.2rem}
 /* Fenêtre du MJ et livret : lisibles de près, sans décor */
 .mj,.livret{overflow:auto;height:auto;font-size:17px;background:#17131c}.mj #scene,.mj #jet,.mj #heros,.mj canvas,.mj #fx,.mj #aide,.livret>:not(#mj){display:none}
 .mj{--voile:#241d2b}.mj #mj{padding:18px 24px}.mj h1{font-size:36px;margin:0;text-shadow:none}.mj h3{font-size:17px;color:var(--or);margin:18px 0 6px}

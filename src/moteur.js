@@ -20,15 +20,18 @@ let S = fresh(), undo = [], lastScene = -1, mjWin = null
 try { const s = JSON.parse(localStorage.getItem(KEY)); if (valid(s)) S = { ...fresh(), ...s } } catch { /* sauvegarde illisible : on repart de zéro */ }
 
 // ── Héros
-const career = h => CAREERS[h.ca], species = h => SPECIES[h.sp]
+const voc = h => VOCATIONS[h.lot.voc - 1] || {}
+const career = h => CAREERS[(h.ca + (voc(h).autre ? 3 : 0)) % CAREERS.length], species = h => SPECIES[h.sp]
 const inv = h => (h.inv || []).map(k => ITEMS[k]).filter(Boolean)
-const stat = (h, k) => career(h).s[k] + (species(h).b[k] || 0) + inv(h).reduce((a, o) => a + (o.s?.[k] || 0), 0)
+const stat = (h, k) => career(h).s[k] + (species(h).b[k] || 0) + (voc(h).s?.[k] || 0) + (voc(h).att && career(h).att === k ? 1 : 0) + inv(h).reduce((a, o) => a + (o.s?.[k] || 0), 0)
 const force = h => career(h).dmg + inv(h).reduce((a, o) => a + (o.dmg || 0), 0)
 const armure = h => inv(h).reduce((a, o) => a + (o.arm || 0), 0)
 const coup = (h, x) => Math.max(1, x.dmg - armure(h))
 const maxHp = h => 12 + (h.lot.hp || 3) + stat(h, 'F')
 const hp = h => Math.max(0, maxHp(h) - h.lost)
-const fate = h => Math.max(0, species(h).fate + h.up - h.spent)
+const fate = h => Math.max(0, species(h).fate + (voc(h).fate || 0) + h.up - h.spent)
+const petit = t => t[0].toLowerCase() + t.slice(1)
+const vocation = (h, n) => { const v = VOCATIONS[n - 1]; return `${v.d.replace('{m}', petit(CAREERS[h.ca].n)).replace('{n}', petit(CAREERS[(h.ca + 3) % CAREERS.length].n))} ${v.e}` }
 const lien = (i, n) => LINKS[n - 1].replaceAll('{x}', nom(S.heroes[(+i + 1) % 3]))
 const nom = h => h.name.trim() || career(h).n
 const hurt = (h, n) => { h.lost = Math.min(maxHp(h), Math.max(0, h.lost + n)) }
@@ -137,8 +140,8 @@ const ACT = {
   reset: () => { S = fresh(); lastScene = -1 },
   name: (i, v) => { S.heroes[i].name = v },
   sp: (i, d) => { const h = S.heroes[i]; h.sp = (h.sp + +d + SPECIES.length) % SPECIES.length; return 'tick' },
-  ca: (i, d) => { const h = S.heroes[i]; h.ca = (h.ca + +d + CAREERS.length) % CAREERS.length; return 'tick' },
-  lot: (i, f) => openRoll({ kind: 'lot', hero: +i, field: f, label: { hp: 'Blessures', sec: 'Secret', obj: 'Objet', lien: 'Lien avec le voisin' }[f] }),
+  ca: (i, d) => { const h = S.heroes[i]; h.ca = (CAREERS.indexOf(career(h)) + +d + CAREERS.length) % CAREERS.length; delete h.lot.voc; return 'tick' },
+  lot: (i, f) => openRoll({ kind: 'lot', hero: +i, field: f, label: { voc: 'Vocation', hp: 'Blessures', sec: 'Secret', obj: 'Objet', lien: 'Lien avec le voisin' }[f] }),
   opt: k => { const o = scene().opts[k]; if (scene().type === 'choice' || scene().type === 'vote') { if (S.res[scene().id]) return; if (o.dmg) S.heroes.forEach(h => hurt(h, o.dmg)); if (o.fate) S.heroes.forEach(h => { h.up += o.fate }); if (o.fx) S.fx.push(o.fx); S.res[scene().id] = +k + 1; S.step = 0; note(`Choix du groupe : ${o.t}`); return 'page' } S.pick = S.pick === +k ? null : +k; return 'tick' },
   take: i => { const sc = scene(), k = sc.type === 'chain' ? (S.res[sc.id] || []).length : S.pick, o = sc.opts[k]; if (!o) return
     if (o.auto) { S.pick = null; note(o.t, { heros: nom(S.heroes[i]), resultat: 'Sans jet' }); applyOpt(o, sc.id, k, +i, 'ok'); return o.dmg ? 'hit' : 'ok' }
@@ -197,7 +200,7 @@ const ACT = {
 // Le fichier s'ouvre par un résumé lisible ; `partie` est ce que le jeu recharge
 const save = () => {
   const resume = S.heroes.map(h => ({ nom: nom(h), peuple: species(h).n, metier: career(h).n, blessures: `${hp(h)}/${maxHp(h)}`, destin: fate(h), ...Object.fromEntries(Object.keys(STATS).map(k => [STATS[k].toLowerCase(), stat(h, k)])),
-    secret: SECRETS[h.lot.sec - 1] ?? null, objet: TRINKETS[h.lot.obj - 1] ?? null, lien: h.lot.lien ? lien(S.heroes.indexOf(h), h.lot.lien) : null }))
+    vocation: h.lot.voc ? vocation(h, h.lot.voc) : null, secret: SECRETS[h.lot.sec - 1] ?? null, objet: TRINKETS[h.lot.obj - 1] ?? null, lien: h.lot.lien ? lien(S.heroes.indexOf(h), h.lot.lien) : null }))
   resume.forEach((r, i) => { r.equipement = inv(S.heroes[i]).map(o => o.n) })
   const { log, ...partie } = S, d = new Date(), z = n => String(n).padStart(2, '0')
   const data = { jeu: 'Trois nuits pour mourir', version: 1, date: d.toISOString(), session: ACTS[scene().act].n, scene: scene().t, heros: resume, couronnes: S.or, journal: log || [], partie: { ...partie, roll: null, pick: null } }
@@ -281,7 +284,7 @@ const VIEW = {
     <div class="tour">${btn(`sp:${i}:-1`, '◂', '', 'aria-label="Peuple précédent"')}<span>${s.n}, ${s.note}</span>${btn(`sp:${i}:1`, '▸', '', 'aria-label="Peuple suivant"')}</div>
     <div class="stats">${Object.keys(STATS).map(k => `<div><b>${stat(h, k)}</b><small>${STATS[k]}</small></div>`).join('')}</div>
     <p class="tal"><b>${c.tal}</b> ${c.td}</p>
-    ${cell('hp', 'Blessures', maxHp(h))}${cell('sec', 'Secret', SECRETS[h.lot.sec - 1])}${cell('obj', 'Objet', TRINKETS[h.lot.obj - 1])}${cell('lien', 'Lien', h.lot.lien ? esc(lien(i, h.lot.lien)) : '')}</section>` }).join('')}</div></div>`,
+    ${cell('voc', 'Vocation', h.lot.voc ? vocation(h, h.lot.voc) : '')}${cell('hp', 'Blessures', maxHp(h))}${cell('sec', 'Secret', SECRETS[h.lot.sec - 1])}${cell('obj', 'Objet', TRINKETS[h.lot.obj - 1])}${cell('lien', 'Lien', h.lot.lien ? esc(lien(i, h.lot.lien)) : '')}</section>` }).join('')}</div></div>`,
   approach: sc => { const res = Array.isArray(S.res[sc.id]) ? S.res[sc.id] : []
     return `<div class="large">${head(sc)}<div class="intro">${sc.p.map(t => `<p class="read">${esc(t)}</p>`).join('')}</div><div class="voies">${sc.opts.map((o, k) => {
       const r = sc.free ? null : res.find(x => x.k === k), all = res.filter(x => x.k === k)
@@ -323,7 +326,7 @@ const WORD = { ok: 'Réussite', prix: 'Réussite, à un prix', ko: 'Échec' }
 const rollView = () => { const r = S.roll; if (!r) return ''
   const h = S.heroes[r.hero], n = need(r), old = !r.at || Date.now() - r.at > 1500
   const w = r.res && (r.res.crit ? 'Exploit !' : r.res.fumble ? 'Catastrophe !' : r.kind === 'def' ? (r.res.v === 'ok' ? 'Esquivé' : `Touché : ${coup(h, fight().foes[r.foe]) + (r.res.fumble ? 2 : 0)} Blessures`) : r.kind === 'atk' ? (r.res.v === 'ok' ? 'Touché' : 'Manqué') : WORD[r.res.v])
-  const num = r.res && n === 1 && (r.kind === 'dmg' ? `${r.all ? r.res.sum + 1 : degats(r)} dégâts${enchaine(r.foe) && !r.all ? ', enchaînement !' : ''}` : r.field === 'hp' ? `${12 + r.res.sum + stat(h, 'F')} Blessures` : r.field === 'lien' ? lien(r.hero, r.res.sum) : (r.field === 'sec' ? SECRETS : TRINKETS)[r.res.sum - 1])
+  const num = r.res && n === 1 && (r.kind === 'dmg' ? `${r.all ? r.res.sum + 1 : degats(r)} dégâts${enchaine(r.foe) && !r.all ? ', enchaînement !' : ''}` : r.field === 'hp' ? `${12 + r.res.sum + stat(h, 'F')} Blessures` : r.field === 'voc' ? vocation(h, r.res.sum) : r.field === 'lien' ? lien(r.hero, r.res.sum) : (r.field === 'sec' ? SECRETS : TRINKETS)[r.res.sum - 1])
   const o = r.opt != null && r.res && SCENES.find(s => s.id === r.sc).opts[r.opt]
   const adv = r.foe != null && !r.all && fight().foes[r.foe]
   return `${adv && !MJ ? fig(adv.ic, adv.v, { ne: r.at ? 1 : r.ne }, `duel ${r.kind}`) : ''}<div class="jet ${adv ? 'face-a-face' : ''} ${r.res ? 'fini ' + r.res.v : ''} ${old ? 'pose' : ''} ${r.dice.length ? '' : 'neuf'}"><p class="kick">${esc(nom(h))}</p><h2>${esc(r.label)}</h2>
@@ -361,7 +364,7 @@ function renderMJ() {
   <main><section class="mnotes">${notes(sc)}${sc.type === 'text' || sc.type === 'end' ? `<h3>Texte à lire</h3>${sc.p.map((t, i) => `<p class="mlire ${i <= S.step ? 'dit' : ''}">${esc(t)}</p>`).join('')}` : ''}${nx ? `<p class="mnext">Ensuite : <b>${esc(nx.t)}</b></p>` : ''}</section>
   <section class="mjeu">${S.roll ? rollView() : ['text', 'end', 'title'].includes(sc.type) ? '' : `<div class="miroir-mj">${VIEW[sc.type](sc)}</div>`}
   ${sc.type === 'puzzle' && !pz(sc.id).ok ? `<div class="moutils">${btn('hint', `Indice (${pz(sc.id).hints}/${sc.hints.length})`)}${btn('solve', 'Résoudre', 'fort')}</div>` : ''}${sc.type === 'fight' && !fight().done ? `<div class="moutils">${btn('win', 'Terminer le combat')}</div>` : ''}</section>
-  <aside><h3>Bourse commune</h3><div class="mh">${btn('or:-5', '−5')}<b>${S.or} couronnes</b>${btn('or:5', '+5')}</div><h3>Héros</h3>${S.heroes.map((h, i) => `<div class="mh"><strong>${esc(nom(h))}</strong> <small>${species(h).n}, ${career(h).n}</small><div>${btn(`hp:${i}:-1`, '−')}<b>${hp(h)}/${maxHp(h)}</b>${btn(`hp:${i}:1`, '+')} <span>Destin</span>${btn(`fp:${i}:-1`, '−')}<b>${fate(h)}</b>${btn(`fp:${i}:1`, '+')}</div><p>${Object.keys(STATS).map(k => `${STATS[k]} ${stat(h, k)}`).join(', ')}</p>${h.lot.sec ? `<p><b>Secret.</b> ${SECRETS[h.lot.sec - 1]}</p>` : ''}${h.lot.obj ? `<p><b>Objet.</b> ${TRINKETS[h.lot.obj - 1]}</p>` : ''}${(h.inv || []).map((k, n) => `<p class="mobj"><b>${ITEMS[k].n}.</b> ${ITEMS[k].d} ${ITEMS[k].use ? btn(`use:${i}:${n}`, 'Utiliser') : ''}${btn(`donne:${i}:${n}`, 'Donner')}</p>`).join('')}${h.lot.lien ? `<p><b>Lien.</b> ${esc(lien(i, h.lot.lien))}</p>` : ''}</div>`).join('')}
+  <aside><h3>Bourse commune</h3><div class="mh">${btn('or:-5', '−5')}<b>${S.or} couronnes</b>${btn('or:5', '+5')}</div><h3>Héros</h3>${S.heroes.map((h, i) => `<div class="mh"><strong>${esc(nom(h))}</strong> <small>${species(h).n}, ${career(h).n}</small><div>${btn(`hp:${i}:-1`, '−')}<b>${hp(h)}/${maxHp(h)}</b>${btn(`hp:${i}:1`, '+')} <span>Destin</span>${btn(`fp:${i}:-1`, '−')}<b>${fate(h)}</b>${btn(`fp:${i}:1`, '+')}</div><p>${Object.keys(STATS).map(k => `${STATS[k]} ${stat(h, k)}`).join(', ')}</p>${h.lot.voc ? `<p><b>Vocation.</b> ${vocation(h, h.lot.voc)}</p>` : ''}${h.lot.sec ? `<p><b>Secret.</b> ${SECRETS[h.lot.sec - 1]}</p>` : ''}${h.lot.obj ? `<p><b>Objet.</b> ${TRINKETS[h.lot.obj - 1]}</p>` : ''}${(h.inv || []).map((k, n) => `<p class="mobj"><b>${ITEMS[k].n}.</b> ${ITEMS[k].d} ${ITEMS[k].use ? btn(`use:${i}:${n}`, 'Utiliser') : ''}${btn(`donne:${i}:${n}`, 'Donner')}</p>`).join('')}${h.lot.lien ? `<p><b>Lien.</b> ${esc(lien(i, h.lot.lien))}</p>` : ''}</div>`).join('')}
   <h3>Jet libre</h3><div class="mlibre"><select data-f="h">${S.heroes.map((h, i) => `<option value="${i}" ${free.h == i ? 'selected' : ''}>${esc(nom(h))}</option>`).join('')}</select><select data-f="s">${Object.entries(STATS).map(([k, n]) => `<option value="${k}" ${free.s === k ? 'selected' : ''}>${n}</option>`).join('')}</select><select data-f="d">${[[7, 'Facile, 7'], [9, 'Difficile, 9'], [11, 'Héroïque, 11']].map(([v, n]) => `<option value="${v}" ${free.d == v ? 'selected' : ''}>${n}</option>`).join('')}</select>${btn(`free:${free.h}:${free.s}:${free.d}`, 'Lancer', 'fort')}</div>
   <h3>Aller à</h3><select id="saut">${SCENES.map((s, i) => `<option value="${i}" ${i === S.i ? 'selected' : ''}>${ACTS[s.act].n.split(' ')[0]} : ${esc(s.t)}</option>`).join('')}</select>
   <h3>Sauvegarde</h3><p>${btn('save', 'Enregistrer (S)')} ${btn('open', 'Charger (O)')}</p>
