@@ -47,7 +47,7 @@ h1,h2{font-family:var(--titre);font-weight:400;line-height:1;text-wrap:balance;t
 h1{font-size:6.6rem;margin:.4rem 0 2rem}
 .read{font-size:2.9rem;max-width:33em;line-height:1.34;text-shadow:0 2px 14px #000,0 0 5px #000;text-wrap:pretty}
 .recit{align-self:end;max-width:86rem}.recit h1{font-size:8.6rem}.recit .read{margin-top:1.4rem;opacity:.86;transition:opacity .8s}.recit .read.new{opacity:1}
-.entre h1 span{display:inline-block;animation:braise 1.2s calc(var(--i)*.13s + .5s) both}
+.entre h1 span,.titre h1 span,.recit h1 span{display:inline-block}.entre h1 span{animation:braise 1.2s calc(var(--i)*.13s + .5s) both}
 .read.new span{animation:encre .7s calc(var(--i)*.035s + .1s) both}.entre .read.new span{animation-delay:calc(var(--i)*.035s + 1.3s)}
 .entre .kick{animation:encre 1.2s .3s both}.entre .voie,.entre .carte,.entre .ennemi,.entre .fiche{animation:monte .8s .9s both}
 .entre .voie:nth-child(2),.entre .carte:nth-child(2),.entre .ennemi:nth-child(2),.entre .fiche:nth-child(2){animation-delay:1.05s}
@@ -129,8 +129,38 @@ h1{font-size:6.6rem;margin:.4rem 0 2rem}
 #aide{position:fixed;right:1.6rem;top:1.2rem;display:flex;gap:.6rem;opacity:0;transition:opacity .4s}body.souris #aide{opacity:1}#aide button{font-size:1.5rem;padding:.3rem 1rem}body.fige{cursor:none}
 #mj:empty{display:none}
 #toast{position:fixed;left:50%;top:24px;transform:translate(-50%,-80px);background:#2b1a10;border:1px solid var(--or);border-radius:6px;padding:10px 22px;font-size:20px;opacity:0;transition:.4s;z-index:9;color:#f6ead2}#toast.vu{transform:translate(-50%,0);opacity:1}
+#figures{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}#fx{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.fig{pointer-events:none}.ennemi{overflow:visible;width:31rem;background:linear-gradient(transparent 30%,rgba(12,9,16,.88) 72%);border-color:transparent}.ennemi:hover{background:linear-gradient(transparent 30%,rgba(60,30,14,.9) 80%)}
+.ennemi .fig{width:30rem;height:30rem;margin:-3rem 0 -3.4rem}.ennemi.chef{width:42rem}.ennemi.chef .fig{width:42rem;height:40rem}.ennemi strong,.ennemi small,.ennemi .vie{position:relative}
+.ennemi.mort{filter:none;transform:none;opacity:.5}
+.portrait{position:fixed;right:2rem;top:1rem;width:62rem;height:62rem}.t-text .portrait{width:78rem;height:78rem;right:0;top:0}.avecfig .recit{max-width:78rem}.avecfig .large>.intro,.avecfig .large>h1,.avecfig .large>.read,.avecfig .devinette{max-width:82rem}
+.t-approach.avecfig .voies,.t-choice.avecfig .voies{position:relative;margin-top:7rem}
+.duel{position:fixed;left:3rem;top:50%;width:66rem;height:66rem;translate:0 -50%}.jet.face-a-face{margin-left:62rem;max-width:72rem}
+.titre h1 span,.recit h1 span{background:linear-gradient(100deg,#fff6dd 20%,#f4c766 38%,#fffdf2 47%,#e59a35 58%,#fff0cc 78%) 0 0/260% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none;filter:drop-shadow(0 .3rem .5rem rgba(0,0,0,.9)) drop-shadow(0 0 2.4rem rgba(255,130,30,.4));animation:lustre 9s linear infinite;padding:.08em .03em}
+.entre .titre h1 span,.entre .recit h1 span{animation:forge 1.4s calc(var(--i)*.16s + .5s) both,lustre 9s linear infinite}
+@keyframes lustre{to{background-position:-260% 0}}
+@keyframes forge{0%{opacity:0;filter:blur(1.6rem) brightness(6);transform:translateY(.25em) scale(1.25)}45%{opacity:1;filter:blur(.2rem) brightness(3) drop-shadow(0 0 4rem #ff8a1f)}100%{opacity:1;transform:none;filter:drop-shadow(0 .3rem .5rem rgba(0,0,0,.9)) drop-shadow(0 0 2.4rem rgba(255,130,30,.4))}}
+.voie,.fiche,.carte,.heros,.portes button{box-shadow:inset 0 0 0 .3rem rgba(12,9,16,.5),inset 0 0 0 .4rem rgba(242,184,75,.16),0 1rem 3rem rgba(0,0,0,.45)}
+.blason{padding:1.4rem;width:9.5rem;height:9.5rem;border-radius:50%;background:radial-gradient(circle at 35% 25%,#6b3416,#1a0d0c 72%);box-shadow:0 0 0 .3rem #b27a2c,0 0 0 .55rem #2a160b,0 0 0 .7rem #e7b45a,0 0 3rem rgba(255,140,40,.4);margin:.8rem auto}
+.degats{position:absolute;font:400 9rem/1 var(--titre);color:#fff3d0;text-shadow:0 0 2rem #ff6a1a,0 .3rem .4rem #000;translate:-50% -50%;animation:jaillit 1.4s both}.degats.plaie{color:#ff8a76;font-size:6rem;text-shadow:0 0 2rem #c0170a,0 .3rem .4rem #000}
+@keyframes jaillit{0%{opacity:0;transform:scale(3)}14%{opacity:1;transform:scale(.9)}24%{transform:scale(1.15)}65%{opacity:1}100%{opacity:0;transform:translateY(-11rem)}}
+.taillade{position:absolute;width:46rem;height:1.5rem;translate:-50% -50%;background:linear-gradient(90deg,transparent,#fff 30% 70%,transparent);clip-path:polygon(0 50%,50% 0,100% 50%,50% 100%);filter:drop-shadow(0 0 1.6rem #ff8a2a);animation:taille .42s both}.taillade.deux{--a:38deg;animation-delay:.11s}
+@keyframes taille{0%{opacity:0;transform:rotate(var(--a,-32deg)) scaleX(0)}35%{opacity:1;transform:rotate(var(--a,-32deg)) scaleX(1.15)}100%{opacity:0;transform:rotate(var(--a,-32deg)) scale(1.3,.05)}}
+#jet .equipe{display:flex;gap:1.2rem;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:1rem}.equipe p{font-size:2rem;width:100%;text-align:center}.equipe button b{color:var(--or)}.equipe .sel{background:#8c3a12;border-color:var(--or)}
+.relais{counter-reset:r;position:relative}.relais .voie{position:relative;padding-top:2.6rem}.rang{position:absolute;top:-2rem;left:1.6rem;width:4rem;height:4rem;border-radius:50%;background:var(--or);color:#1a0f06;font:400 2.8rem/4rem var(--titre);text-align:center}
+.relais .voie+.voie::before{content:'';position:absolute;left:-2rem;top:-.35rem;width:2rem;height:.35rem;background:var(--or)}.voie.attend{opacity:.62}.elan{color:var(--jade)}.elan.moins{color:#ff9d88}.regle{margin-top:2rem;font-size:2.1rem;font-style:italic;text-shadow:0 0 5px #000,0 2px 12px #000}
+.vision{text-align:center;display:grid;justify-items:center;gap:2rem}.vision .cartes{width:100%;max-width:90rem}.vision .carte{padding:3rem}.vision .carte .ic{width:18rem;height:18rem}.vision .carte span{font-size:2.8rem}.vision .kick{font-size:3rem}.vision .cartes{--n:2}.vision .n1{--n:1;max-width:52rem}.ic.grand{width:20rem;height:20rem}.vision h1{margin:0}
+.combo{position:absolute;top:-1rem;z-index:1;background:var(--or);color:#1a0f06;font-size:1.9rem;padding:.2rem 1.2rem;border-radius:2rem;animation:respire 1s infinite}.ennemi{position:relative}
+.mvers{margin-top:14px;padding:10px 14px;border:1px solid var(--ligne);border-radius:5px;font-size:18px}.mvers b{color:var(--or);display:block;font-size:14px}
+#figures,#poussiere{pointer-events:none}
+.avecfig .large{align-self:end}.avecfig .portrait{z-index:-1}.t-heroes .fiche{gap:.5rem;padding:1rem 1.6rem}.t-heroes .blason{width:7.4rem;height:7.4rem;padding:1.1rem;margin:.6rem auto .2rem}.t-heroes .lot{min-height:4.6rem;padding:.35rem 1rem}
+.etal .carte{padding:0}.etal .voir{background:none;border:0;width:100%;height:100%;padding:1.6rem 1.2rem;display:flex;flex-direction:column;align-items:center;gap:.6rem}.etal .carte .ic{width:7rem;height:7rem}.etal strong{font-size:2.5rem}.etal span{font-size:1.8rem}.etal em{color:var(--or);font-size:2rem;margin-top:auto}.etal .qui{padding:0 1.2rem 1.2rem;width:100%;margin:0}.etal .cher em{color:#ff9d88}.etal .cher .voir{opacity:.75}
+.comptoir{display:flex;gap:1.4rem;align-items:center;margin-top:2rem;flex-wrap:wrap}.comptoir button b{color:var(--or)}.bourse{display:flex;align-items:center;gap:1rem;font-size:2.4rem;margin-right:2rem;text-shadow:0 0 6px #000}.bourse b{font:400 4rem/1 var(--titre);color:var(--or)}.bourse .ic{width:5rem;height:5rem}
+.butin{display:grid;gap:.8rem;margin-top:1.4rem;justify-items:start}.combat .butin{justify-items:center}.gain{color:var(--or);font-size:2.4rem;animation:braise 1.4s .3s both;text-shadow:0 0 6px #000}.tresor{display:flex;align-items:center;gap:1.4rem;background:var(--voile);border:1px solid var(--or);border-radius:.4rem;padding:.8rem 1.6rem;animation:monte .7s .5s both;box-shadow:0 0 4rem rgba(255,155,47,.35)}.tresor .ic{width:5.4rem;height:5.4rem}.tresor strong{font:400 2.6rem/1 var(--titre);display:block}.tresor small{font-size:1.8rem}
+.heros .sac{flex:none;display:flex;flex-wrap:wrap;gap:.3rem;max-width:14rem;justify-content:end}.sac .ic{width:3.1rem;height:3.1rem;opacity:.85}.sac button{padding:.2rem;line-height:0;border-color:var(--or)}
+.carte{background:var(--voile)}.avecfig .voie,.avecfig .carte{background:rgba(12,9,16,.9)}.avecfig .carte.sel{background:rgba(96,54,14,.95)}.etal{align-items:start}.etal .voir{min-height:21rem}
 /* Fenêtre du MJ et livret : lisibles de près, sans décor */
-.mj,.livret{overflow:auto;height:auto;font-size:17px;background:#17131c}.mj #scene,.mj #jet,.mj #heros,.mj canvas,.mj #aide,.livret>:not(#mj){display:none}
+.mj,.livret{overflow:auto;height:auto;font-size:17px;background:#17131c}.mj #scene,.mj #jet,.mj #heros,.mj canvas,.mj #fx,.mj #aide,.livret>:not(#mj){display:none}
 .mj{--voile:#241d2b}.mj #mj{padding:18px 24px}.mj h1{font-size:36px;margin:0;text-shadow:none}.mj h3{font-size:17px;color:var(--or);margin:18px 0 6px}
 .mj header{display:flex;justify-content:space-between;align-items:center;gap:20px;border-bottom:1px solid var(--ligne);padding-bottom:12px;position:sticky;top:0;background:#17131c;z-index:2}
 .mnav{display:flex;gap:10px;align-items:center}.mnav time{color:var(--or);font-size:22px;white-space:nowrap}.mj button{padding:7px 14px;font-size:16px}.mj .fort{background:#8c3a12}
@@ -146,12 +176,14 @@ h1{font-size:6.6rem;margin:.4rem 0 2rem}
 .livret{background:#fff;color:#1c1512}.livret #mj{max-width:760px;margin:auto;padding:30px}.livret h1,.livret h2{text-shadow:none;color:#7d1712;font-size:40px;margin:26px 0 10px}.livret h2{font-size:30px}.livret h3{margin:20px 0 4px}.livret p,.livret li{margin-top:5px;font-size:15px}.livret .mbut,.livret b{color:#7d1712}.livret .mlire{opacity:1;font-style:italic;border-left:2px solid #c9a35a;padding-left:12px}
 @media print{.livret article{break-inside:avoid-page}.livret #mj{max-width:none;padding:0}}
 @media (prefers-reduced-motion:reduce){.jolt #scene,.jolt #jet{animation:none}}
+.mj .rang{position:static;display:inline-block;width:26px;height:26px;font-size:18px;line-height:26px;margin-right:8px}.mj .relais .voie{padding-top:10px}.mj .equipe p{font-size:14px}.mj .ic.grand,.mj .vision .carte .ic{width:60px;height:60px}.mj .vision{gap:10px}.mj .vision h1{display:block;font-size:26px}.mj .vision .carte span{font-size:15px}.mj .vision .cartes{grid-template-columns:1fr 1fr}.mj .combo{position:static;font-size:14px}.livret .mvers{color:#1c1512}
+.mj .etal .carte .ic,.mj .tresor .ic,.mj .bourse .ic{width:32px;height:32px}.mj .etal .voir{padding:8px}.mj :is(.etal strong,.tresor strong){font-size:19px}.mj :is(.etal span,.etal em,.comptoir,.bourse,.gain,.tresor small){font-size:14px}.mj .bourse b{font-size:24px}.mj .comptoir,.mj .butin{gap:8px;margin-top:10px}.mj .tresor{flex-wrap:wrap;gap:8px;padding:8px}.mj .etal .qui{padding:0 8px 8px}.mobj{margin-top:4px}
 
 </style>
 </head>
 <body>
-<canvas id="decor"></canvas><canvas id="poussiere"></canvas>
-<div id="scene"></div><div id="heros"></div><div id="jet"></div>
+<canvas id="decor"></canvas><canvas id="figures"></canvas><canvas id="poussiere"></canvas>
+<div id="scene"></div><div id="heros"></div><div id="jet"></div><div id="fx"></div>
 <nav id="aide"><button data-a="prev" aria-label="Précédent">←</button><button data-a="next" aria-label="Suite">→</button><button data-a="mj">Notes MJ (N)</button><button data-a="full">Plein écran (F)</button><button data-a="son">Son (M)</button><button data-a="lum">Lumière (L)</button><button data-a="save">Enregistrer (S)</button><button data-a="open">Charger (O)</button><button data-a="undo">Annuler (Z)</button></nav>
 <div id="mj"></div>
 <input id="fichier" type="file" accept=".json,application/json" hidden><div id="toast" role="status"></div>
@@ -195,6 +227,32 @@ const TRINKETS = [
   'La clé d’une porte que vous n’avez jamais trouvée.',
 ]
 
+// Lien avec le joueur assis à gauche ; {x} devient son nom
+const LINKS = [
+  '{x} vous doit la vie. Vous le rappelez souvent.',
+  'Vous avez volé quelque chose à {x}. {x} cherche encore.',
+  'Vous avez promis à une mourante de veiller sur {x}.',
+  '{x} connaît votre secret, et n’en a jamais parlé.',
+  'Vous avez parié gros que {x} ne finirait pas l’année.',
+  'Vous êtes de la même famille que {x}. Personne ne doit savoir.',
+]
+
+// Équipement. s : bonus de caractéristique · dmg : dégâts en plus · arm : dégâts encaissés en moins
+// use : objet qui se consomme (soin, bombe, destin)
+const ITEMS = {
+  gnole: { n: 'Eau-de-vie naine', ic: 'fiole', d: 'À boire : rend 8 Blessures', use: 'soin', v: 8 },
+  bombe: { n: 'Bombe de Nuln', ic: 'bombe', d: 'À lancer : 6 dégâts à tous les ennemis', use: 'bombe', v: 6 },
+  gants: { n: 'Gants de lutteur', ic: 'gants', d: '+1 Force', s: { F: 1 } },
+  bottes: { n: 'Bottes de contrebandier', ic: 'bottes', d: '+1 Adresse', s: { A: 1 } },
+  grimoire: { n: 'Grimoire annoté', ic: 'grimoire', d: '+1 Savoir', s: { S: 1 } },
+  anneau: { n: 'Anneau d’os', ic: 'anneau', d: '+1 Présence', s: { P: 1 } },
+  bronze: { n: 'Lame de bronze', ic: 'dague', d: '+1 dégât', dmg: 1 },
+  dard: { n: 'Dard du scorpion', ic: 'scorpion', d: '+2 dégâts', dmg: 2 },
+  cuir: { n: 'Cuirasse cabossée', ic: 'cuirasse', d: 'Encaisse 1 dégât par coup', arm: 1 },
+  larme: { n: 'Larme de Ptra', ic: 'larme', d: 'À briser : rend 1 point de Destin', use: 'destin', v: 1 },
+  masque: { n: 'Masque de l’architecte', ic: 'masque', d: 'Encaisse 1 dégât, +1 Savoir', arm: 1, s: { S: 1 } },
+}
+
 const ACTS = [
   { n: 'Première nuit', t: 'La gueule de bois', d: 'Altdorf, capitale de l’Empire' },
   { n: 'Deuxième nuit', t: 'Le pays des morts', d: 'Les sables de Nehekhara' },
@@ -221,12 +279,13 @@ const SCENES = [
       coince: 'Inutile d’en dire plus. Le reste se découvre en jouant.' } },
 
   { id: 'heros', act: 0, type: 'heroes', bg: [2, 0], k: 'Création des personnages', t: 'Qui étiez-vous, avant de mourir ?', p: [],
-    notes: { min: '20 min', but: 'Chaque joueur choisit un peuple et un métier, puis lance trois fois un dé.', faire: [
+    notes: { min: '20 min', but: 'Chaque joueur choisit un peuple et un métier, puis lance quatre fois un dé.', faire: [
       'Commence par le métier : c’est lui qui donne envie. Les flèches ◂ ▸ font défiler les choix.',
-      'Fais lancer un dé pour les Blessures, un pour le Secret, un pour l’Objet. Clique la case, puis tape le chiffre.',
+      'Fais lancer un dé pour chaque case : Blessures, Secret, Objet, Lien. Clique la case, puis tape le chiffre.',
+      'Le Lien relie chacun à son voisin de gauche. Demande aux deux : « Comment c’est arrivé ? » C’est là que le groupe naît.',
       'Demande à chacun : « Comment tu t’appelles, et à quoi on te reconnaît dans une taverne ? »',
       'Les secrets sont connus des joueurs mais pas des autres personnages. Ils resservent en session 3, note ce qu’ils en disent.',
-      'Si les trois personnages se connaissent déjà, tu gagnes dix minutes : ce sont des compagnons de beuverie.'],
+      'Rappelle la règle d’équipe : on peut aider un ami sur un jet (+1), mais si ça rate, on souffre avec lui.'],
       coince: 'Nom en panne ? Greta, Otto, Klaus, Ilse, Grimnir, Bodo, Élandir.' } },
 
   { id: 'morgue', act: 0, type: 'text', bg: [2, 0], k: 'Quelque part, dans le froid', t: 'Vous êtes morts.', p: [
@@ -253,7 +312,7 @@ const SCENES = [
       'Quel que soit le résultat, ils obtiennent l’adresse de l’auberge. Un échec coûte quelque chose, il ne bloque jamais.'],
       coince: 'Anselm finit par dire : « Demandez à Greta, au Griffon Borgne. C’est là que tout le monde finit. Enfin, avant de finir ici. »' } },
 
-  { id: 'marque', act: 0, type: 'text', bg: [1, 0], k: 'Les douze coups de minuit', t: 'Trois rayons', p: [
+  { id: 'marque', fig: ['masque', 2], act: 0, type: 'text', bg: [1, 0], k: 'Les douze coups de minuit', t: 'Trois rayons', p: [
     'Au premier coup de minuit, vos trois paumes s’embrasent.',
     'Vous ne voyez plus la morgue. Vous voyez un désert, un soleil noir, et une femme au masque d’or. Il y a un trou à la place de sa poitrine.',
     '« Vous avez bu à ma coupe. Vous êtes ma garde, maintenant. »',
@@ -263,7 +322,7 @@ const SCENES = [
       'Le soleil dans leur paume a trois rayons. Un rayon s’éteindra à la fin de chaque session.'],
       coince: 'Ils demandent où aller ? L’ardoise mène au Griffon Borgne.' } },
 
-  { id: 'auberge', act: 0, type: 'approach', bg: [0, 0], k: 'Rue des Tanneurs', t: 'Le Griffon Borgne', p: [
+  { id: 'auberge', fig: ['chevre', 0], act: 0, type: 'approach', bg: [0, 0], k: 'Rue des Tanneurs', t: 'Le Griffon Borgne', p: [
     'Le silence tombe à votre entrée. Derrière le comptoir, Greta, deux mètres de muscles et un tablier, pose lentement son torchon.',
     '« Vous. Vous avez un sacré culot. Où est ma chèvre ? »'],
     opts: [
@@ -276,7 +335,8 @@ const SCENES = [
       'La chèvre s’appelle Volkmar, comme le Grand Théogoniste, chef du culte de Sigmar. C’est presque un blasphème.'],
       coince: 'Greta lâche l’adresse : « Vous êtes partis en chantant vers la maison Kessel. »' } },
 
-  { id: 'souvenirs', act: 0, type: 'puzzle', kind: 'seq', bg: [0, 0], k: 'Énigme', t: 'Que s’est-il passé hier ?', p: ['Remettez les cinq souvenirs dans l’ordre.'],
+  { id: 'souvenirs', butin: { or: 10, it: [] }, act: 0, type: 'puzzle', kind: 'seq', bg: [0, 0], k: 'Énigme à trois', t: 'Que s’est-il passé hier ?', p: ['Chacun ne se rappelle que d’un morceau de la nuit. Racontez-vous vos souvenirs, puis remettez-les dans l’ordre.'],
+    vis: [[3, 0], [1, 2], [4]], flou: true,
     cards: [
       { t: 'La coupe', d: 'Vous buvez dans une coupe en or, assis sur le couvercle d’un sarcophage.' },
       { t: 'La chèvre', d: 'Vous courez dans la rue avec une chèvre. Vos doigts sont tachés d’encre.' },
@@ -286,11 +346,11 @@ const SCENES = [
     ], sol: [3, 1, 4, 0, 2],
     win: 'Vous avez signé, vous avez volé une chèvre, et vous avez ouvert le sarcophage. La coupe était dedans.',
     hints: ['L’encre et la chèvre sont les deux fils à suivre.', 'On ne peut pas avoir les doigts tachés avant d’avoir signé.', 'Pour s’asseoir sur un couvercle, il faut l’avoir retiré.'],
-    notes: { min: '8 min', but: 'Première énigme, facile. Laisse-les parler entre eux.', faire: [
-      'Solution : contrat, chèvre, sarcophage, coupe, noir.',
-      'Clique les cartes dans l’ordre qu’ils te donnent. Une erreur remet tout à zéro, sans pénalité.',
-      'Garde pour toi ce qu’ils devraient commencer à soupçonner : ce sont eux, les pilleurs de tombe.'],
-      coince: 'Le bouton Indice affiche un indice à l’écran. Trois sont prévus.' } },
+    notes: { min: '10 min', but: 'Première énigme d’équipe : chaque joueur détient une pièce du puzzle.', faire: [
+      'L’écran appelle un joueur. Les deux autres ferment les yeux. Clique « Montrer », laisse-lui dix secondes, puis « Cacher ».',
+      'Ensuite chacun raconte ce qu’il a vu, avec ses mots. Encourage-les à en rajouter.',
+      'Solution : contrat, chèvre, sarcophage, coupe, noir. Une erreur remet tout à zéro, sans pénalité.'],
+      coince: 'Un souvenir oublié ? Le personnage peut le revoir en buvant une gorgée de bière de Greta. Elle est infecte.' } },
 
   { id: 'kessel', act: 0, type: 'approach', bg: [2, 1], k: 'Deux heures du matin', t: 'La maison Kessel', p: [
     'La porte est entrouverte. Le baron Kessel, collectionneur d’antiquités, vous attend dans son salon.',
@@ -306,11 +366,11 @@ const SCENES = [
       'S’ils réussissent la discrétion, dis-leur qu’ils frapperont les premiers. C’est toujours le cas, mais ils seront contents.'],
       coince: 'Une vitrine explose et le combat commence.' } },
 
-  { id: 'squelettes', act: 0, type: 'fight', bg: [2, 1], k: 'Combat', t: 'Les gardes de la vitrine', p: [],
+  { id: 'squelettes', butin: { or: 15, it: ['bronze'] }, act: 0, type: 'fight', bg: [2, 1], k: 'Combat', t: 'Les gardes de la vitrine', p: [],
     foes: [
       { n: 'Porte-lance', ic: 'crane', hp: 7, def: 7, dmg: 2, atk: 1 },
       { n: 'Archer sans yeux', ic: 'crane', hp: 6, def: 8, dmg: 2, atk: 1 },
-      { n: 'Capitaine de bronze', ic: 'crane', hp: 10, def: 8, dmg: 3, atk: 1 },
+      { n: 'Capitaine de bronze', ic: 'crane', v: 1, hp: 10, def: 8, dmg: 3, atk: 1 },
     ], win: 'Le dernier crâne roule jusqu’à vos pieds, claque des mâchoires, et s’éteint. Le bronze retombe en silence.',
     notes: { min: '15 min', but: 'Premier combat, il sert de tutoriel.', faire: [
       'Chaque héros agit une fois : clique un ennemi, puis « Attaquer ». Deux dés pour toucher, un dé pour les dégâts.',
@@ -319,7 +379,7 @@ const SCENES = [
       'Un héros à zéro est à terre. Il peut dépenser un point de Destin pour se relever.'],
       coince: 'Si ça traîne, fais tomber une armoire sur le dernier squelette et clique « Terminer le combat ».' } },
 
-  { id: 'coffre', act: 0, type: 'puzzle', kind: 'seq', bg: [2, 1], k: 'Énigme', t: 'Le coffre aux quatre sceaux', p: [
+  { id: 'coffre', butin: { or: 20, it: ['gnole'] }, act: 0, type: 'puzzle', kind: 'seq', bg: [2, 1], k: 'Énigme', t: 'Le coffre aux quatre sceaux', p: [
     '« Le roi naît avec l’astre. Il grandit sous l’aile qui voit de haut. Il meurt de la bête sans pattes. Mais celui qui pousse le jour devant lui le ramène. »'],
     cards: [{ ic: 'serpent' }, { ic: 'ankh' }, { ic: 'soleil' }, { ic: 'scarabee' }, { ic: 'oeil' }, { ic: 'faucon' }], sol: [2, 5, 0, 3],
     win: 'Les quatre sceaux pivotent. Dans le coffre : des lettres, un plan d’Altdorf, et l’empreinte vide d’un cœur.',
@@ -330,7 +390,7 @@ const SCENES = [
       'Le scarabée est l’étape difficile : les Égyptiens croyaient qu’il poussait le soleil.'],
       coince: 'Trois indices disponibles. Au-delà, laisse un joueur tenter un jet de Savoir (jet libre, difficulté 7) et donne la réponse.' } },
 
-  { id: 'lettres', act: 0, type: 'text', bg: [1, 3], k: 'Les lettres de Krohl', t: 'Celui qu’on ne nomme pas', p: [
+  { id: 'lettres', fig: ['crane', 2], act: 0, type: 'text', bg: [1, 3], k: 'Les lettres de Krohl', t: 'Celui qu’on ne nomme pas', p: [
     '« Il y a quatre mille ans, un prêtre refusa de mourir. Il s’appelait Nagash. Il inventa la nécromancie. »',
     '« Il fit bâtir une pyramide de pierre noire, plus haute que toutes les autres, pour y boire la mort elle-même. »',
     '« Une seule reine lui dit non. Il lui arracha le cœur, puis il effaça son nom de tous les murs. »',
@@ -341,30 +401,44 @@ const SCENES = [
       'Nagash, sa Pyramide noire et Khemri viennent du vrai lore de Warhammer. Krohl et la Reine sans Nom sont inventés pour ce scénario.'],
       coince: 'Le plan indique le Collège de Lumière, l’école des mages. Il faut y aller avant l’aube.' } },
 
-  { id: 'college', act: 0, type: 'approach', bg: [0, 1], k: 'Le Collège de Lumière', t: 'La pyramide invisible', p: [
+  { id: 'echoppe', act: 0, type: 'shop', fig: ['chevre', 0], bg: [0, 0], k: 'Boutique', t: 'L’arrière-boutique de Greta', p: [
+    'Greta pousse un tonneau. Derrière, un mur entier d’objets oubliés par des clients morts, ou pressés.',
+    '« Vous partez au casse-pipe ? Alors équipez-vous. Et rapportez ma chèvre. »'],
+    stock: [['gnole', 10], ['bombe', 15], ['gants', 20], ['bottes', 20], ['cuir', 25]],
+    notes: { min: '5 min', but: 'Une seule bourse pour trois : à eux de se mettre d’accord.', dire: 'Greta vante chaque objet en racontant la mort de son dernier propriétaire.', faire: [
+      'Clique un objet, puis le héros qui le portera. L’effet est automatique ensuite.',
+      'Un seul essai de marchandage par boutique : jet de Présence. Réussi, tout baisse de 5. Raté, tout monte de 2.',
+      'Tu peux ajouter ou retirer des couronnes dans ton panneau, par exemple si quelqu’un met son objet en gage.'],
+      coince: 'Donne-leur un sablier : « Je ferme dans deux minutes. »' } },
+
+  { id: 'college', act: 0, type: 'chain', bg: [0, 1], k: 'Le Collège de Lumière', t: 'La pyramide invisible', p: [
     'Une place vide. Les passants la contournent sans savoir pourquoi. Vos paumes brûlent, et vous la voyez : une pyramide de lumière, en plein cœur d’Altdorf.',
-    'Dans ses caves dort une porte que les mages ont juré de ne jamais ouvrir. Krohl l’a ouverte hier. Deux gardes barrent l’entrée.'],
+    'Dans ses caves dort une porte que les mages ont juré de ne jamais ouvrir. Krohl l’a ouverte hier. Il vous faut un plan, et trois complices.'],
     opts: [
-      { t: 'Baratiner les gardes', s: 'P', d: 9, ok: '« L’inspection des caves ? À cette heure ? Bon. Essuyez-vous les pieds. »', prix: 'Ils vous laissent passer, mais l’un d’eux vous accompagne. Il s’appelle Dieter. Il a des questions.', ko: 'Ils appellent un mage. Vous entrez en courant, un peu roussis.', dmg: 2 },
-      { t: 'Escalader la lumière', s: 'A', d: 11, ok: 'La lumière porte votre poids, si vous n’y pensez pas. Vous n’y pensez pas.', prix: 'Vous y pensez à trois mètres du sol. Vous arrivez, en boitant.', ko: 'Vous y pensez à six mètres du sol.', dmg: 3 },
-      { t: 'Réciter la formule des lettres', s: 'S', d: 9, ok: 'Les murs s’écartent comme un rideau. Une centaine de voix chantent, quelque part dessous.', prix: 'Les murs s’ouvrent. Votre ombre, elle, reste dehors quelques minutes.', ko: 'Mauvaise syllabe. Vos sourcils ne repousseront pas.', dmg: 1 },
+      { t: 'Occuper les gardes', s: 'P', d: 8, ok: 'Les gardes pleurent de rire. L’un d’eux vous raconte son mariage.', prix: 'Ils écoutent, mais commencent à se demander où sont les deux autres.', ko: 'Ils veulent voir vos papiers. Vous sortez une étiquette de morgue.', dmg: 1 },
+      { t: 'Grimper sur la lumière', s: 'A', d: 8, ok: 'La lumière porte votre poids, si vous n’y pensez pas. Vous lancez une corde aux autres.', prix: 'Vous y pensez à trois mètres du sol. La corde tient, vous un peu moins.', ko: 'Vous y pensez à six mètres du sol.', dmg: 2 },
+      { t: 'Réciter la formule', s: 'S', d: 8, ok: 'Les murs s’écartent comme un rideau. Vous passez tous les trois, sans un bruit.', prix: 'Les murs s’ouvrent. Vos ombres, elles, restent dehors quelques minutes.', ko: 'Mauvaise syllabe. Les murs s’ouvrent en hurlant. Vous courez, un peu roussis.', dmg: 2 },
     ],
-    notes: { min: '10 min', but: 'Dernier obstacle de la soirée. Garde de l’énergie pour la fin.', faire: [
-      'Un seul succès suffit au groupe.',
+    notes: { min: '10 min', but: 'Le casse. Une épreuve en relais, à préparer ensemble.', faire: [
+      'Laisse-leur deux minutes pour se répartir les rôles. Chacun en prend un seul.',
+      'L’élan se transmet : si le premier réussit largement, le suivant a un bonus. S’il rate, un malus. Fais-leur raconter le passage de relais.',
+      'Même un échec à la fin les fait entrer, plus bruyamment.',
       'Le Collège de Lumière d’Altdorf est réellement une pyramide cachée dans le lore.'],
-      coince: 'S’il est tard, passe directement à la scène suivante.' } },
+      coince: 'S’il est tard, raconte leur entrée en deux phrases et passe à la suite.' } },
 
   { id: 'fin1', act: 0, type: 'end', bg: [1, 1], k: 'Fin de la première nuit', t: 'La porte des dunes', p: [
     'Sous la pyramide, une arche de pierre donne sur du sable chaud. De l’autre côté, il fait jour, et le ciel est immense.',
+    'Derrière vous, quelqu’un arrive en courant. Frère Anselm, écarlate, vous tend trois paires de chaussures. « Vous les aviez… oubliées. »',
     'Dans votre paume, un rayon s’éteint.', 'Il en reste deux.'], rays: 2,
     notes: { min: '5 min', but: 'Couper net, sur l’image du désert.', faire: [
       'Demande : « Qui passe le premier ? » Attends la réponse, puis dis « On s’arrête là. »',
+      'Anselm part avec eux. C’est important : Krohl va l’enlever à la session suivante.',
       'Demande à chacun son moment préféré. C’est le meilleur moyen de préparer la suite.',
       'La partie se sauvegarde toute seule dans ce navigateur, sur cet ordinateur.'] } },
 
   // ───────────── Deuxième nuit
   { id: 'desert', act: 1, type: 'text', bg: [1, 1], k: 'Deuxième nuit', t: 'Nehekhara', rest: true, p: [
-    'La porte se referme derrière vous dans un soupir. Il n’y a plus que du sable, jusqu’au bord du monde.',
+    'La porte se referme derrière vous dans un soupir. « Ah », dit Anselm. Il n’y a plus que du sable, jusqu’au bord du monde.',
     'Ici s’élevait la première civilisation des hommes. Ses rois dépensaient plus pour leur tombeau que pour leur palais.',
     'Puis Nagash lança son grand rituel. Tout ce qui vivait mourut en une nuit. Et tout ce qui était mort se releva.',
     'Les rois se sont réveillés dans leurs tombes, momies furieuses, dans un royaume de poussière. Ils règnent encore.'],
@@ -374,21 +448,24 @@ const SCENES = [
       'Le contraste à souligner : ces morts-vivants ont leur fierté, ils détestent Nagash plus que tout.'],
       coince: 'Une question sur le lore ? « Votre personnage n’en sait rien » est toujours une bonne réponse.' } },
 
-  { id: 'marche', act: 1, type: 'approach', bg: [1, 1], k: 'Le désert', t: 'Soixante mille pas', p: [
-    'Une ligne noire barre l’horizon : la Pyramide. Entre elle et vous, une journée de marche, et un mur de sable qui avance.'],
+  { id: 'marche', butin: { or: 15, it: [] }, act: 1, type: 'chain', bg: [1, 1], k: 'Le désert', t: 'Encordés', p: [
+    'Une ligne noire barre l’horizon : la Pyramide. Entre elle et vous, une journée de marche, et un mur de sable qui avance.',
+    'Une seule corde, quatre voyageurs. Anselm se met au bout, « pour ne pas gêner ».'],
     opts: [
-      { t: 'Mener la marche', s: 'F', d: 9, ok: 'Vous tirez les autres jusqu’à un rocher. La tempête passe au-dessus de vous comme un troupeau.', prix: 'Vous arrivez à l’abri, sans la moitié de l’eau.', ko: 'Le sable vous arrache la peau.', dmg: 3 },
-      { t: 'Lire les étoiles', s: 'S', d: 9, ok: 'Les étoiles d’ici ont les noms d’anciens rois. L’une d’elles pointe droit vers Khemri.', prix: 'La bonne direction, après deux heures dans la mauvaise.', ko: 'Vous suivez une étoile. C’était un feu follet.', dmg: 2 },
-      { t: 'Repérer les pièges du sable', s: 'A', d: 9, ok: 'Une pointe de bronze dépasse. Puis dix, puis mille. Vous marchez sur une armée endormie. Doucement.', prix: 'Vous évitez les lances. Une main s’est quand même refermée sur votre botte. Elle l’a gardée.', ko: 'Vous mettez le pied sur une lance. Son propriétaire grogne.', dmg: 2 },
+      { t: 'Trouver le cap', s: 'S', d: 8, ok: 'Les étoiles d’ici portent les noms d’anciens rois. L’une d’elles pointe droit vers Khemri.', prix: 'La bonne direction, après deux heures dans la mauvaise.', ko: 'Vous suivez une étoile. C’était un feu follet.', dmg: 1 },
+      { t: 'Ouvrir la voie', s: 'A', d: 8, ok: 'Une pointe de bronze dépasse du sable. Puis dix, puis mille. Vous guidez les autres au milieu d’une armée endormie.', prix: 'Vous évitez les lances. Une main s’est quand même refermée sur votre botte. Elle l’a gardée.', ko: 'Vous mettez le pied sur une lance. Son propriétaire grogne.', dmg: 2 },
+      { t: 'Tenir la corde', s: 'F', d: 8, ok: 'La tempête frappe. Vous tenez, seul, pour tout le monde. Quand le sable retombe, la corde est coupée net au bout. Anselm a disparu.', prix: 'Vous tenez, les mains en sang. Quand le sable retombe, il n’y a plus personne au bout de la corde. Anselm a disparu.', ko: 'La tempête vous roule tous sur cent pas. Vous vous comptez. Il manque Anselm.', dmg: 3 },
     ],
-    notes: { min: '10 min', but: 'Un voyage en trois images. Chaque joueur prend une épreuve.', faire: [
-      'Demande : « À quoi pense ton personnage quand il croit qu’il va mourir ici ? »',
-      'L’armée enterrée est une vraie image des Rois des Tombes. Insiste dessus.'],
-      coince: 'La caravane de la scène suivante peut les recueillir à tout moment.' } },
+    notes: { min: '12 min', but: 'Un relais : le cap, le chemin, la corde. Et la disparition d’Anselm.', faire: [
+      'L’ordre est imposé, mais ils choisissent qui fait quoi. L’élan passe de l’un à l’autre.',
+      'Pendant la marche, demande à deux joueurs : « De quoi parlez-vous pour ne pas penser à la soif ? »',
+      'La corde est coupée, pas rompue. Laisse-les le remarquer.'],
+      coince: 'Une lueur au loin : la tente de Yasmina.' } },
 
-  { id: 'yasmina', act: 1, type: 'puzzle', kind: 'riddle', bg: [1, 2], k: 'Énigme', t: 'La marchande qui n’a pas d’ombre', p: [
+  { id: 'yasmina', butin: { or: 0, it: ['anneau'] }, fig: ['capuche', 1], act: 1, type: 'puzzle', kind: 'riddle', bg: [1, 2], k: 'Énigme', t: 'La marchande qui n’a pas d’ombre', p: [
     'Une tente, un feu, une théière. Yasmina vous sert à boire. Le feu n’éclaire aucune ombre derrière elle.',
-    '« J’ai mille marchandises. Je ne prends pas d’or. Répondez à ma devinette, et je vous donnerai de quoi parler à un roi. »'],
+    '« Votre ami à la cuillère ? Un homme en noir l’a emmené vers la Pyramide. J’ai mille marchandises, et ce renseignement était gratuit. »',
+    '« Le prochain ne l’est pas. Répondez à ma devinette, et je vous donnerai de quoi parler à un roi. »'],
     q: '« Plus je suis grande, moins on me voit. J’habite les tombes avant les morts. Un enfant me craint, une bougie me tue. »', a: 'L’obscurité',
     win: 'Yasmina sourit et vous tend un anneau d’os. « Devant Settra, ne dites jamais “servir”. Il ne supporte ce mot que dans une phrase : Settra ne sert pas. »',
     hints: ['Elle est dans cette tente, derrière vous.', 'On la chasse en allumant quelque chose.'],
@@ -398,9 +475,18 @@ const SCENES = [
       'Elle répond volontiers aux questions, une par personne, contre un souvenir du personnage.'],
       coince: 'Donne les deux indices, puis elle souffle la bougie.' } },
 
-  { id: 'scorpion', act: 1, type: 'fight', bg: [1, 2], k: 'Combat', t: 'Ce qui dort sous le sable', p: [],
+  { id: 'bazar', act: 1, type: 'shop', fig: ['capuche', 1], bg: [1, 2], k: 'Boutique', t: 'Le bazar sans ombre', p: [
+    'Yasmina déroule un tapis. Les objets y étaient déjà.',
+    '« Tout a appartenu à quelqu’un qui a dit : je reviens tout de suite. »'],
+    stock: [['gnole', 10], ['grimoire', 20], ['bottes', 20], ['cuir', 25], ['bombe', 15], ['larme', 30]],
+    notes: { min: '5 min', but: 'Dépenser le butin avant le scorpion.', dire: 'Yasmina ne vante rien. Elle dit seulement comment l’objet a échoué.', faire: [
+      'Pousse-les à penser équipe : qui prend les coups ? qui soigne ?',
+      'Ils sont à sec ? Yasmina échange 10 couronnes contre un vrai souvenir du personnage, raconté à voix haute. Ajoute-les dans ton panneau.'],
+      coince: 'Le vent se lève, elle replie son tapis.' } },
+
+  { id: 'scorpion', butin: { or: 20, it: ['dard'] }, act: 1, type: 'fight', bg: [1, 2], k: 'Combat', t: 'Ce qui dort sous le sable', p: [],
     foes: [
-      { n: 'Scorpion des tombes', ic: 'scorpion', hp: 26, def: 9, dmg: 4, atk: 2 },
+      { n: 'Scorpion des tombes', ic: 'scorpion', hp: 30, def: 9, dmg: 4, atk: 2 },
       { n: 'Nuée de scarabées', ic: 'scarabee', hp: 8, def: 7, dmg: 2, atk: 1 },
     ], win: 'Le scorpion s’effondre. Dans son ventre de pierre, un prêtre momifié vous regarde avec reproche.',
     notes: { min: '15 min', but: 'Le gros monstre de la session.', faire: [
@@ -412,12 +498,14 @@ const SCENES = [
   { id: 'khemri', act: 1, type: 'text', bg: [1, 2], k: 'La cité des rois', t: 'Khemri', p: [
     'Des centaines de pyramides sous la lune. Des avenues larges comme des fleuves. Et pas un souffle.',
     'Le long de la voie royale, dix mille squelettes se tiennent au garde-à-vous. Ils tournent la tête, tous en même temps.',
+    'Au premier rang, entre deux lanciers, il y a une chèvre. Vivante. Elle mâche un morceau de drapeau.',
     'Un héraut sans mâchoire vous désigne d’un doigt d’os. La foule s’ouvre. Tout au bout, il y a un trône.'],
     notes: { min: '4 min', but: 'La grande image de la campagne. Prends ton temps.', faire: [
-      'Fais une pause après « tous en même temps ».', 'Personne ne les attaque. C’est plus inquiétant.'],
+      'Fais une pause après « tous en même temps », puis une plus longue après la chèvre.',
+      'C’est bien Volkmar, la chèvre de Greta. Elle a suivi Krohl par la porte. Ici, elle a été nommée capitaine.', 'Personne ne les attaque. C’est plus inquiétant.'],
       coince: 'S’ils veulent fuir, dix mille squelettes font un pas, un seul, à l’unisson.' } },
 
-  { id: 'settra', act: 1, type: 'approach', bg: [2, 1], k: 'Audience royale', t: 'Settra l’Impérissable', p: [
+  { id: 'settra', fig: ['masque', 0], act: 1, type: 'approach', bg: [2, 1], k: 'Audience royale', t: 'Settra l’Impérissable', p: [
     'Le Roi des Rois se penche. Son masque d’or ne bouge pas quand il parle.',
     '« DES VIVANTS. EXPLIQUEZ CETTE FAUTE DE GOÛT. »'],
     opts: [
@@ -432,7 +520,7 @@ const SCENES = [
       'Quoi qu’il arrive, il leur impose l’épreuve du soleil.'],
       coince: 'Il s’ennuie et ordonne l’épreuve.' } },
 
-  { id: 'miroirs', act: 1, type: 'puzzle', kind: 'mirrors', bg: [2, 1], k: 'Énigme', t: 'L’épreuve de Ptra', p: [
+  { id: 'miroirs', butin: { or: 0, it: ['larme'] }, act: 1, type: 'puzzle', kind: 'mirrors', bg: [2, 1], k: 'Énigme', t: 'L’épreuve de Ptra', p: [
     '« PTRA EST LE SOLEIL. FAITES-LE ENTRER DANS MA MAISON. » Tournez les miroirs. Le rayon doit traverser les trois gemmes et atteindre la porte.'],
     w: 7, h: 5, start: [0, 0], goal: [6, 3], gems: [[1, 2], [4, 1], [5, 2]],
     mirrors: [[3, 0, 0], [3, 3, 1], [1, 3, 0], [1, 1, 1], [5, 1, 1], [5, 3, 0]],
@@ -443,17 +531,27 @@ const SCENES = [
       'Le rayon fait une boucle vers la gauche avant de repartir vers la porte.'],
       coince: 'Le bouton « Résoudre » de ton panneau termine l’énigme.' } },
 
-  { id: 'reine', act: 1, type: 'text', bg: [2, 1], k: 'La chambre effacée', t: 'La Reine sans Nom', p: [
+  { id: 'reine', fig: ['masque', 2], act: 1, type: 'text', bg: [2, 1], k: 'La chambre effacée', t: 'La Reine sans Nom', p: [
     'Derrière la porte, un tombeau. Sur chaque mur, un nom a été martelé, des milliers de fois.',
     'Elle est là, assise au bord du sarcophage. « Il a pris mon cœur pour s’en servir. Il a pris mon nom pour que personne ne me pleure. »',
     '« Mon nom est caché dans la Pyramide noire. Avec lui, je peux briser le rituel. Sans lui, je ne suis que votre malédiction. »',
-    '« Et si je récupère mon cœur, vous devrez choisir ce que j’en fais. »'],
+    '« Je marcherai avec vous. Là-bas, je ne serai plus qu’une voix. Et si nous reprenons mon cœur, c’est vous qui choisirez ce qu’il devient. »'],
     notes: { min: '6 min', but: 'Rendre la reine touchante, et annoncer le choix final.', dire: 'Elle est lasse et digne. Elle a de l’humour, un humour de quatre mille ans d’âge.', faire: [
       'Demande : « L’un de vous veut-il lui poser une question ? » Elle répond franchement, une fois à chacun.',
       'Elle ignore qui a ouvert son sarcophage à Altdorf. Regarde s’ils osent le lui avouer.'],
       coince: 'Deux objectifs pour la session 3 : trouver son nom, reprendre son cœur.' } },
 
-  { id: 'goules', act: 1, type: 'fight', bg: [1, 3], k: 'Combat', t: 'La chaussée des affamés', p: [],
+  { id: 'chemin', act: 1, type: 'puzzle', kind: 'seq', bg: [2, 1], k: 'Énigme à trois', t: 'Le chemin des étoiles', p: ['La reine pose un doigt sur chaque front. Chacun reçoit un tiers du chemin. Interdiction de parler : mimez.'],
+    vis: [[4, 5], [0, 2], [3, 1]], cards: [{ ic: 'serpent' }, { ic: 'ankh' }, { ic: 'soleil' }, { ic: 'scarabee' }, { ic: 'oeil' }, { ic: 'faucon' }], sol: [4, 0, 3, 5, 2, 1],
+    win: 'Six étoiles s’allument au plafond et glissent vers le sud. Un passage s’ouvre, droit vers la Pyramide noire.',
+    hints: ['Chacun a vu deux symboles, avec leur numéro. Montrez d’abord le numéro avec les doigts.', 'Le premier symbole ne cligne jamais.', 'Le dernier est une croix à boucle.'],
+    notes: { min: '8 min', but: 'Fou rire garanti : ils doivent mimer, sans un mot.', faire: [
+      'Un joueur regarde, les deux autres ferment les yeux. Clique « Montrer », puis « Cacher ».',
+      'Ensuite, plus un mot ni un son : seulement des gestes. Celui qui parle perd 1 Blessure (bouton − dans ton panneau).',
+      'Solution : œil, serpent, scarabée, faucon, soleil, ankh (la croix à boucle).'],
+      coince: 'Autorise les bruits d’animaux.' } },
+
+  { id: 'goules', butin: { or: 10, it: ['gnole'] }, act: 1, type: 'fight', bg: [1, 3], k: 'Combat', t: 'La chaussée des affamés', p: [],
     foes: [
       { n: 'Goule', ic: 'goule', hp: 7, def: 7, dmg: 2, atk: 1 },
       { n: 'Goule bavarde', ic: 'goule', hp: 7, def: 7, dmg: 2, atk: 1 },
@@ -484,19 +582,21 @@ const SCENES = [
       'Les Blessures sont soignées. Rappelle les points de Destin restants : c’est ce soir qu’il faut les dépenser.'],
       coince: 'Parle plus bas que d’habitude. Ça marche toujours.' } },
 
-  { id: 'couloir', act: 2, type: 'approach', bg: [2, 2], k: 'Le couloir', t: 'Le tunnel qui respire', p: [
-    'Le couloir se contracte, comme une gorge. Les dalles s’enfoncent. Des lames sortent des murs, au rythme d’une respiration.'],
+  { id: 'couloir', act: 2, type: 'chain', bg: [2, 2], k: 'Le tunnel', t: 'Le tunnel qui respire', p: [
+    'Le couloir se contracte, comme une gorge. Des lames sortent des murs, au rythme d’une respiration.',
+    'Seul, personne ne passe. À trois, peut-être.'],
     opts: [
-      { t: 'Courir entre deux souffles', s: 'A', d: 9, ok: 'Vous passez à l’instant exact. La lame vous coupe une mèche.', prix: 'Vous passez. Pas votre manteau.', ko: 'Vous avez compté trop vite.', dmg: 4 },
-      { t: 'Bloquer le mécanisme', s: 'F', d: 9, ok: 'Vous coincez la mâchoire de pierre. Elle gémit, comme quelqu’un.', prix: 'Vous tenez assez longtemps pour les autres. Votre arme est tordue.', ko: 'La pierre pousse plus fort que vous.', dmg: 4 },
-      { t: 'Parler aux murs', s: 'P', d: 11, ok: 'Vous demandez pardon aux morts. Les lames s’arrêtent. Une voix murmure : « Le babouin est honnête, mais pas ici. »', prix: 'Les lames ralentissent. On vous écoute.', ko: 'Ils répondent. Tous à la fois.', dmg: 2 },
+      { t: 'Bloquer la mâchoire', s: 'F', d: 8, ok: 'Vous coincez la pierre sur votre dos. Elle gémit, comme quelqu’un. « Allez-y ! »', prix: 'Vous tenez assez longtemps pour les autres. Votre arme est tordue.', ko: 'La pierre pousse plus fort que vous.', dmg: 3 },
+      { t: 'Courir entre deux souffles', s: 'A', d: 9, ok: 'Vous passez à l’instant exact et tirez le levier, de l’autre côté.', prix: 'Vous passez. Pas votre manteau. Le levier résiste, puis cède.', ko: 'Vous avez compté trop vite.', dmg: 4 },
+      { t: 'Calmer les morts', s: 'P', d: 9, ok: 'Vous demandez pardon aux esclaves emmurés. Les lames s’arrêtent. Une voix murmure : « Un seul des quatre dit vrai. »', prix: 'Les lames ralentissent. On vous écoute.', ko: 'Ils répondent. Tous à la fois. Vous sortez de là en rampant.', dmg: 2 },
     ],
-    notes: { min: '10 min', but: 'Le piège physique de la session.', faire: [
+    notes: { min: '10 min', but: 'Le piège à trois. Chacun tient la vie des autres.', faire: [
+      'Demande au premier : « Combien de temps peux-tu tenir ? » et regarde les deux autres paniquer.',
       'Laisse-les proposer des idées folles avec leurs objets. Le poulet peut être très utile.',
-      'La phrase sur le babouin prépare l’énigme suivante.'],
+      'La voix annonce la règle de l’énigme suivante.'],
       coince: 'La reine peut retenir les murs quelques secondes, contre un sourire las.' } },
 
-  { id: 'jarres', act: 2, type: 'puzzle', kind: 'seq', bg: [2, 2], k: 'Énigme', t: 'Les quatre gardiens', p: [
+  { id: 'jarres', butin: { or: 10, it: ['larme'] }, act: 2, type: 'puzzle', kind: 'seq', bg: [2, 2], k: 'Énigme', t: 'Les quatre gardiens', p: [
     'Quatre jarres à tête sculptée parlent à tour de rôle. Une seule dit la vérité. Dans laquelle se cache le nom de la reine ?'],
     cards: [
       { ic: 'faucon', t: 'Le Faucon', d: '« Le nom est chez le Chacal. »' },
@@ -525,17 +625,41 @@ const SCENES = [
       'Celui qui avoue regagne un point de Destin. Annonce-le après, pas avant.'],
       coince: 'Un joueur mal à l’aise peut se taire : c’est un choix prévu.' } },
 
-  { id: 'momies', act: 2, type: 'fight', bg: [2, 2], k: 'Combat', t: 'Les architectes emmurés', p: [],
+  { id: 'momies', butin: { or: 25, it: ['masque'] }, act: 2, type: 'fight', bg: [2, 2], k: 'Combat', t: 'Les architectes emmurés', p: [],
     foes: [
-      { n: 'Maître d’œuvre', ic: 'masque', hp: 16, def: 8, dmg: 4, atk: 1 },
-      { n: 'Contremaître', ic: 'masque', hp: 14, def: 8, dmg: 3, atk: 1 },
+      { n: 'Maître d’œuvre', ic: 'masque', v: 1, hp: 16, def: 8, dmg: 4, atk: 1 },
+      { n: 'Contremaître', ic: 'masque', v: 1, hp: 14, def: 8, dmg: 3, atk: 1 },
     ], win: 'Les bandelettes retombent. Sous l’une d’elles, un plan : la salle du rituel est juste au-dessus.',
     notes: { min: '12 min', but: 'Échauffement avant le final. Facultatif.', faire: [
       'Les momies sont lentes et désolées. Elles s’excusent en frappant.',
       'Si l’un des héros a obtenu un bel aveu à la pesée, une des momies peut s’incliner et le laisser passer.'],
       coince: 'S’il reste moins de 50 minutes, saute ce combat.' } },
 
-  { id: 'rituel', act: 2, type: 'approach', bg: [1, 3], k: 'Le sommet', t: 'Le rituel', p: [
+  { id: 'derniere', act: 2, type: 'shop', fig: ['capuche', 1], bg: [2, 2], k: 'Boutique', t: 'La dernière échoppe', p: [
+    'Au détour d’un couloir, une théière fume. Yasmina vous attend, assise au milieu de nulle part.',
+    '« Dernière boutique avant la fin du monde. Je ne reprends pas les invendus. »'],
+    stock: [['gnole', 10], ['bombe', 15], ['larme', 20], ['gants', 20], ['cuir', 25]],
+    notes: { min: '4 min', but: 'Tout dépenser avant le final.', faire: [
+      'Préviens-les : après, l’or ne servira plus à rien.',
+      'Laisse-les redistribuer leurs objets : le bouton « Donner » de ton panneau les fait passer d’un héros à l’autre.'],
+      coince: 'Quand ils se retournent, il n’y a plus qu’une théière, tiède.' } },
+
+  { id: 'offre', act: 2, type: 'vote', bg: [2, 2], fig: ['capuche', 0], k: 'La voix de Krohl', t: 'Un seul d’entre vous', p: [
+    '« Je n’ai besoin que d’un complice. Livrez-moi les deux autres, et la marque quittera votre paume. Vous vivrez. Riche. Seul. »',
+    'Fermez tous les yeux. Au signal, main ouverte pour trahir, poing fermé pour rester.'],
+    opts: [
+      { t: 'Trois poings', d: 'Personne ne trahit.', fate: 1, r: ['Le silence dure. Puis la voix de Krohl se fissure. « Vous êtes… tous les trois… idiots. »', 'Vos trois marques brillent ensemble. Pour la première fois, la reine rit. Chacun regagne un point de Destin.'] },
+      { t: 'Une main', d: 'Quelqu’un a accepté.', dmg: 2, fx: ['boss', 0, 5], r: ['Une marque s’éteint. Une seconde de soulagement, une seule. Puis elle se rallume, plus brûlante. Krohl ment toujours.', '« Merci », dit la voix. « C’était l’un de vous. Je vous laisse deviner lequel. » Chacun perd 2 Blessures, et Krohl se renforce.'] },
+      { t: 'Deux mains ou plus', d: 'La confiance est morte.', dmg: 3, fx: ['boss', 0, 8], r: ['Krohl rit si fort que la pyramide tremble. « Deux ! Et on dit que c’est moi, le monstre. »', 'Les marques vous brûlent jusqu’à l’os. Chacun perd 3 Blessures, et Krohl se renforce.'] },
+    ],
+    notes: { min: '8 min', but: 'Le grand moment de confiance entre joueurs.', faire: [
+      'Baisse la voix. Laisse-les discuter une minute AVANT de fermer les yeux, pas après.',
+      'Compte jusqu’à trois, regarde les mains, fais-les refermer, puis seulement ouvrir les yeux.',
+      'Ne révèle jamais qui a trahi. S’il y a un traître, savoure le silence.',
+      'Clique le résultat, puis → pour la suite.'],
+      coince: 'S’ils rient, attends. Le deuxième « fermez les yeux » sera sérieux.' } },
+
+  { id: 'rituel', fig: ['coeur', 1], act: 2, type: 'approach', bg: [1, 3], k: 'Le sommet', t: 'Le rituel', p: [
     'Le cœur de la reine flotte dans un feu vert. Frère Anselm est enchaîné dessous. Il vous voit et tente de sourire. « Bonsoir. Pardon pour le dérangement. »',
     'Krohl ne se retourne même pas. « Ah. Mes employés. Vous venez pour la tournée ? »'],
     opts: [
@@ -550,9 +674,9 @@ const SCENES = [
 
   { id: 'boss', act: 2, type: 'fight', bg: [1, 3], k: 'Combat final', t: 'Valdemar Krohl', p: [],
     foes: [
-      { n: 'Valdemar Krohl', ic: 'capuche', hp: 38, def: 9, dmg: 4, atk: 2 },
-      { n: 'Garde noir', ic: 'crane', hp: 9, def: 8, dmg: 3, atk: 1 },
-      { n: 'Garde noir', ic: 'crane', hp: 9, def: 8, dmg: 3, atk: 1 },
+      { n: 'Valdemar Krohl', ic: 'capuche', hp: 50, def: 9, dmg: 4, atk: 2 },
+      { n: 'Garde noir', ic: 'crane', v: 2, hp: 9, def: 8, dmg: 3, atk: 1 },
+      { n: 'Garde noir', ic: 'crane', v: 2, hp: 9, def: 8, dmg: 3, atk: 1 },
     ], win: 'Krohl tend la main vers une ombre immense, derrière lui. L’ombre le regarde. Puis elle le prend, lui, et se referme.',
     notes: { min: '20 min', but: 'Le grand final.', faire: [
       'Quand Krohl passe sous la moitié de ses Blessures, dis : « Derrière lui, une ombre à la couronne immense tourne la tête vers vous. » C’est Nagash. Il ne fait que regarder.',
@@ -560,7 +684,7 @@ const SCENES = [
       'Récompense les actions spectaculaires avec le bouton +1.'],
       coince: 'Tout le monde à terre ? La reine se relève et rend 5 Blessures à chacun. Une fois.' } },
 
-  { id: 'choix', act: 2, type: 'choice', bg: [1, 0], k: 'Le dernier choix', t: 'Un cœur dans vos mains', p: [
+  { id: 'choix', fig: ['coeur', 0], act: 2, type: 'choice', bg: [1, 0], k: 'Le dernier choix', t: 'Un cœur dans vos mains', p: [
     'Le cœur bat, tiède, dans vos mains. La reine vous regarde. Elle ne demande rien.'],
     opts: [
       { t: 'Le lui rendre', d: 'Elle redeviendra ce qu’elle était.', r: ['Elle le pose dans sa poitrine, et respire. Une fois, une seule, comme on goûte un vin.', '« Néféret », dit-elle. « J’avais oublié comme c’était joli. »', 'Au matin, un vent chaud traverse Khemri. Settra, sur son trône, incline la tête d’un millimètre. Dix mille soldats en parlent encore.', 'Le soleil s’efface de vos paumes. Vous êtes vivants.'] },
@@ -573,7 +697,7 @@ const SCENES = [
       'En cas de désaccord, laisse celui qui tient le cœur décider.'],
       coince: 'Demande à chacun : « Et ton personnage, il voudrait quoi ? »' } },
 
-  { id: 'epilogue', act: 2, type: 'text', bg: [0, 0], k: 'Trois semaines plus tard', t: 'Le Griffon Borgne', p: [
+  { id: 'epilogue', fig: ['chevre', 1], act: 2, type: 'text', bg: [0, 0], k: 'Trois semaines plus tard', t: 'Le Griffon Borgne', p: [
     'Il pleut sur Altdorf. Greta pose quatre pintes sur la table. La quatrième est pour Anselm, qui n’a jamais bu de sa vie.',
     'Sur le mur, une ardoise encadrée : « 14 pintes, 1 chèvre ».',
     'La porte s’ouvre. Une chèvre entre, seule, très digne. Elle porte autour du cou un anneau d’or au sceau de Settra.',
@@ -586,6 +710,45 @@ const SCENES = [
   { id: 'fin3', act: 2, type: 'end', bg: [1, 0], k: 'Fin', t: 'Trois nuits pour mourir', p: ['Vous avez survécu.', 'Pour l’instant.'], rays: 0,
     notes: { min: '', but: 'Applaudis-les. Puis laisse-les t’applaudir.', faire: ['Demande si quelqu’un veut une suite. Nagash connaît peut-être un nom.'] } },
 ]
+
+// Phrase à dire pour passer d'une scène à la suivante
+const VERS = {
+  monde: 'Mais avant de parler des morts, parlons de vous.',
+  heros: 'Voilà qui vous étiez hier soir. Maintenant… fermez les yeux.',
+  morgue: 'Il recule contre le mur. Il tient quelque chose de brillant.',
+  anselm: 'Quelque part au-dessus, une cloche se met à sonner.',
+  marque: 'La vision s’efface. Il vous reste une ardoise, et une adresse.',
+  auberge: 'Greta pose trois bières. À la première gorgée, quelque chose remonte.',
+  souvenirs: 'Le sarcophage. La maison Kessel. C’est à deux rues.',
+  kessel: 'La lumière bleue s’arrête. Puis elle se tourne vers vous.',
+  squelettes: 'Dans le silence, un déclic. Le coffre du cabinet vous attend.',
+  coffre: 'L’écriture des lettres est belle, régulière. C’est celle d’un homme très calme.',
+  lettres: 'Sur le plan, une pyramide, là où il n’y a qu’une place vide. Il va falloir de l’équipement.',
+  college: 'Vous descendez. Cent marches. L’air devient chaud, et sec.',
+  desert: 'Au loin, l’horizon se lève. Ce n’est pas une montagne, c’est une tempête.',
+  marche: 'La nuit tombe d’un coup. Une seule lumière, une tente.',
+  yasmina: '« Et maintenant, les affaires. »',
+  scorpion: 'Derrière la dune, la lune se lève sur une ville.',
+  khemri: 'Le trône bouge. Non : c’est celui qui est assis dessus.',
+  settra: '« ASSEZ PARLÉ. PROUVEZ-LE. »',
+  miroirs: 'Dans la lumière, une porte que personne n’avait vue depuis quarante siècles.',
+  reine: '« Approchez. Tous les trois. Et taisez-vous. »',
+  chemin: 'Le passage débouche sur une chaussée de dalles noires. Quelqu’un y mange. Bruyamment.',
+  goules: 'Il n’y a plus rien entre vous et la porte.',
+  dedans: 'Le couloir se resserre. Puis il se desserre. Il respire.',
+  couloir: 'De l’autre côté, quatre visages de pierre vous attendaient.',
+  jarres: 'Néféret. Le nom résonne, et le sol s’ouvre sur une salle immense.',
+  pesee: 'Les plateaux s’immobilisent. Dans les murs, quelque chose applaudit.',
+  momies: 'Dans le couloir suivant, une odeur de thé à la menthe.',
+  derniere: 'Vous montez. Une voix très polie vous parle à l’oreille.',
+  echoppe: 'Équipés, vous suivez le plan jusqu’à la place vide.',
+  bazar: 'La théière se met à trembler. Quand vous relevez la tête, Yasmina n’est plus là.',
+  offre: 'La dernière porte est ouverte. Une lumière verte en sort.',
+  rituel: 'Krohl referme son livre. « Bien. Nous avons essayé d’être civilisés. »',
+  boss: 'Le feu vert s’éteint. Le cœur tombe. L’un de vous le rattrape.',
+  choix: 'Le soleil se lève. Quelque part, très loin, une taverne ouvre.',
+  epilogue: 'Dehors, la pluie s’arrête.',
+}
 
 // Dessins au trait, viewBox 100×100. Tous originaux.
 const ICONS = {
@@ -604,6 +767,15 @@ const ICONS = {
   chacal: '<path d="M34 34L30 6l16 20h8L70 6l-4 28q4 12-4 24l-8 20h-8l-8-20q-8-12-4-24Z"/><path d="M50 78v-8M24 92q2-30 14-34M76 92q-2-30-14-34"/><circle cx="42" cy="42" r="3" class="f"/><circle cx="58" cy="42" r="3" class="f"/>',
   babouin: '<path d="M22 62Q14 18 50 14q36 4 28 48-6 24-28 26-22-2-28-26Z"/><path d="M34 44q16-14 32 0-2 14-6 20 0 12-10 12t-10-12q-4-6-6-20ZM45 66h10"/><circle cx="43" cy="46" r="3" class="f"/><circle cx="57" cy="46" r="3" class="f"/>',
   homme: '<path d="M26 88Q18 20 50 14q32 6 24 74H64l-2-24H38l-2 24Z"/><path d="M36 40q14-10 28 0v14q-4 14-14 14T36 54ZM46 58h8M50 68v14"/><circle cx="43" cy="46" r="2.6" class="f"/><circle cx="57" cy="46" r="2.6" class="f"/>',
+  fiole: '<path d="M42 10h16M45 10v24L26 70q-8 20 14 20h20q22 0 14-20L55 34V10M33 60h34"/><circle cx="44" cy="74" r="4" class="f"/><circle cx="56" cy="68" r="2.5" class="f"/>',
+  cuirasse: '<path d="M30 14l12 8h16l12-8 14 16-10 16 4 36q-28 14-56 0l4-36-10-16ZM50 22v66M28 58q22 10 44 0"/>',
+  bottes: '<path d="M30 10h26v44q22 6 28 18 2 12-8 12H30ZM30 24h26M30 74h52M44 84v6"/>',
+  grimoire: '<path d="M20 14h52q8 0 8 8v64H28q-8 0-8-8ZM20 78q0-8 8-8h52M50 26l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1Z"/>',
+  bombe: '<circle cx="46" cy="60" r="28"/><path d="M60 34l8-10M66 24q8-12 18-4M84 8v10M92 22H82M32 52q4-10 14-12"/>',
+  anneau: '<circle cx="50" cy="62" r="27"/><circle cx="50" cy="62" r="19"/><path d="M40 30l10-20 10 20-10 8Z"/>',
+  gants: '<path d="M30 90V60L18 42q0-8 8-6l10 12V18q5-7 9 0v20V12q5-7 10 0v26V18q5-6 9 0v24-14q5-5 9 0v34L66 72v18ZM30 78h36"/>',
+  larme: '<path d="M50 8q30 38 30 54a30 30 0 0 1-60 0Q20 46 50 8ZM36 62q0 14 14 16"/>',
+  bourse: '<path d="M36 28q-28 26-22 48 6 16 36 16t36-16q6-22-22-48ZM36 28h28M38 28l-8-16q20 8 40 0l-8 16"/><circle cx="50" cy="62" r="11"/>',
   crane: '<path class="b" d="M20 44Q20 10 50 10t30 34q0 14-9 20l-2 12H31l-2-12q-9-6-9-20Z"/><path d="M34 80h32v10H34ZM42 80v10M50 80v10M58 80v10"/><path class="e" d="M29 42q8-8 16 1-1 12-9 12-7-1-7-13ZM71 42q-8-8-16 1 1 12 9 12 7-1 7-13Z"/><path d="M50 56l-4 9h8ZM55 11l-5 10 6 6"/>',
   goule: '<path class="b" d="M22 40L8 24l20 2Q38 10 50 10t22 16l20-2-14 16q2 24-10 38-8 12-18 12T32 78Q20 64 22 40Z"/><path class="e" d="M32 42l14 6-3 6q-9 0-11-12ZM68 42l-14 6 3 6q9 0 11-12Z"/><path d="M34 66q16-6 32 0-4 14-16 14T34 66ZM39 65l3 7 3-8M61 65l-3 7-3-8M50 54v5"/>',
   scorpion: '<path class="b" d="M36 48q14-9 28 0l4 18q-4 18-18 20-14-2-18-20Z"/><path d="M50 44q-4-14 8-20 14-4 16-14-12-6-16 2M34 58h32M33 68h34M37 77h26"/><path d="M35 52Q18 48 18 34 8 30 10 16q8 0 10 10 6-8 10-2 0 10-10 11M65 52q17-4 17-18 10-4 8-18-8 0-10 10-6-8-10-2 0 10 10 11M32 62l-20 2-6 12M34 74l-16 8-2 10M68 62l20 2 6 12M66 74l16 8 2 10"/><circle class="e" cx="44" cy="53" r="3"/><circle class="e" cx="56" cy="53" r="3"/>',
@@ -616,7 +788,7 @@ const icon = (n, c = '') => `<svg class="ic ${c}" viewBox="0 0 100 100" aria-hid
 // 0 ville (0 Altdorf, 1 pyramide de lumière) · 1 désert (0 éclipse, 1 jour, 2 nuit, 3 pyramide noire) · 2 salle (0 crypte, 1 or, 2 noire)
 const FRAG = `
 precision highp float;
-uniform vec2 R; uniform float T, K; uniform vec2 A, B; uniform float D;
+uniform vec2 R; uniform float T, K; uniform vec2 A, B, O; uniform float D, W; uniform vec4 F;
 float h1(float n){ return fract(sin(n*127.1)*43758.5453); }
 float h2(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); }
 float ns(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f);
@@ -682,33 +854,53 @@ vec3 desert(vec2 p,float v){
   return c;
 }
 
-float roof(float x,float s,float k){ // silhouette d'une rangée de maisons
-  float i=floor(x*s),f=fract(x*s)-.5; float r=h1(i+k*31.),t=h1(i*1.7+k*13.);
-  float b=.1+.13*r+(.5-abs(f))*.17*(.5+t);
-  if(t>.8) b+=.16*smoothstep(.17,.0,abs(f))+.07*step(abs(f),.1);
-  return b;
+vec4 maison(float x,float y,float s,float k,float haze){ // rgb + présence ; une rangée de façades
+  float i=floor(x*s),f=fract(x*s)-.5; float r=h1(i+k*31.),r2=h1(i*1.7+k*13.),r3=h1(i*3.1+k*7.);
+  float mur=.07+.12*r; float toit=mur+(.5-abs(f))*(.22+.2*r2); float tour=step(.74,r3); 
+  float w=.17; if(tour>.5){ float flc=abs(f)-w; toit=max(toit*.8,flc<0.?mur+.19+(w-abs(f))*(1.1+r2):0.); }
+  float ch=step(abs(f-.24),.035)*step(r3,.7); toit=max(toit,ch*(mur+.19));
+  if(y>toit) return vec4(0);
+  vec3 c=mix(vec3(.028,.022,.036),vec3(.05,.034,.036),r); float mt=tour>.5&&abs(f)<w?mur+.17:mur;
+  if(y<mt){ float bm=min(min(abs(fract(y*17.)-.5),abs(fract(f*5.+.5)-.5)*1.2),abs(fract(f*5.+y*17.)-.5)*1.4); c=mix(c*.55,c*1.55,smoothstep(.02,.09,bm));
+    vec2 g=vec2((f+.5)*6.,y*20.); vec2 id=floor(g),q=fract(g)-.5; float on=step(.6,h2(id+vec2(i*7.,k*3.)))*step(abs(f),.42);
+    float ar=max(abs(q.x)-.2,max(q.y-.1-.22*sqrt(max(0.,1.-q.x*q.x*25.)),-q.y-.32)); float win=smoothstep(.03,.0,ar)*step(g.y,mt*20.-.4)*step(1.,g.y);
+    float cr=step(.03,abs(q.x))*step(.025,abs(q.y+.05)); float fl=.75+.25*sin(T*(1.5+h2(id)*4.)+h2(id+i)*50.);
+    c+=vec3(1.,.5,.15)*on*(win*cr*fl*1.05+.10*exp(-length(q)*4.)*fl); }
+  else c*=.75+.45*step(.35,fract(y*85.+.5*floor(x*s*14.)));
+  c+=vec3(.16,.15,.2)*smoothstep(.008,.0,toit-y);
+  return vec4(mix(c,vec3(.15,.11,.19),haze),1.);
+}
+vec3 cite(vec2 p,float v,float ec){
+  vec3 lo=vec3(.36,.22,.3),hi=vec3(.018,.026,.075);
+  vec3 c=mix(lo,hi,smoothstep(-.25,.4,p.y)); c+=stars(p)*.7*smoothstep(.08,.4,p.y);
+  float m=length(p-vec2(.5,.27)); float g=length(p-vec2(.3,.37));
+  float n1=fbm(vec2(p.x*1.8-T*.022,p.y*4.2)); float cl=smoothstep(.42,.8,n1); float n2=fbm(vec2(p.x*1.8-T*.022+.09,p.y*4.2+.12));
+  c=mix(c,vec3(1.,.94,.8)*(.6+.55*fbm(p*22.)),smoothstep(.085,.081,m)); c+=vec3(.75,.66,.5)*.3*exp(-m*5.);
+  c=mix(c,vec3(.4,1.,.4)*(.5+.6*fbm(p*36.)),smoothstep(.03,.027,g)); c+=vec3(.15,.7,.22)*.4*exp(-g*12.);
+  vec3 cc=vec3(.085,.075,.13)+vec3(.5,.42,.34)*max(n1-n2,0.)*3.*exp(-m*2.2)+vec3(.12,.6,.2)*max(n1-n2,0.)*2.*exp(-g*5.); cc+=ec*vec3(.5,.55,.85)*(.35+n1);
+  c=mix(c,cc,cl*.82); c+=ec*vec3(.16,.18,.3);
+  if(v>.5){ vec2 q=(p-vec2(0.,-.3))/.62; float w=(1.-q.y)*.92; float ins=step(0.,q.y)*step(abs(q.x),w)*step(q.y,1.);
+    float e=q.y>1.?length(q-vec2(0.,1.)):q.y<0.?9.:abs(abs(q.x)-w)*.74;
+    vec3 gd=vec3(1.,.8,.4); float sh=fbm(vec2(q.x*5.,q.y*9.-T*.35));
+    c=mix(c,gd*(.1+.55*sh*sh),ins*.75); c+=gd*.018/(e+.016); c+=gd*.008/(abs(q.x+.28*(1.-q.y))+.02)*ins; c+=gd*ins*.25*smoothstep(.47,.5,abs(fract(q.y*9.-T*.12)-.5));
+    float hal=length(p-vec2(0.,.32)); c+=gd*.5*exp(-hal*7.)*(.8+.2*sin(T*2.)); c+=gd*.2*smoothstep(.6,.0,hal)*pow(fbm(vec2(atan(p.x,abs(p.y-.32)+.001)*5.,T*.2)),2.)*2.; }
+  else { // cathédrale de Sigmar
+    vec2 q=p-vec2(.7,-.3); float ax=abs(q.x); float h=ax<.05?.5+(.05-ax)*3.4:0.; float fx=abs(ax-.115); h=max(h,fx<.028?.36+(.028-fx)*4.:0.); h=max(h,ax<.16?.24+(.16-ax)*.35:0.); 
+    if(q.y<h){ vec3 k=vec3(.06,.045,.075)*(.8+.4*step(.1,fract(q.y*46.))); k+=vec3(.16,.14,.2)*smoothstep(.007,.0,h-q.y); 
+      float rr=length(q-vec2(0.,.3)); float an=atan(q.x,q.y-.3); float ro=smoothstep(.036,.032,rr); k+=vec3(1.,.55,.18)*ro*(.35+.65*step(.25,abs(sin(an*6.))))*step(.007,abs(rr-.017))*1.15; k+=vec3(1.,.5,.15)*.13*exp(-rr*20.);
+      float lx=abs(fract(q.x*22.)-.5); k+=vec3(1.,.5,.16)*step(lx,.16)*step(ax,.135)*step(.09,q.y)*step(q.y,.2+.012*cos(lx*9.))*.55*step(.3,h1(floor(q.x*22.))); c=k; } }
+  for(int i=0;i<3;i++){ float f=float(i); float x=p.x+f*3.7+T*.0028*(f+1.); vec4 h=maison(x,p.y+.3+f*.045,5.6-f*1.05,f,.62-f*.26); h.rgb+=ec*.05*h.w; if(h.w>.5)c=h.rgb;
+    c=mix(c,vec3(.3,.2,.27),.34*fbm(vec2(p.x*2.6+f*4.-T*.045,p.y*6.))*smoothstep(.14,-.24,p.y)); }
+  return c;
 }
 vec3 city(vec2 p,float v){
-  vec3 lo=vec3(.27,.2,.3),hi=vec3(.018,.025,.065); 
-  vec3 c=mix(lo,hi,smoothstep(-.25,.42,p.y)); c+=stars(p)*.6*smoothstep(.1,.4,p.y);
-  float cl=fbm(vec2(p.x*2.-T*.02,p.y*4.));
-  float m=length(p-vec2(.5,.27)); c=mix(c,vec3(.95,.9,.78)*(.65+.5*fbm(p*22.)),smoothstep(.085,.081,m)); c+=vec3(.6,.55,.45)*.25*exp(-m*5.);
-  float g=length(p-vec2(.3,.37)); c=mix(c,vec3(.4,1.,.4)*(.5+.6*fbm(p*36.)),smoothstep(.03,.027,g)); c+=vec3(.15,.6,.2)*.35*exp(-g*13.);
-  c=mix(c,vec3(.1,.09,.15),smoothstep(.45,.85,cl)*.8);
-  if(v>.5){ vec2 q=(p-vec2(-.0,-.3))/.62; float w=(1.-q.y)*.92; float ins=step(0.,q.y)*step(abs(q.x),w)*step(q.y,1.);
-    float e=q.y>1.?length(q-vec2(0.,1.)):q.y<0.?9.:abs(abs(q.x)-w)*.74;
-    vec3 gd=vec3(1.,.8,.4); float sh=fbm(vec2(q.x*5.,q.y*9.-T*.35)); 
-    c+=gd*ins*(.12+.4*sh*sh); c+=gd*.016/(e+.018); c+=gd*.007/(abs(q.x+.28*(1.-q.y))+.02)*ins;
-    c+=gd*.4*exp(-length(p-vec2(0.,.32))*8.)*(.8+.2*sin(T*2.)); }
-  for(int i=0;i<4;i++){ float f=float(i); float x=p.x+f*3.7+T*.0035*(f+1.); float s=5.4-f*.95;
-    float y=p.y+.33+f*.095; float b=roof(x,s,f)*(1.+f*.12);
-    if(y<b){ vec3 w=mix(vec3(.13,.1,.17),vec3(.013,.011,.022),f/3.); 
-      vec2 gr=vec2(x*s*5.,y*40.); vec2 id=floor(gr),fr=fract(gr)-.5; float on=step(.8,h2(id+f*7.));
-      float win=on*step(abs(fr.x),.24)*step(abs(fr.y),.32)*step(y,b-.05)*step(.02,y);
-      float fl=.7+.3*sin(T*(2.+h2(id)*5.)+h2(id)*50.);
-      w+=vec3(1.,.55,.18)*win*fl*(.45+.18*f); c=w+vec3(.09,.08,.1)*smoothstep(.006,.0,b-y); }
-    c=mix(c,lo*.85,.34*fbm(vec2(p.x*2.6+f*4.-T*.045,p.y*6.))*smoothstep(.12,-.28,p.y)); }
-  vec2 rp=vec2(p.x*60.+p.y*9.,p.y*3.+T*5.5); float rn=step(.965,h2(floor(rp)))*smoothstep(.5,.1,abs(fract(rp.x)-.5)); c+=vec3(.35,.4,.55)*rn*.17;
+  float k=floor(T*.16); float ec=step(.62,h1(k))*exp(-fract(T*.16)*16.)*(.6+.4*sin(T*70.)); vec3 c;
+  float eau=-.335; 
+  if(p.y>eau) c=cite(p,v,ec);
+  else { float d=eau-p.y; float o=(ns(vec2(p.x*9.+T*.3,d*95.-T*1.1))-.5)*(.012+d*.16)+(ns(vec2(p.x*34.,d*190.+T*1.9))-.5)*.01; c=cite(vec2(p.x+o,eau+d*1.55+abs(o)*.4),v,ec)*vec3(.6,.64,.78)*(.8-d*1.6); c+=vec3(.35,.3,.36)*smoothstep(.77,.95,ns(vec2(p.x*22.+T*.4,d*150.-T*1.4)))*.22; c=mix(c,vec3(.012,.012,.02),smoothstep(.006,.0,d)*.8); }
+  c=c*1.3+c*c*.5;
+  if(ec>.02){ float bx=(h1(k+3.)-.5)*1.2; float y=.5-p.y; float zz=bx+(fbm(vec2(y*5.,k))-.5)*.35+(fbm(vec2(y*19.,k+9.))-.5)*.07; c+=vec3(.75,.8,1.)*ec*.0035/(abs(p.x-zz)+.0025)*step(-.12,p.y); }
+  for(int i=0;i<2;i++){ float f=float(i); vec2 rp=vec2(p.x*(75.+f*55.)+p.y*(9.+f*4.),p.y*(2.6+f*1.4)+T*(5.5+f*2.)); float rn=step(.95,h2(floor(rp)+f*9.))*smoothstep(.5,.05,abs(fract(rp.x)-.5))*smoothstep(0.,.8,fract(rp.y)); c+=vec3(.4,.45,.6)*rn*(.13-.04*f); }
   return c;
 }
 
@@ -749,18 +941,21 @@ vec3 hall(vec2 p,float v){
 }
 vec3 sc(vec2 p,vec2 s){ return s.x<.5?city(p,s.y):s.x<1.5?desert(p,s.y):hall(p,s.y); }
 void main(){
-  vec2 p=(gl_FragCoord.xy-.5*R)/R.y; vec3 c;
+  vec2 p=(gl_FragCoord.xy-.5*R)/R.y; vec3 c; vec2 p0=p;
+  float wr=length(p), wv=exp(-pow((wr-W*1.5)*11.,2.))*max(0.,1.-W); p-=normalize(p+1e-4)*wv*.075; // onde de choc
+  p=p*.965+O;
   if(K>=1.) c=sc(p,B);
   else { float n=fbm(p*3.2+7.)*.72+length(p)*.24; float k=K*1.25-.12; float e=n-k; // fondu qui brûle comme un parchemin
     c=e>0.?sc(p*(1.-K*.12),A):sc(p*(1.1-K*.1),B);
     c=mix(c,vec3(.01),smoothstep(.09,.0,e)*step(0.,e)*.85); c+=vec3(1.6,.62,.14)*smoothstep(.03,.0,abs(e))*(1.-K*K); }
+  c+=F.rgb*F.a*(.35+1.3*dot(p0,p0))+F.rgb*wv*.5;
   c*=1.-D*.5; c*=1.-.32*dot(p,p); c=c/(1.+c*.35)*1.3; c=pow(max(c,0.),vec3(.85));
   c+=(h2(gl_FragCoord.xy+fract(T)*91.)-.5)*.022;
   gl_FragColor=vec4(c,1.);
 }`
 
 const Decor = (() => {
-  let gl, u = {}, from = [1, 0], to = [1, 0], t0 = -9, dim = 0, dimTo = 0, scale = .7, slow = 0, last = 0
+  let flash = [0, 0, 0, 0], wave = 9, ox = 0, oy = 0, mx = 0, my = 0, gl, u = {}, from = [1, 0], to = [1, 0], t0 = -9, dim = 0, dimTo = 0, scale = .7, slow = 0, last = 0
   const parts = []; let ctx, cv, px
   const now = () => performance.now() / 1000
   const init = (glCanvas, pCanvas) => {
@@ -773,10 +968,12 @@ const Decor = (() => {
       gl.attachShader(p, sh(gl.FRAGMENT_SHADER, FRAG)); gl.linkProgram(p); gl.useProgram(p)
       gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW)
       gl.enableVertexAttribArray(0); gl.bindAttribLocation(p, 0, 'a'); gl.vertexAttribPointer(gl.getAttribLocation(p, 'a'), 2, gl.FLOAT, false, 0, 0)
-      'RTKABD'.split('').forEach(n => { u[n] = gl.getUniformLocation(p, n) })
+      'RTKABDOWF'.split('').forEach(n => { u[n] = gl.getUniformLocation(p, n) })
     }
     addEventListener('resize', size); size(); requestAnimationFrame(loop)
+    addEventListener('mousemove', e => { mx = (e.clientX / innerWidth - .5) * .02; my = (.5 - e.clientY / innerHeight) * .012 })
   }
+  const choc = (rgb, a = .5) => { wave = 0; flash = [...rgb, a] }
   const size = () => { cv.width = innerWidth * scale; cv.height = innerHeight * scale; px.width = innerWidth; px.height = innerHeight }
   const loop = () => {
     const t = now(), dt = Math.min(t - last, .1); last = t
@@ -787,6 +984,8 @@ const Decor = (() => {
     if (gl) {
       gl.viewport(0, 0, cv.width, cv.height); gl.uniform2f(u.R, cv.width, cv.height); gl.uniform1f(u.T, t + 20)
       gl.uniform1f(u.K, Math.min(1, (t - t0) / 2.2)); gl.uniform2f(u.A, ...from); gl.uniform2f(u.B, ...to); gl.uniform1f(u.D, dim)
+      wave += dt * .95; flash[3] *= Math.pow(.02, dt); ox += (mx - ox) * .04; oy += (my - oy) * .04
+      gl.uniform1f(u.W, Math.min(1, wave)); gl.uniform4f(u.F, ...flash); gl.uniform2f(u.O, ox + Math.sin(t * .21) * .008, oy + Math.sin(t * .17) * .005)
       gl.drawArrays(gl.TRIANGLES, 0, 3)
     }
     drawParts(dt); requestAnimationFrame(loop)
@@ -811,7 +1010,7 @@ const Decor = (() => {
       parts.push({ x: px.width / 2, y: px.height * .45, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 120, g: 520, r: 1 + Math.random() * 3.4, l: .15, m: .8 + Math.random() * 1.3, c }) }
   }
   const go = (bg, instant) => { if (bg[0] === to[0] && bg[1] === to[1]) return; from = to; to = bg; t0 = instant ? -9 : now() }
-  return { init, go, burst, dim: v => { dimTo = v } }
+  return { init, go, burst, choc, dim: v => { dimTo = v } }
 })()
 
 // Ambiance sonore fabriquée à la volée, aucun fichier audio
@@ -847,29 +1046,211 @@ const Son = (() => {
   return { start, mood, play: n => fx[n]?.(), toggle: () => { on = !on; if (master) master.gain.setTargetAtTime(on ? .5 : 0, ac.currentTime, .1); return on } }
 })()
 
+// Créatures en 3D, sculptées par le calcul (aucun modèle à charger). Un programme par créature, compilé à la demande.
+// Chaque élément .fig de la page réserve une place ; la créature est dessinée dedans à chaque image.
+const FIG = { crane: 0, masque: 1, capuche: 2, scorpion: 3, goule: 4, scarabee: 5, coeur: 6, chevre: 7 }
+const FIG_LIB = `
+precision highp float;
+uniform vec4 V; uniform float T,H,X,VR; uniform vec3 C;
+float D,M,E;
+float hh(vec3 p){ p=fract(p*.3183+.1); p*=17.; return fract(p.x*p.y*p.z*(p.x+p.y+p.z)); }
+float ns(vec3 x){ vec3 i=floor(x),f=fract(x); f=f*f*(3.-2.*f);
+ return mix(mix(mix(hh(i),hh(i+vec3(1,0,0)),f.x),mix(hh(i+vec3(0,1,0)),hh(i+vec3(1,1,0)),f.x),f.y),mix(mix(hh(i+vec3(0,0,1)),hh(i+vec3(1,0,1)),f.x),mix(hh(i+vec3(0,1,1)),hh(i+vec3(1,1,1)),f.x),f.y),f.z); }
+float fb(vec3 p){ return ns(p)*.55+ns(p*2.1+3.)*.28+ns(p*4.3+7.)*.17; }
+float smin(float a,float b,float k){ float h=max(k-abs(a-b),0.)/k; return min(a,b)-h*h*k*.25; }
+float smax(float a,float b,float k){ return -smin(-a,-b,k); }
+float ell(vec3 p,vec3 r){ float k=length(p/r); return k*(k-1.)/max(length(p/(r*r)),.0001); }
+float cap(vec3 p,vec3 a,vec3 b,float r){ vec3 q=p-a,e=b-a; return length(q-e*clamp(dot(q,e)/dot(e,e),0.,1.))-r; }
+float cone(vec3 p,vec3 a,vec3 b,float r,float s){ vec3 q=p-a,e=b-a; float h=clamp(dot(q,e)/dot(e,e),0.,1.); return length(q-e*h)-mix(r,s,h); }
+float box(vec3 p,vec3 b,float r){ vec3 q=abs(p)-b+r; return length(max(q,0.))+min(max(q.x,max(q.y,q.z)),0.)-r; }
+void U(float d,float m){ if(d<D){D=d;M=m;} }
+void EM(float d){ E=min(E,d); U(d,9.); }
+mat2 rot(float a){ float c=cos(a),s=sin(a); return mat2(c,-s,s,c); }
+`
+// Matières : 1 os · 2 or · 3 lapis · 4 tissu sombre · 5 chair · 6 noir · 7 poil · 8 rouge · 9 lumière
+const FIG_MAP = [
+  // crâne (1 : casque de bronze, 2 : os noirci)
+  `void map(vec3 p){ p.y-=.1; vec3 q=vec3(abs(p.x),p.yz); float j=.05+.04*sin(T*2.3)+H*.16;
+  float c=ell(p-vec3(0,.32,-.08),vec3(.62,.6,.7)); c=smin(c,ell(p-vec3(0,-.1,.22),vec3(.4,.38,.4)),.18);
+  c=smin(c,ell(q-vec3(.36,-.05,.3),vec3(.17,.1,.2)),.1); c=smin(c,cap(q,vec3(.08,.25,.57),vec3(.42,.27,.4),.06),.09);
+  c=smax(c,-ell(q-vec3(.23,.07,.62),vec3(.165,.15,.32)),.05); c=smax(c,-ell(q-vec3(.05,-.17,.66),vec3(.06,.12,.24)),.03);
+  c=smax(c,-ell(q-vec3(.52,-.32,.2),vec3(.15,.2,.4)),.08);
+  float a=atan(p.x,p.z-.2); float arc=abs(length((p.xz-vec2(0,.2))*vec2(1.05,1.))-.31)-.045; float gr=.022*pow(abs(cos(a*8.)),6.);
+  c=min(c,max(max(arc+gr,abs(p.y+.42)-.075),-p.z+.2));
+  c+=.012*fb(p*9.)+.02*smoothstep(.03,.0,abs(p.x-.2+.12*sin(p.y*9.)+.05*sin(p.y*23.)))*step(.3,p.y);
+  U(c*.8,VR>1.5?6.:1.);
+  vec3 w=q; w.y+=j; float m=cap(w,vec3(.43,-.12,-.02),vec3(.38,-.52,.1),.07); m=smin(m,cap(w,vec3(.38,-.52,.1),vec3(.1,-.68,.48),.085),.08); m=smin(m,cap(w,vec3(.1,-.68,.48),vec3(0,-.68,.5),.09),.06);
+  m=min(m,max(max(arc+gr,abs(w.y+.555)-.07),-p.z+.2)); U((m+.01*fb(p*9.))*.8,VR>1.5?6.:1.);
+  if(VR>.5&&VR<1.5){ float h=abs(ell(p-vec3(0,.36,-.1),vec3(.72,.68,.8)))-.03; h=max(h,-(p.y-.32+.25*p.z*p.z)); h=smin(h,max(length(vec2(length(p.xz-vec2(0,-.1))-.72,p.y-.3))-.05,-9.),.05);
+   U(h*.8,2.); U(max(box(p-vec3(0,1.02,-.15),vec3(.035,.22,.62),.03),-(length(p-vec3(0,.36,-.1))-.72))+.02*sin(p.z*50.),8.); }
+  EM(length(q-vec3(.225,.07,.4))-.055); }`,
+  // masque funéraire (0 : Settra, 1 : momie, 2 : reine)
+  `void map(vec3 p){ if(VR<.5) p*=1.3; p.y-=VR<.5?-.22:.12; vec3 q=vec3(abs(p.x),p.yz);
+  float f=ell(p-vec3(0,0,.1),vec3(.42,.58,.42)); f=smin(f,ell(p-vec3(0,-.34,.3),vec3(.2,.2,.2)),.15); f=smin(f,ell(q-vec3(.2,-.08,.4),vec3(.14,.14,.1)),.1);
+  f=smax(f,-ell(q-vec3(.17,.1,.6),vec3(.13,.07,.14)),.06); f=smin(f,cone(p,vec3(0,.16,.5),vec3(0,-.07,.6),.03,.055),.05); f=smin(f,ell(q-vec3(.05,-.09,.55),vec3(.045,.035,.05)),.04);
+  f=smin(f,min(ell(p-vec3(0,-.215,.51),vec3(.12,.026,.05)),ell(p-vec3(0,-.262,.5),vec3(.095,.028,.05))),.03);
+  if(VR>.5&&VR<1.5) f+=.025*sin(p.y*34.+p.x*7.+3.*fb(p*3.))*smoothstep(.2,-.2,sin(p.y*3.+1.));
+  U(f*.85,2.);
+  U(ell(q-vec3(.17,.1,.465),vec3(.105,.045,.05)),6.); U(cap(q,vec3(.06,.215,.51),vec3(.29,.2,.38),.018),3.); U(cap(q,vec3(.25,.09,.42),vec3(.38,.06,.3),.014),3.);
+  float n=ell(p-vec3(0,.16,-.12),vec3(.63,.62,.52)); vec3 l=q; l.x-=.5+.16*(-p.y); l.y+=.42; l.z+=.02; n=smin(n,box(l,vec3(.17,.62,.1),.07),.12);
+  n=max(n,-(ell(p-vec3(0,-.06,.35),vec3(.44,.52,.5)))); float st=sin(p.y*38.+q.x*9.); n+=.008*st; U(n*.8,st>0.?2.:3.);
+  U(max(abs(length((p.xz+vec2(0,.08))*vec2(1.,1.12))-.585)-.03,abs(p.y-.43+.1*q.x)-.05),2.);
+  U(cone(p,vec3(0,-.56,.36),vec3(0,-1.02,.46),.075,.1)+.012*sin(p.y*60.),3.);
+  U(cone(p,vec3(0,.45,.46),vec3(0,.76+.02*sin(T*1.5),.52),.06,.035),2.); U(ell(p-vec3(0,.78,.53),vec3(.085,.12,.05)),2.);
+  if(VR<.5){ float k=ell(p-vec3(0,1.,-.12),vec3(.3,.55,.3)); U(max(k,-(p.y-.62)),2.); U(ell(q-vec3(.36,.98,-.12),vec3(.12,.44,.05)),3.); EM(ell(p-vec3(0,1.12,.2),vec3(.09,.09,.04))); }
+  U(max(ell(p-vec3(0,-1.02,-.05),vec3(.85,.42,.42)),-9.)+.012*sin(length(p-vec3(0,-.5,.2))*55.),sin(length(p-vec3(0,-.5,.2))*27.5)>0.?2.:3.);
+  EM(ell(q-vec3(.17,.1,.5),vec3(.03,.026,.03))); }`,
+  // silhouette encapuchonnée (0 : Krohl, 1 : Yasmina)
+  `void map(vec3 p){ vec3 q=vec3(abs(p.x),p.yz); float a=atan(p.x,p.z); float fo=.03*sin(a*11.+p.y*3.+sin(p.y*5.))*smoothstep(.5,-.9,p.y)+.03*fb(p*3.+vec3(0,T*.15,0));
+  float o=ell(p-vec3(0,.38,-.08),vec3(.5,.62,.56)); o=smin(o,cone(p,vec3(0,.8,-.1),vec3(0,1.05,-.32),.2,.04),.3); o=smin(o,ell(p-vec3(0,-.95,-.1),vec3(1.05,.85,.55)),.35);
+  o=smax(o,-ell(p-vec3(0,.28,.52),vec3(.31,.47,.52)),.09); U((o+fo)*.7,4.);
+  U(max(abs(length((p.xy-vec2(0,.28))*vec2(1.45,1.))-.49)-.018,abs(p.z-.36+.2*p.y*p.y)-.09)*.7,2.);
+  float f=ell(p-vec3(0,.2,.05),vec3(.25,.36,.26)); f=smax(f,-ell(q-vec3(.105,.26,.31),vec3(.085,.07,.12)),.03); f=smax(f,-ell(p-vec3(0,.0,.33),vec3(.11,.02+.03*H,.1)),.02); U(f,VR<.5?1.:5.);
+  EM(length(q-vec3(.1,.255,.22))-.03);
+  if(VR<.5){ vec3 b=p-vec3(0,-.78+.03*sin(T*1.3),.72); float w=length(b)-.13-.07*fb(b*7.+vec3(0,-T*2.6,0)); EM(w);
+   float g=cone(q,vec3(.6,-1.05,.25),vec3(.3,-.92,.6),.13,.07); for(int i=0;i<4;i++){ float k=float(i); g=min(g,cone(q,vec3(.3,-.92,.6),vec3(.13+k*.045,-.94+k*.075,.82-k*.02),.035,.012)); } U(g,1.); } }`,
+  // scorpion des tombes
+  `void map(vec3 p){ p.y+=.05; p.yz=rot(-.28)*p.yz; p*=1.12; vec3 q=vec3(abs(p.x),p.yz);
+  float sg=.02*sin(p.z*26.); float b=ell(p-vec3(0,-.35,-.05),vec3(.4,.22,.62))+sg; b=smin(b,ell(p-vec3(0,-.33,.45),vec3(.27,.16,.24)),.08); U(b*.8,2.);
+  U(ell(p-vec3(0,-.19,-.05),vec3(.13,.1,.5))+sg,3.);
+  float t=9.; float sw=.12*sin(T*1.1); for(int i=0;i<8;i++){ float k=float(i),a=k*.5; vec3 c=vec3(sw*k*.25,.32-cos(a)*.62,-.5-sin(a)*.5+H*.05*k); t=min(t,ell(p-c,vec3(.17-k*.009,.13,.13))); } U(t,2.);
+  vec3 s=vec3(sw*2.,.95,-.28+H*.4); U(cone(p,s,s+vec3(0,-.12,.42),.12,.05),3.); EM(cone(p,s+vec3(0,-.13,.44),s+vec3(0,-.34,.6),.05,.006));
+  float op=.09+.07*sin(T*1.9); U(cone(q,vec3(.24,-.35,.42),vec3(.72,-.28,.62),.08,.09),2.); U(cone(q,vec3(.72,-.28,.62),vec3(.8,-.2,.95),.09,.1),2.);
+  U(ell(q-vec3(.8,-.14,1.08),vec3(.16,.12,.2)),3.); U(cone(q,vec3(.86,-.13,1.15),vec3(.78+op,-.08,1.5),.09,.012),2.); U(cone(q,vec3(.72,-.13,1.15),vec3(.7-op,-.08,1.45),.07,.012),2.);
+  float g=9.; for(int i=0;i<4;i++){ float k=float(i),z=.25-k*.22,st=.05*sin(T*5.+k*2.+step(0.,p.x)*3.); vec3 a=vec3(.3,-.38,z),m=vec3(.78,-.02+st,z*1.7),e=vec3(1.05,-.72+st,z*2.3); g=min(g,min(cone(q,a,m,.055,.045),cone(q,m,e,.045,.01))); } U(g,2.);
+  EM(length(q-vec3(.1,-.25,.64))-.04); }`,
+  // goule
+  `void map(vec3 p){ p.y-=.05; vec3 q=vec3(abs(p.x),p.yz); float op=.1+.05*sin(T*3.)+H*.1;
+  float h=ell(p-vec3(0,.22,-.05),vec3(.46,.56,.5)); h=smin(h,ell(p-vec3(0,-.22,.2),vec3(.33,.36,.34)),.2); h=smin(h,cap(q,vec3(.08,.2,.45),vec3(.36,.3,.3),.05),.08); h=smin(h,ell(q-vec3(.29,-.02,.32),vec3(.12,.08,.12)),.09);
+  h=smax(h,-ell(q-vec3(.19,.09,.52),vec3(.135,.1,.2)),.05); h=smax(h,-ell(q-vec3(.04,-.08,.56),vec3(.035,.05,.1)),.03); h=smax(h,-ell(p-vec3(0,-.33,.5),vec3(.25,op,.32)),.05);
+  h=smin(h,max(cone(q,vec3(.38,.16,-.08),vec3(1.,.5+.03*sin(T*2.),-.25),.17,.015),ell(q-vec3(.65,.3,-.1),vec3(.7,.4,.09))),.08); h=smin(h,cone(p,vec3(0,-.45,-.1),vec3(0,-1.3,-.2),.2,.45),.2);
+  h+=.022*fb(p*7.)+.01*sin(p.y*42.+q.x*14.)*smoothstep(.35,.6,p.y); U(h*.75,5.);
+  U(ell(p-vec3(0,-.33,.2),vec3(.24,op,.2)),8.);
+  float a=q.x; float k=floor(clamp(a/.075,0.,2.)); float x=a-(k+.5)*.075; vec3 t=vec3(x,p.y,p.z-.47+a*a*1.4); float len=.13-.02*k;
+  U(cone(t,vec3(0,-.33+op*.85,0),vec3(0,-.33+op*.85-len,.02),.03,.004),1.); U(cone(t,vec3(0,-.33-op*.9,-.02),vec3(0,-.33-op*.9+len*.8,0),.028,.004),1.);
+  EM(length(q-vec3(.18,.09,.38))-.05); }`,
+  // scarabée
+  `void map(vec3 p){ p.yz=rot(-.95)*p.yz; p.z+=.15; vec3 q=vec3(abs(p.x),p.yz); float ou=.05+.05*sin(T*9.)*H;
+  float s=ell(q-vec3(ou,0,-.15),vec3(.5,.34,.68)); s=smax(s,-(length(vec2(q.x,p.y-.36))-.03),.03)+.008*sin(q.x*50.)*step(0.,p.y); U(s*.85,3.);
+  U(ell(p-vec3(0,.0,.52),vec3(.4,.24,.2)),2.); U(ell(p-vec3(0,-.02,.74),vec3(.22,.14,.16)),3.); U(cone(q,vec3(.08,0,.84),vec3(.16,.05,1.05),.05,.012),2.);
+  float g=9.; for(int i=0;i<3;i++){ float k=float(i)-1.,st=.05*sin(T*6.+k*2.+step(0.,p.x)*3.); vec3 a=vec3(.36,-.08,.2-k*-.28),m=vec3(.8,.12+st,.2+k*.5),e=vec3(.98,-.2,.3+k*.85); g=min(g,min(cone(q,a,m,.055,.045),cone(q,m,e,.045,.012))); } U(g,2.);
+  EM(length(p-vec3(0,.05,1.24))-.17); }`,
+  // cœur (0 : or, 1 : pris dans le feu vert)
+  `void map(vec3 p){ float b=pow(max(sin(T*3.4),0.),9.)+.6*pow(max(sin(T*3.4-.7),0.),9.); p/=1.+.075*b; p.y+=.12;
+  float h=ell(p-vec3(.06,-.12,0),vec3(.5,.62,.44)); h=smin(h,ell(p-vec3(.3,.22,.02),vec3(.32,.3,.3)),.2); h=smin(h,ell(p-vec3(-.28,.2,.04),vec3(.34,.33,.3)),.2); h=smin(h,cone(p,vec3(.1,-.4,.05),vec3(.2,-.74,.08),.25,.05),.2);
+  h=smin(h,cap(p,vec3(.02,.35,0),vec3(-.02,.72,-.05),.13),.1); h=smin(h,cap(p,vec3(-.02,.72,-.05),vec3(.32,.82,-.1),.11),.08); h=smin(h,cap(p,vec3(-.3,.4,0),vec3(-.36,.76,.0),.085),.07);
+  float v=abs(fb(p*2.1+4.)-.5); float vf=abs(fb(p*4.7+9.)-.5); h-=.026*smoothstep(.045,.0,v)+.01*smoothstep(.03,.0,vf); U(h*.75,v<.0045?9.:8.); E=min(E,max(h,.0)+.1);
+  if(VR>.5) E=min(E,abs(length(p.xz)-.62-.12*sin(p.y*4.-T*3.))+.13*fb(p*4.-vec3(0,T*2.,0))+abs(p.y)*.12+.03); }`,
+  // Volkmar, la chèvre (1 : anneau royal au cou)
+  `void map(vec3 p){ p.y-=.02; vec3 q=vec3(abs(p.x),p.yz); float mj=.03*sin(T*3.)*step(0.,sin(T*.6));
+  float h=ell(p-vec3(0,.22,-.02),vec3(.34,.36,.4)); h=smin(h,cone(p,vec3(0,.12,.15),vec3(0,-.3,.55),.26,.17),.12); h=smin(h,ell(p-vec3(0,-.36,.6),vec3(.17,.13,.14)),.08);
+  h=smin(h,cap(p,vec3(mj,-.34,.3),vec3(mj*2.,-.47,.55),.1),.06); h=smax(h,-ell(p-vec3(mj,-.43,.72),vec3(.13,.012,.12)),.02); h=smin(h,cone(p,vec3(0,.05,-.25),vec3(0,-1.3,-.35),.32,.55),.2);
+  h+=.03*fb(vec3(p.x*16.,p.y*5.,p.z*9.)); U(h*.75,7.);
+  U(max(cone(q,vec3(.28,.24,-.08),vec3(.8,.08+.04*sin(T*2.2),-.02),.13,.04),ell(q-vec3(.52,.16,-.05),vec3(.4,.16,.06))),7.);
+  float r=9.; vec3 a=vec3(.13,.48,-.02); for(int i=0;i<7;i++){ float k=float(i); vec3 n=vec3(.13+.045*k,.48+.52*sin(k*.27+.27),-.02-.62*(1.-cos(k*.27+.27))); r=min(r,cone(q,a,n,.095-.011*k,.085-.011*k)); a=n; } U(r+.008*sin(p.y*70.+p.z*40.),6.);
+  U(cone(p,vec3(mj,-.5,.5),vec3(mj,-.92,.44),.09,.01)+.02*fb(p*18.),1.); U(ell(q-vec3(.06,-.32,.735),vec3(.035,.022,.03)),6.);
+  float e=length(q-vec3(.255,.17,.2))-.085; U(e,2.); U(max(e-.006,max(abs(p.y-.17)-.018,-(q.z-.2))),6.);
+  if(VR>.5){ U(length(vec2(length((p-vec3(0,-.78,-.32)).xz)-.56,p.y+.78))-.045,2.); EM(ell(p-vec3(0,-.92,.3),vec3(.11,.11,.05))); } }`,
+]
+const FIG_MAIN = `
+float df(vec3 p){ D=9.;M=0.;E=9.; map(p); return D; }
+vec3 env(vec3 r){ float h=r.y*.5+.5; vec3 c=mix(vec3(.05,.03,.04),vec3(.5,.38,.28),smoothstep(.35,.9,h)); c+=vec3(1.5,1.15,.7)*smoothstep(.12,.0,abs(r.y-.32+.12*r.x))*.8; c+=C*.9*smoothstep(.55,1.,-r.x*sign(r.z+.3)); return c; }
+void main(){
+ vec2 u=(gl_FragCoord.xy-V.xy-.5*V.zw)/V.w; vec3 ro=vec3(0,.05,4.3),rd=normalize(vec3(u*1.02,-1.85)); ro.z-=H*.7;
+ float a=.42*sin(T*.55)+H*.3*sin(T*40.),b=.06*sin(T*.8); mat2 ma=rot(a),mb=rot(b); ro.yz=mb*ro.yz; rd.yz=mb*rd.yz; ro.xz=ma*ro.xz; rd.xz=ma*rd.xz;
+ float t=2.2,gl=0.; bool hit=false; for(int i=0;i<76;i++){ float d=df(ro+rd*t); gl+=.0022/(E*E+.006)*min(max(d,.012),.12); if(d<.0025){hit=true;break;} t+=d*.86; if(t>6.6)break; }
+ vec3 col=vec3(0); float al=0.;
+ if(hit){ vec3 p=ro+rd*t; df(p); float m=M; vec2 e=vec2(1,-1)*.0022; vec3 n=normalize(e.xyy*df(p+e.xyy)+e.yyx*df(p+e.yyx)+e.yxy*df(p+e.yxy)+e.xxx*df(p+e.xxx));
+  float ao=0.; for(int i=1;i<4;i++){ float k=float(i)*.09; ao+=(k-df(p+n*k))/k; } ao=clamp(1.-ao*.3,0.,1.);
+  vec3 L=normalize(vec3(-.55,.75,.75)); L.xz=ma*L.xz; float sh=1.; float s=.05; for(int i=0;i<12;i++){ float d=df(p+n*.01+L*s); sh=min(sh,9.*d/s); s+=clamp(d,.03,.2); } sh=clamp(sh,0.,1.);
+  float gr=fb(p*6.); vec3 al0=m<1.5?vec3(.78,.68,.5)*(.55+.65*gr):m<2.5?vec3(1.,.66,.24):m<3.5?vec3(.04,.13,.42):m<4.5?vec3(.075,.05,.085):m<5.5?vec3(.36,.38,.27)*(.55+.8*gr):m<6.5?vec3(.055,.05,.06):m<7.5?vec3(.62,.56,.48)*(.45+.9*fb(vec3(p.x*20.,p.y*6.,p.z*12.))):mix(vec3(.3,.012,.02),vec3(.5,.09,.07),gr)*(.5+.8*gr);
+  if(VR>.5&&VR<1.5&&m>1.5&&m<2.5) al0=mix(al0,vec3(.2,.34,.27),smoothstep(.4,.75,gr)*.6);
+  float df0=max(dot(n,L),0.)*sh; vec3 r=reflect(rd,n); float sp=pow(max(dot(r,L),0.),m>1.5&&m<3.5?38.:m>7.5?46.:14.)*sh; float fr=pow(1.-max(dot(n,-rd),0.),3.);
+  col=al0*(vec3(1.35,1.08,.8)*df0*1.5+vec3(.17,.15,.22)*ao+C*.28*ao*max(-n.y*.5+.5,0.)); 
+  if(m>1.5&&m<3.5) col=col*.55+al0*env(r)*1.35*ao+vec3(1.,.85,.6)*sp*1.1; else col+=vec3(1.,.85,.65)*sp*(m>7.5?.8:m>5.5&&m<6.5?.5:.14);
+  col+=C*fr*1.15*(.35+.65*ao); if(m>8.5) col=C*1.5+vec3(.6); 
+  col+=C*.05/(E*E+.05)*ao*.35; al=1.; col=mix(col,vec3(2.2,1.9,1.5),H*H*.55);
+  float q=fb(p*3.6)+.18*(p.y*.4); float cut=X*1.12-.06; if(X>0.){ if(q<cut){ al=0.; col=vec3(0); } else col+=vec3(2.6,1.05,.25)*smoothstep(.07,.0,q-cut); } }
+ float fade=1.-smoothstep(.0,.85,X); vec3 g=C*gl*fade*smoothstep(.5,.36,length(u)); col=col/(1.+col*.32)*1.12; col=pow(max(col,0.),vec3(.82))*al; col+=g; 
+ float bas=smoothstep(-.5,-.36,u.y); al=max(al,min(max(g.r,max(g.g,g.b)),1.)*.55); gl_FragColor=vec4(col,al)*bas; }`
+
+const Figures = (() => {
+  let gl, cv, buf, scale = 1, slow = 0, last = 0; const progs = {}
+  const GLOW = { crane: ['1,.22,.08', '1,.45,.1', '.25,1,.4'], masque: ['1,.62,.2', '.3,1,.45', '.45,.75,1'], capuche: ['.25,1,.4', '1,.62,.25'], scorpion: ['1,.4,.1'], goule: ['1,.85,.2'], scarabee: ['1,.68,.2'], coeur: ['1,.5,.16', '.25,1,.4'], chevre: ['1,.65,.3', '1,.7,.25'] }
+  const build = k => {
+    const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) console.error(k, gl.getShaderInfoLog(o)); return o }
+    const p = gl.createProgram(); gl.attachShader(p, sh(gl.VERTEX_SHADER, 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}')); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, FIG_LIB + FIG_MAP[FIG[k]] + FIG_MAIN))
+    gl.bindAttribLocation(p, 0, 'a'); gl.linkProgram(p); const u = {}; ['V', 'T', 'H', 'X', 'VR', 'C'].forEach(n => { u[n] = gl.getUniformLocation(p, n) }); return { p, u }
+  }
+  const init = c => {
+    cv = c; gl = cv.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false }); if (!gl) return
+    buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0)
+    gl.enable(gl.SCISSOR_TEST); addEventListener('resize', size); size(); requestAnimationFrame(loop)
+    // On prépare les programmes un par un pendant le menu, pour ne rien figer en pleine scène
+    Object.keys(FIG).forEach((k, i) => setTimeout(() => { progs[k] ||= build(k) }, 900 + i * 260))
+  }
+  const size = () => { cv.width = innerWidth * scale; cv.height = innerHeight * scale }
+  const ease = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x) }
+  const loop = () => {
+    const t = performance.now() / 1000, dt = t - last; last = t; requestAnimationFrame(loop)
+    const els = document.querySelectorAll(document.body.classList.contains('lance') ? '#jet .fig' : '#scene .fig')
+    slow = els.length && dt > .034 ? slow + 1 : Math.max(0, slow - .5); if (slow > 45 && scale > .4) { scale *= .8; slow = 0; size() }
+    gl.scissor(0, 0, cv.width, cv.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT)
+    const now = Date.now()
+    els.forEach((el, i) => {
+      const k = el.dataset.k, v = +el.dataset.v || 0, r = el.getBoundingClientRect(), hit = +el.dataset.hit || 0, since = (now - hit) / 1000
+      const X = el.dataset.mort ? ease((since - .15) / 1.7) : 1 - ease((now - (+el.dataset.ne || 0)) / 1500 - .35)
+      if (X >= 1 || !r.width) return
+      const pr = progs[k] ||= build(k); gl.useProgram(pr.p)
+      const b = [r.left * scale, (innerHeight - r.bottom) * scale, r.width * scale, r.height * scale]
+      gl.viewport(...b); gl.scissor(...b); gl.uniform4f(pr.u.V, ...b); gl.uniform1f(pr.u.T, t + i * 1.7); gl.uniform1f(pr.u.H, Math.max(0, 1 - since / .55)); gl.uniform1f(pr.u.X, X); gl.uniform1f(pr.u.VR, v)
+      gl.uniform3f(pr.u.C, ...(GLOW[k][v] || GLOW[k][0]).split(',').map(Number)); gl.drawArrays(gl.TRIANGLES, 0, 3)
+    })
+  }
+  return { init }
+})()
+
+// Impacts : estafilade et chiffre qui jaillit, au-dessus de tout
+const Fx = (() => {
+  const pop = (r, cls, txt) => { const e = document.createElement('div'); e.className = cls; e.textContent = txt || ''; e.style.left = r.left + r.width / 2 + 'px'; e.style.top = r.top + r.height * .42 + 'px'; $('#fx').append(e); setTimeout(() => e.remove(), 1500) }
+  return {
+    coup: (el, n) => { if (!el) return; const r = el.getBoundingClientRect(); pop(r, 'taillade'); pop(r, 'taillade deux'); pop(r, 'degats', '−' + n) },
+    plaie: (el, n) => { if (el) pop(el.getBoundingClientRect(), 'degats plaie', '−' + n) },
+  }
+})()
+
 // État du jeu, règles, affichage. La fenêtre MJ (#mj) affiche le même état et renvoie ses clics au spectacle.
 const MJ = location.hash === '#mj', LIVRET = location.hash === '#livret'
 const KEY = 'trois-nuits'
 const $ = s => document.querySelector(s)
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]))
+// Typographie : l'espace avant « ? ! : ; » et dans les guillemets ne doit jamais couper la ligne
+const fine = o => typeof o === 'string' ? o.replace(/ ([?!:;»])/g, '\u00a0$1').replace(/« /g, '«\u00a0') : Array.isArray(o) ? o.map(fine) : o && typeof o === 'object' ? Object.fromEntries(Object.entries(o).map(([k, v]) => [k, fine(v)])) : o
+SCENES.forEach((s, i) => { SCENES[i] = fine(s) })
 const clone = o => JSON.parse(JSON.stringify(o))
-const fresh = () => ({ i: 0, step: 0, heroes: [0, 1, 2].map(k => ({ name: '', sp: k, ca: k, lot: {}, lost: 0, up: 0, spent: 0 })), res: {}, pz: {}, fights: {}, fx: [], roll: null, pick: null, flash: '', log: [] })
+const fresh = () => ({ i: 0, step: 0, heroes: [0, 1, 2].map(k => ({ name: '', sp: k, ca: k, lot: {}, lost: 0, up: 0, spent: 0 })), res: {}, pz: {}, fights: {}, fx: [], roll: null, pick: null, flash: '', log: [], or: 10, butin: [], prix: {} })
 
 // Une sauvegarde venue d'un fichier peut être abîmée : on vérifie ce dont l'affichage dépend
 const int = (v, a, b) => Number.isInteger(v) && v >= a && v <= b
 const valid = s => !!s && int(s.i, 0, SCENES.length - 1) && int(s.step, 0, 9) && Array.isArray(s.heroes) && s.heroes.length === 3
   && s.heroes.every(h => typeof h?.name === 'string' && int(h.sp, 0, SPECIES.length - 1) && int(h.ca, 0, CAREERS.length - 1) && [h.lost, h.up, h.spent].every(n => int(n, 0, 999))
     && h.lot && Object.values(h.lot).every(n => int(n, 1, 6))) && ['res', 'pz', 'fights'].every(k => s[k] && typeof s[k] === 'object') && Array.isArray(s.fx)
+  && int(s.or ?? 0, 0, 9999) && s.heroes.every(h => (h.inv || []).every(k => k in ITEMS)) && (s.butin || []).every(k => k in ITEMS)
 
 let S = fresh(), undo = [], lastScene = -1, mjWin = null
 try { const s = JSON.parse(localStorage.getItem(KEY)); if (valid(s)) S = { ...fresh(), ...s } } catch { /* sauvegarde illisible : on repart de zéro */ }
 
 // ── Héros
 const career = h => CAREERS[h.ca], species = h => SPECIES[h.sp]
-const stat = (h, k) => career(h).s[k] + (species(h).b[k] || 0)
+const inv = h => (h.inv || []).map(k => ITEMS[k]).filter(Boolean)
+const stat = (h, k) => career(h).s[k] + (species(h).b[k] || 0) + inv(h).reduce((a, o) => a + (o.s?.[k] || 0), 0)
+const force = h => career(h).dmg + inv(h).reduce((a, o) => a + (o.dmg || 0), 0)
+const armure = h => inv(h).reduce((a, o) => a + (o.arm || 0), 0)
+const coup = (h, x) => Math.max(1, x.dmg - armure(h))
 const maxHp = h => 12 + (h.lot.hp || 3) + stat(h, 'F')
 const hp = h => Math.max(0, maxHp(h) - h.lost)
 const fate = h => Math.max(0, species(h).fate + h.up - h.spent)
+const lien = (i, n) => LINKS[n - 1].replaceAll('{x}', nom(S.heroes[(+i + 1) % 3]))
 const nom = h => h.name.trim() || career(h).n
 const hurt = (h, n) => { h.lost = Math.min(maxHp(h), Math.max(0, h.lost + n)) }
 
@@ -878,13 +1259,16 @@ const note = (quoi, plus = {}) => (S.log ||= []).push({ quand: new Date().toISOS
 
 // ── Scènes
 const scene = () => SCENES[S.i]
-const steps = sc => sc.type === 'choice' ? (S.res.choix ? sc.opts[S.res.choix - 1].r.length : 1) : ['text', 'end'].includes(sc.type) ? sc.p.length : 1
+const steps = sc => ['choice', 'vote'].includes(sc.type) ? (S.res[scene().id] ? sc.opts[S.res[scene().id] - 1].r.length : 1) : ['text', 'end'].includes(sc.type) ? sc.p.length : 1
 const fight = () => {
   const sc = scene()
   return S.fights[sc.id] ||= { foes: sc.foes.map((f, i) => {
     const cut = S.fx.filter(x => x[0] === sc.id && x[1] === i).reduce((a, x) => a + x[2], 0)
-    return { ...f, max: f.hp, hp: f.hp + cut, stun: 0 } }), acted: [], tal: [], round: 1, queue: null, who: 0, foe: 0, done: false }
+    return { ...f, max: f.hp, hp: f.hp + cut, stun: 0 } }), acted: [], tal: [], round: 1, queue: null, who: 0, foe: 0, done: false, combo: null, garde: [] }
 }
+// Butin : l'or va dans la bourse commune, les objets attendent qu'on se mette d'accord
+const recolte = sc => { if (!sc.butin || S.res['or' + sc.id]) return; S.res['or' + sc.id] = 1; S.or += sc.butin.or; S.butin.push(...sc.butin.it); note('Butin', { couronnes: sc.butin.or, objets: sc.butin.it.map(k => ITEMS[k].n) }) }
+const gagne = sc => sc.type === 'fight' ? S.fights[sc.id]?.done : sc.type === 'puzzle' ? S.pz[sc.id]?.ok : sc.type === 'chain' && (S.res[sc.id] || []).length >= sc.opts.length
 const goto = i => {
   S.i = Math.max(0, Math.min(SCENES.length - 1, i)); S.step = 0; S.roll = null; S.pick = null; S.flash = ''
   const sc = scene(); if (sc.rest && !S.res['rest' + sc.id]) { S.res['rest' + sc.id] = 1; S.heroes.forEach(h => { h.lost = 0 }) }
@@ -893,17 +1277,23 @@ const goto = i => {
 
 // ── Jets : les joueurs lancent, on saisit
 const need = r => ['test', 'atk', 'def'].includes(r.kind) ? 2 : 1
-const openRoll = r => { S.roll = { mod: 0, dice: [], res: null, ...r }; S.pick = null }
+const openRoll = r => { S.roll = { mod: 0, dice: [], res: null, ne: Date.now() - 950, ...r }; S.pick = null }
 const bonus = r => stat(S.heroes[r.hero], r.stat) + r.mod
+const allies = r => S.heroes.map((h, i) => i).filter(i => i !== r.hero && hp(S.heroes[i]) > 0)
+// Élan : la marge du dernier jet passe au suivant dans une épreuve en relais
+const elan = id => { const l = S.res[id]; return Array.isArray(l) && l.length ? Math.max(-2, Math.min(3, l[l.length - 1].gap ?? 0)) : 0 }
 const settle = r => {
   const sum = r.dice.reduce((a, b) => a + b, 0)
   if (need(r) === 1) { r.res = { v: 'num', sum }; return }
   const total = sum + bonus(r), gap = total - r.diff
-  r.res = { sum, total, crit: sum === 12, fumble: sum === 2, v: sum === 12 ? 'ok' : sum === 2 ? 'ko' : gap >= 0 ? 'ok' : gap >= -2 && r.kind === 'test' ? 'prix' : 'ko' }
+  r.res = { gap, sum, total, crit: sum === 12, fumble: sum === 2, v: sum === 12 ? 'ok' : sum === 2 ? 'ko' : gap >= 0 ? 'ok' : gap >= -2 && r.kind === 'test' ? 'prix' : 'ko' }
 }
 const aliveH = () => S.heroes.map((h, i) => i).filter(i => hp(S.heroes[i]) > 0)
 const aliveF = f => f.foes.map((x, i) => i).filter(i => f.foes[i].hp > 0)
-const damage = (f, i, n) => { const x = f.foes[i]; x.hp = Math.max(0, x.hp - n); x.hitAt = Date.now() }
+// Enchaînement : chaque coup d'affilée sur le même ennemi ajoute 2 dégâts
+const enchaine = foe => { const c = fight().combo; return c?.foe === foe ? c.n * 2 : 0 }
+const degats = r => (r.res.sum + force(S.heroes[r.hero])) * r.x + enchaine(r.foe)
+const damage = (f, i, n) => { const x = f.foes[i]; x.n1 = n; x.hp = Math.max(0, x.hp - n); x.hitAt = Date.now() }
 const acted = (f, h) => {
   if (!f.acted.includes(h)) f.acted.push(h)
   if (!aliveF(f).length) f.done = true
@@ -917,7 +1307,7 @@ const nextFoe = f => {
     if (!targets.length) break
     return openRoll({ kind: 'def', hero: targets[Math.floor(Math.random() * targets.length)], foe: i, stat: 'A', diff: x.def, label: `${x.n} attaque !` })
   }
-  f.queue = null; f.acted = []; f.round++; f.foes.forEach(x => { x.stun = 0 }); f.who = aliveH()[0] ?? 0
+  f.queue = null; f.combo = null; f.acted = []; f.round++; f.foes.forEach(x => { x.stun = 0 }); f.who = aliveH()[0] ?? 0
 }
 const closeRoll = () => {
   const r = S.roll; if (!r?.res) return
@@ -925,23 +1315,26 @@ const closeRoll = () => {
   note(r.label, { heros: nom(h), des: [...r.dice], ...(need(r) === 2 ? { [STATS[r.stat]]: stat(h, r.stat), modificateur: r.mod, total: r.res.total, difficulte: r.diff, resultat: WORD[v] } : {}) })
   if (r.kind === 'lot') h.lot[r.field] = r.res.sum
   if (r.kind === 'test' && r.opt != null) {
-    const o = SCENES.find(s => s.id === r.sc).opts[r.opt]; applyOpt(o, r.sc, r.opt, r.hero, v)
+    const o = SCENES.find(s => s.id === r.sc).opts[r.opt]; applyOpt(o, r.sc, r.opt, r.hero, v, r.res.gap)
   }
-  if (r.kind === 'atk') { const f = fight(); v === 'ok' ? openRoll({ kind: 'dmg', hero: r.hero, foe: r.foe, x: r.res.crit ? 2 : 1, label: r.res.crit ? 'Coup critique ! Dégâts doublés' : 'Touché ! Un dé pour les dégâts' }) : acted(f, r.hero) }
-  if (r.kind === 'dmg') { const f = fight(), n = (r.res.sum + career(h).dmg) * r.x
+  if (r.deal) S.prix[r.deal] = { ok: -5, prix: -2, ko: 2 }[v]
+  if (r.kind === 'test' && v === 'ko') (r.aide || []).forEach(i => hurt(S.heroes[i], 1))
+  if (r.kind === 'atk') { const f = fight(); if (v !== 'ok') f.combo = null; v === 'ok' ? openRoll({ kind: 'dmg', hero: r.hero, foe: r.foe, x: r.res.crit ? 2 : 1, label: r.res.crit ? 'Coup critique ! Dégâts doublés' : 'Touché ! Un dé pour les dégâts' }) : acted(f, r.hero) }
+  if (r.kind === 'dmg') { const f = fight(), n = degats(r)
+    f.combo = r.all ? null : { foe: r.foe, n: f.combo?.foe === r.foe ? f.combo.n + 1 : 1 }
     if (r.all) aliveF(f).forEach(i => damage(f, i, r.res.sum + 1)); else damage(f, r.foe, n)
     acted(f, r.hero); return 'hit' }
-  if (r.kind === 'def') { const f = fight(); if (v !== 'ok') hurt(h, f.foes[r.foe].dmg + (r.res.fumble ? 2 : 0)); nextFoe(f); return v !== 'ok' ? 'hit' : null }
+  if (r.kind === 'def') { const f = fight(); if (v !== 'ok') hurt(h, coup(h, f.foes[r.foe]) + (r.res.fumble ? 2 : 0)); nextFoe(f); return v !== 'ok' ? 'hit' : null }
 }
-const applyOpt = (o, id, k, hero, v) => {
-  const h = S.heroes[hero]; (S.res[id] ||= []).push({ k, hero, v, txt: o[v] || o.ok })
+const applyOpt = (o, id, k, hero, v, gap) => {
+  const h = S.heroes[hero]; (S.res[id] ||= []).push({ k, hero, v, gap, txt: o[v] || o.ok })
   if (o.dmg && (v === 'ko' || o.auto)) hurt(h, o.dmg)
   if (o.fate) h.up += o.fate
   if (o.fx && v !== 'ko') S.fx.push(o.fx)
 }
 
 // ── Énigmes
-const pz = id => S.pz[id] ||= { sel: [], hints: 0, ok: false, m: null }
+const pz = id => S.pz[id] ||= { sel: [], vis: 0, vu: false, hints: 0, ok: false, m: null }
 const beam = sc => {
   const m = pz(sc.id).m ||= sc.mirrors.map(x => x[2]); let [x, y] = sc.start, d = [1, 0]; const pts = [[-1, y]], gems = new Set()
   for (let n = 0; n < 60 && x >= 0 && y >= 0 && x < sc.w && y < sc.h; n++) {
@@ -966,15 +1359,33 @@ const ACT = {
   name: (i, v) => { S.heroes[i].name = v },
   sp: (i, d) => { const h = S.heroes[i]; h.sp = (h.sp + +d + SPECIES.length) % SPECIES.length; return 'tick' },
   ca: (i, d) => { const h = S.heroes[i]; h.ca = (h.ca + +d + CAREERS.length) % CAREERS.length; return 'tick' },
-  lot: (i, f) => openRoll({ kind: 'lot', hero: +i, field: f, label: { hp: 'Blessures', sec: 'Secret', obj: 'Objet' }[f] }),
-  opt: k => { const o = scene().opts[k]; if (scene().type === 'choice') { S.res.choix = +k + 1; S.step = 0; note(`Choix final : ${o.t}`); return 'page' } S.pick = S.pick === +k ? null : +k; return 'tick' },
-  take: i => { const sc = scene(), k = S.pick, o = sc.opts[k]; if (!o) return
+  lot: (i, f) => openRoll({ kind: 'lot', hero: +i, field: f, label: { hp: 'Blessures', sec: 'Secret', obj: 'Objet', lien: 'Lien avec le voisin' }[f] }),
+  opt: k => { const o = scene().opts[k]; if (scene().type === 'choice' || scene().type === 'vote') { if (S.res[scene().id]) return; if (o.dmg) S.heroes.forEach(h => hurt(h, o.dmg)); if (o.fate) S.heroes.forEach(h => { h.up += o.fate }); if (o.fx) S.fx.push(o.fx); S.res[scene().id] = +k + 1; S.step = 0; note(`Choix du groupe : ${o.t}`); return 'page' } S.pick = S.pick === +k ? null : +k; return 'tick' },
+  take: i => { const sc = scene(), k = sc.type === 'chain' ? (S.res[sc.id] || []).length : S.pick, o = sc.opts[k]; if (!o) return
     if (o.auto) { S.pick = null; note(o.t, { heros: nom(S.heroes[i]), resultat: 'Sans jet' }); applyOpt(o, sc.id, k, +i, 'ok'); return o.dmg ? 'hit' : 'ok' }
-    openRoll({ kind: 'test', hero: +i, stat: o.s, diff: o.d, label: o.t, sc: sc.id, opt: k }) },
+    openRoll({ kind: 'test', hero: +i, stat: o.s, diff: o.d, label: o.t, sc: sc.id, opt: k, mod: sc.type === 'chain' ? elan(sc.id) : 0 }) },
   free: (i, s, d) => openRoll({ kind: 'test', hero: +i, stat: s, diff: +d, label: `Jet de ${STATS[s]}` }),
   die: n => { const r = S.roll; if (!r || r.res) return; r.dice.push(+n); if (r.dice.length < need(r)) return 'tick'; settle(r); r.at = Date.now(); return 'dice' },
   back: () => { const r = S.roll; if (r && !r.res) r.dice.pop() },
   mod: d => { if (S.roll && !S.roll.res) S.roll.mod = Math.max(-4, Math.min(4, S.roll.mod + +d)) },
+  aide: i => { const r = S.roll; i = +i; if (!r || r.res || r.kind !== 'test' || i === r.hero) return; r.aide ||= []
+    if (r.aide.includes(i)) { r.aide = r.aide.filter(x => x !== i); r.mod-- } else { r.aide.push(i); r.mod++ } return 'tick' },
+  garde: i => { const r = S.roll, f = fight(); i = +i; if (r?.kind !== 'def' || r.res || r.dice.length || f.garde.includes(i) || !hp(S.heroes[i])) return
+    f.garde.push(i); note(`S’interpose devant ${nom(S.heroes[r.hero])}`, { heros: nom(S.heroes[i]) }); r.pour = r.hero; r.hero = i; return 'crit' },
+  vis: () => { const p = pz(scene().id); if (p.vu) { p.vu = false; p.vis++ } else p.vu = true; return 'page' },
+  item: k => { S.pick = S.pick === k ? null : k; return 'tick' },
+  achat: i => { const k = S.pick, sc = scene(), p = prix(sc, k); if (sc.type !== 'shop' || p == null || S.or < p) return; S.or -= p; (S.heroes[i].inv ||= []).push(k); S.pick = null
+    note(`Achat : ${ITEMS[k].n}`, { heros: nom(S.heroes[i]), couronnes: p }); return 'ok' },
+  deal: i => { const sc = scene(); if (S.prix[sc.id] != null) return; openRoll({ kind: 'test', hero: +i, stat: 'P', diff: 9, label: 'Marchander', deal: sc.id }) },
+  prend: (n, i) => { const k = S.butin[n]; if (!k) return; S.butin.splice(n, 1); (S.heroes[i].inv ||= []).push(k); note(`Prend : ${ITEMS[k].n}`, { heros: nom(S.heroes[i]) }); return 'ok' },
+  donne: (i, n) => { const [k] = S.heroes[i].inv.splice(n, 1); if (k) S.heroes[(+i + 1) % 3].inv = [...(S.heroes[(+i + 1) % 3].inv || []), k] },
+  or: d => { S.or = Math.max(0, S.or + +d); return 'tick' },
+  use: (i, n) => { const h = S.heroes[i], k = h.inv?.[n], o = ITEMS[k]; if (!o?.use || S.roll) return
+    const f = scene().type === 'fight' ? fight() : null
+    if (o.use === 'bombe') { if (!f || f.done || f.queue) return; aliveF(f).forEach(x => damage(f, x, o.v)); if (!aliveF(f).length) f.done = true; if (f.foes[f.foe].hp <= 0) f.foe = aliveF(f)[0] ?? 0 }
+    if (o.use === 'soin') hurt([...S.heroes].sort((a, b) => b.lost - a.lost)[0], -o.v)
+    if (o.use === 'destin') h.up++
+    h.inv.splice(n, 1); note(`Utilise : ${o.n}`, { heros: nom(h) }); return o.use === 'bombe' ? 'hit' : 'crit' },
   close: () => closeRoll(),
   cancel: () => { S.roll = null; S.pick = null },
   fate: () => { const r = S.roll, h = r && S.heroes[r.hero]; if (!r?.res || need(r) < 2 || !fate(h)) return; h.spent++; r.dice = []; r.res = null; return 'crit' },
@@ -1002,14 +1413,15 @@ const ACT = {
     note('Mauvaise réponse', { reponse: [...p.sel] }); p.sel = []; S.flash = sc.bad || 'Quelque chose cloche. Recommencez.'; if (sc.hurt) S.heroes.forEach(h => hurt(h, sc.hurt)); return 'ko' },
   mir: k => { const sc = scene(), p = pz(sc.id); if (p.ok) return; beam(sc); p.m[k] = 1 - p.m[k]; if (beam(sc).win) { p.ok = true; note('Énigme résolue', { indices: p.hints }); return 'crit' } return 'tick' },
   hint: () => { const sc = scene(), p = pz(sc.id); p.hints = Math.min(sc.hints.length, p.hints + 1); return 'tick' },
-  solve: () => { const sc = scene(), p = pz(sc.id); p.ok = true; note('Énigme résolue par le MJ', { indices: p.hints }); if (sc.sol) p.sel = [...sc.sol]; if (sc.kind === 'mirrors') p.m = [1, 0, 1, 0, 1, 1]; return 'crit' },
+  solve: () => { const sc = scene(), p = pz(sc.id); p.vis = 9; p.ok = true; note('Énigme résolue par le MJ', { indices: p.hints }); if (sc.sol) p.sel = [...sc.sol]; if (sc.kind === 'mirrors') p.m = [1, 0, 1, 0, 1, 1]; return 'crit' },
 }
 // Le fichier s'ouvre par un résumé lisible ; `partie` est ce que le jeu recharge
 const save = () => {
   const resume = S.heroes.map(h => ({ nom: nom(h), peuple: species(h).n, metier: career(h).n, blessures: `${hp(h)}/${maxHp(h)}`, destin: fate(h), ...Object.fromEntries(Object.keys(STATS).map(k => [STATS[k].toLowerCase(), stat(h, k)])),
-    secret: SECRETS[h.lot.sec - 1] ?? null, objet: TRINKETS[h.lot.obj - 1] ?? null }))
+    secret: SECRETS[h.lot.sec - 1] ?? null, objet: TRINKETS[h.lot.obj - 1] ?? null, lien: h.lot.lien ? lien(S.heroes.indexOf(h), h.lot.lien) : null }))
+  resume.forEach((r, i) => { r.equipement = inv(S.heroes[i]).map(o => o.n) })
   const { log, ...partie } = S, d = new Date(), z = n => String(n).padStart(2, '0')
-  const data = { jeu: 'Trois nuits pour mourir', version: 1, date: d.toISOString(), session: ACTS[scene().act].n, scene: scene().t, heros: resume, journal: log || [], partie: { ...partie, roll: null, pick: null } }
+  const data = { jeu: 'Trois nuits pour mourir', version: 1, date: d.toISOString(), session: ACTS[scene().act].n, scene: scene().t, heros: resume, couronnes: S.or, journal: log || [], partie: { ...partie, roll: null, pick: null } }
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }))
   a.download = `trois-nuits_${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}_${z(d.getHours())}h${z(d.getMinutes())}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000)
   toast('Partie enregistrée dans vos téléchargements')
@@ -1031,21 +1443,30 @@ function dispatch(name, args = [], src) {
   if (name === 'lum') { document.body.classList.toggle('lum'); return }
   if (name === 'undo') { if (undo.length) S = undo.pop() }
   else {
-    const before = clone(S), had = S.roll && !S.roll.res, sfx = ACT[name]?.(...args)
+    const before = clone(S), pv = S.heroes.map(hp), avant = S.i, had = S.roll && !S.roll.res, sfx = ACT[name]?.(...args)
+    if (S.i === before.i && gagne(scene())) recolte(scene())
     if (!SILENT.includes(name) || name === 'close') { undo.push(before); if (undo.length > 40) undo.shift() }
-    if (sfx) Son.play(sfx); if (sfx === 'hit') jolt()
+    if (sfx) Son.play(sfx); if (sfx === 'hit') jolt(); if (sfx === 'crit' && !S.roll) Decor.choc([1, .7, .25], .35)
+    impacts = { pv, avant, t: Date.now() }
     if (had && S.roll?.res) reveal(S.roll)
   }
   try { localStorage.setItem(KEY, JSON.stringify(S)) } catch { /* navigation privée : on joue sans sauvegarde */ }
   if (!(name === 'name' && src === 'local')) render()
+  if (impacts) { montre(impacts); impacts = null }
   send()
+}
+let impacts = null
+const montre = ({ pv, avant, t }) => {
+  if (avant !== S.i) return
+  if (scene().type === 'fight') fight().foes.forEach((x, i) => { if (x.hitAt >= t - 60 && !x.vu) { Fx.coup(document.querySelectorAll('.ennemi .fig')[i], x.n1); Decor.choc([1, .8, .5], .3); x.vu = 1 } else if (x.hitAt < t - 60) x.vu = 0 })
+  S.heroes.forEach((h, i) => { const d = pv[i] - hp(h); if (d > 0) { Fx.plaie(document.querySelectorAll('.heros')[i], d); Decor.choc([.9, .05, .02], .8) } })
 }
 const jolt = () => { document.body.classList.remove('jolt'); void document.body.offsetWidth; document.body.classList.add('jolt') }
 const reveal = r => setTimeout(() => {
   if (S.roll !== r) return
   if (r.res.v === 'num') return Son.play('tick')
-  Son.play(r.res.crit ? 'crit' : r.res.v); if (r.res.v === 'ok') Decor.burst('255,205,110', r.res.crit ? 420 : 150)
-  if (r.res.v === 'ko') { jolt(); Decor.burst('220,40,30', 90) }
+  Son.play(r.res.crit ? 'crit' : r.res.v); if (r.res.v === 'ok') { Decor.burst('255,205,110', r.res.crit ? 520 : 170); Decor.choc([1, .72, .28], r.res.crit ? .9 : .35) }
+  if (r.res.v === 'ko') { jolt(); Decor.burst('220,40,30', 110); Decor.choc([.8, .04, .02], .6) }
 }, 1250)
 
 // ── Vues
@@ -1055,7 +1476,22 @@ const head = (sc, k = sc.k) => `${k ? `<p class="kick">${esc(k)}</p>` : ''}<h1>$
 const paras = (ps, step) => ps.slice(0, step + 1).map((t, i) => `<p class="read ${i === step ? 'new' : ''}">${i === step ? words(t) : esc(t)}</p>`).join('')
 const pips = n => `<i class="face f${n}">${'<b></b>'.repeat(n)}</i>`
 
+// Créature 3D sur le spectacle, simple dessin chez le MJ
+let ne = 0
+const fig = (k, v = 0, x = {}, cls = '') => MJ || LIVRET ? (x.portrait ? '' : icon(k, cls)) : `<div class="fig ${cls}" data-k="${k}" data-v="${v}" data-ne="${x.ne ?? ne}" data-hit="${x.hitAt || 0}" ${x.mort ? 'data-mort="1"' : ''}></div>`
+const portrait = sc => sc.fig ? fig(sc.fig[0], sc.fig[1], { portrait: 1 }, 'portrait') : ''
+
+const prix = (sc, k) => { const l = sc.stock?.find(x => x[0] === k); return l ? Math.max(1, l[1] + (S.prix[sc.id] || 0)) : null }
+const bourse = () => `<div class="bourse">${icon('bourse')}<b>${S.or}</b> couronnes</div>`
+const butin = sc => !gagne(sc) || !sc.butin ? '' : `<div class="butin">${sc.butin.or ? `<p class="gain">+${sc.butin.or} couronnes dans la bourse commune</p>` : ''}${S.butin.map((k, n) => { const o = ITEMS[k]
+  return `<div class="tresor">${icon(o.ic)}<div><strong>${o.n}</strong><small>${o.d}. Qui le prend ?</small></div>${S.heroes.map((h, i) => btn(`prend:${n}:${i}`, esc(nom(h)))).join('')}</div>` }).join('')}</div>`
+
 const VIEW = {
+  shop: sc => { const d = S.prix[sc.id]
+    return `<div class="large">${head(sc)}<div class="intro">${sc.p.map(t => `<p class="read">${esc(t)}</p>`).join('')}</div>
+    <div class="cartes etal n${sc.stock.length}">${sc.stock.map(([k]) => { const o = ITEMS[k], p = prix(sc, k), c = S.or < p
+      return `<div class="carte ${S.pick === k ? 'sel' : ''} ${c ? 'cher' : ''}"><button class="voir" data-a="item:${k}" ${c ? 'disabled' : ''}>${icon(o.ic)}<strong>${o.n}</strong><span>${o.d}</span><em>${p} couronnes</em></button>${S.pick === k ? `<div class="qui">${S.heroes.map((h, i) => btn('achat:' + i, `Pour ${esc(nom(h))}`)).join('')}</div>` : ''}</div>` }).join('')}</div>
+    <div class="comptoir">${bourse()}${d == null ? `<p>Qui marchande ?</p>${S.heroes.map((h, i) => btn('deal:' + i, `${esc(nom(h))} <b>+${stat(h, 'P')}</b>`)).join('')}` : `<p>${d < 0 ? `Marché conclu, ${-d} couronnes de moins sur tout.` : 'Vexée, elle augmente ses prix.'}</p>`}</div></div>` },
   title: sc => `<div class="titre"><p class="kick">${esc(sc.p[0])}</p><h1>${words(sc.t)}</h1><div class="portes">${ACTS.map((a, i) => btn('act:' + i, `<small>${a.n}</small><strong>${a.t}</strong><em>${a.d}</em>`)).join('')}</div></div>`,
   text: sc => `<div class="recit">${head(sc)}${paras(sc.p, S.step)}</div>`,
   end: sc => `<div class="recit fin">${head(sc)}<div class="paume">${[0, 1, 2].map(i => `<i class="${i < sc.rays ? 'on' : i === sc.rays ? 'off' : ''}" style="--r:${i * 120}deg"></i>`).join('')}<b></b></div>${paras(sc.p, S.step)}</div>`,
@@ -1066,7 +1502,7 @@ const VIEW = {
     <div class="tour">${btn(`sp:${i}:-1`, '◂', '', 'aria-label="Peuple précédent"')}<span>${s.n}, ${s.note}</span>${btn(`sp:${i}:1`, '▸', '', 'aria-label="Peuple suivant"')}</div>
     <div class="stats">${Object.keys(STATS).map(k => `<div><b>${stat(h, k)}</b><small>${STATS[k]}</small></div>`).join('')}</div>
     <p class="tal"><b>${c.tal}</b> ${c.td}</p>
-    ${cell('hp', 'Blessures', maxHp(h))}${cell('sec', 'Secret', SECRETS[h.lot.sec - 1])}${cell('obj', 'Objet', TRINKETS[h.lot.obj - 1])}</section>` }).join('')}</div></div>`,
+    ${cell('hp', 'Blessures', maxHp(h))}${cell('sec', 'Secret', SECRETS[h.lot.sec - 1])}${cell('obj', 'Objet', TRINKETS[h.lot.obj - 1])}${cell('lien', 'Lien', h.lot.lien ? esc(lien(i, h.lot.lien)) : '')}</section>` }).join('')}</div></div>`,
   approach: sc => { const res = Array.isArray(S.res[sc.id]) ? S.res[sc.id] : []
     return `<div class="large">${head(sc)}<div class="intro">${sc.p.map(t => `<p class="read">${esc(t)}</p>`).join('')}</div><div class="voies">${sc.opts.map((o, k) => {
       const r = sc.free ? null : res.find(x => x.k === k), all = res.filter(x => x.k === k)
@@ -1074,17 +1510,26 @@ const VIEW = {
       return `<div class="voie ${r ? 'faite ' + r.v : ''} ${open ? 'ouverte' : ''}">${r ? '' : `<button class="voir" data-a="opt:${k}">`}<strong>${esc(o.t)}</strong><small>${o.auto ? 'Sans jet' : `${STATS[o.s]}, difficulté ${o.d}`}</small>${r ? '' : '</button>'}
       ${(sc.free ? all : r ? [r] : []).map(x => `<p class="issue"><b>${esc(nom(S.heroes[x.hero]))}.</b> ${esc(x.txt)}</p>`).join('')}
       ${open ? `<div class="qui">${S.heroes.map((h, i) => btn('take:' + i, `${esc(nom(h))}${o.s ? ` <b>+${stat(h, o.s)}</b>` : ''}`, '', sc.free && res.some(x => x.hero === i) ? 'disabled' : '')).join('')}</div>` : ''}</div>` }).join('')}</div></div>` },
-  choice: sc => S.res.choix ? `<div class="recit">${head({ t: sc.opts[S.res.choix - 1].t }, sc.k)}${paras(sc.opts[S.res.choix - 1].r, S.step)}</div>`
-    : `<div class="large">${head(sc)}<p class="read">${esc(sc.p[0])}</p><div class="voies">${sc.opts.map((o, k) => `<div class="voie"><button class="voir" data-a="opt:${k}"><strong>${o.t}</strong><small>${o.d}</small></button></div>`).join('')}</div></div>`,
+  chain: sc => { const res = S.res[sc.id] || [], e = elan(sc.id), fini = res.length >= sc.opts.length
+    return `<div class="large">${head(sc)}<div class="intro">${sc.p.map(t => `<p class="read">${esc(t)}</p>`).join('')}</div><div class="voies relais">${sc.opts.map((o, k) => { const r = res[k], ici = k === res.length
+      return `<div class="voie ${r ? 'faite ' + r.v : ici ? 'ouverte' : 'attend'}"><i class="rang">${k + 1}</i><strong>${esc(o.t)}</strong><small>${STATS[o.s]}, difficulté ${o.d}${ici && res.length && e ? `, <b class="elan ${e < 0 ? 'moins' : ''}">élan ${e > 0 ? '+' : '−'}${Math.abs(e)}</b>` : ''}</small>
+      ${r ? `<p class="issue"><b>${esc(nom(S.heroes[r.hero]))}.</b> ${esc(r.txt)}</p>` : ''}${ici ? `<div class="qui">${S.heroes.map((h, i) => btn('take:' + i, `${esc(nom(h))} <b>+${stat(h, o.s)}</b>`, '', res.some(x => x.hero === i) ? 'disabled' : '')).join('')}</div>` : ''}</div>` }).join('')}</div>${fini ? butin(sc) : MJ ? '' : '<p class="regle">Un rôle chacun. Ce que vous réussissez porte le suivant.</p>'}</div>` },
+  vote: sc => VIEW.choice(sc),
+  choice: sc => S.res[scene().id] ? `<div class="recit">${head({ t: sc.opts[S.res[scene().id] - 1].t }, sc.k)}${paras(sc.opts[S.res[scene().id] - 1].r, S.step)}</div>`
+    : `<div class="large">${head(sc)}<div class="intro">${sc.p.map(t => `<p class="read">${esc(t)}</p>`).join('')}</div><div class="voies">${sc.opts.map((o, k) => `<div class="voie"><button class="voir" data-a="opt:${k}"><strong>${o.t}</strong><small>${o.d}</small></button></div>`).join('')}</div></div>`,
   puzzle: sc => { const p = pz(sc.id)
+    if (sc.vis && p.vis < sc.vis.length && !p.ok) { const h = S.heroes[p.vis]
+      return `<div class="large vision">${p.vu ? `<p class="kick">Pour ${esc(nom(h))}, et personne d’autre</p><div class="cartes n${sc.vis[p.vis].length}">${sc.vis[p.vis].map(k => { const c = sc.cards[k]
+        return `<div class="carte">${sc.flou ? '' : `<i>${sc.sol.indexOf(k) + 1}</i>`}${c.ic ? icon(c.ic) : ''}${c.t ? `<strong>${c.t}</strong>` : ''}${c.d ? `<span>${c.d}</span>` : ''}</div>` }).join('')}</div>${btn('vis', 'Cacher', 'gros')}`
+        : `${icon('oeil', 'grand')}<h1>${words(`${nom(h)}, regardez.`)}</h1><p class="read">Les autres ferment les yeux.</p>${btn('vis', 'Montrer', 'gros')}`}</div>` }
     const body = sc.kind === 'seq' ? `<div class="cartes n${sc.cards.length} ${sc.cards[0].t ? '' : 'signes'}">${sc.cards.map((c, k) => { const n = p.sel.indexOf(k)
-      return `<button data-a="card:${k}" class="carte ${n >= 0 ? 'sel' : ''}">${n >= 0 && sc.sol.length > 1 ? `<i>${n + 1}</i>` : ''}${c.ic ? icon(c.ic) : ''}${c.t ? `<strong>${c.t}</strong>` : ''}${c.d ? `<span>${c.d}</span>` : ''}</button>` }).join('')}</div>`
+      return `<button data-a="card:${k}" class="carte ${n >= 0 ? 'sel' : ''}">${n >= 0 && sc.sol.length > 1 ? `<i>${n + 1}</i>` : ''}${c.ic ? icon(c.ic) : ''}${c.t ? `<strong>${c.t}</strong>` : ''}${c.d && !(sc.flou && !p.ok && !MJ) ? `<span>${c.d}</span>` : ''}</button>` }).join('')}</div>`
       : sc.kind === 'riddle' ? `<p class="devinette">${esc(sc.q)}</p>${p.ok ? `<p class="reponse">${esc(sc.a)}</p>` : ''}` : mirrors(sc, p)
     return `<div class="large ${p.ok ? 'gagne' : ''}">${head(sc)}<div class="intro">${sc.p.map(t => `<p class="read">${esc(t)}</p>`).join('')}</div>${body}
-    <div class="sous">${p.ok ? `<p class="read victoire">${esc(sc.win)}</p>` : `${S.flash ? `<p class="rate">${esc(S.flash)}</p>` : ''}${p.hints ? `<p class="indice">${esc(sc.hints[p.hints - 1])}</p>` : ''}`}</div></div>` },
+    <div class="sous">${p.ok ? `<p class="read victoire">${esc(sc.win)}</p>${butin(sc)}` : `${S.flash ? `<p class="rate">${esc(S.flash)}</p>` : ''}${p.hints ? `<p class="indice">${esc(sc.hints[p.hints - 1])}</p>` : ''}`}</div></div>` },
   fight: sc => { const f = fight(), h = S.heroes[f.who], c = career(h), end = aliveH().every(i => f.acted.includes(i))
-    return `<div class="large combat ${f.done ? 'gagne' : ''}">${head(sc, f.done ? 'Victoire' : `Combat, tour ${f.round}`)}<div class="ennemis">${f.foes.map((x, i) => `<button data-a="foe:${i}" class="ennemi ${x.hp <= 0 ? 'mort' : ''} ${i === f.foe && !f.done ? 'cible' : ''} ${Date.now() - (x.hitAt || 0) < 900 ? 'touche' : ''} ${sc.id === 'boss' && !i ? 'chef' : ''}">${icon(x.ic)}<strong>${x.n}</strong><span class="vie"><i style="width:${x.hp / x.max * 100}%"></i></span><small>${x.hp <= 0 ? 'Vaincu' : `${x.hp} Blessures, défense ${x.def}${x.stun ? ', immobilisé' : ''}`}</small></button>`).join('')}</div>
-    <div class="ordres">${f.done ? `<p class="read victoire">${esc(sc.win)}</p>` : !aliveH().length ? '<p class="read">Vous êtes tous à terre. Le Destin peut encore vous relever.</p>'
+    return `<div class="large combat ${f.done ? 'gagne' : ''}">${head(sc, f.done ? 'Victoire' : `Combat, tour ${f.round}`)}<div class="ennemis">${f.foes.map((x, i) => `<button data-a="foe:${i}" class="ennemi ${x.hp <= 0 ? 'mort' : ''} ${i === f.foe && !f.done ? 'cible' : ''} ${Date.now() - (x.hitAt || 0) < 900 ? 'touche' : ''} ${sc.id === 'boss' && !i ? 'chef' : ''}">${f.combo?.foe === i && x.hp > 0 && !f.queue ? `<b class="combo">Enchaînez ! +${f.combo.n * 2}</b>` : ''}${fig(x.ic, x.v, { hitAt: x.hitAt, mort: x.hp <= 0 })}<strong>${x.n}</strong><span class="vie"><i style="width:${x.hp / x.max * 100}%"></i></span><small>${x.hp <= 0 ? 'Vaincu' : `${x.hp} Blessure${x.hp > 1 ? 's' : ''}, défense ${x.def}${x.stun ? ', immobilisé' : ''}`}</small></button>`).join('')}</div>
+    <div class="ordres">${f.done ? `<div><p class="read victoire">${esc(sc.win)}</p>${butin(sc)}</div>` : !aliveH().length ? '<p class="read">Vous êtes tous à terre. Le Destin peut encore vous relever.</p>'
       : end ? btn('foes', 'Les ennemis attaquent', 'gros danger') : `<p>À <b>${esc(nom(h))}</b> de jouer</p>${btn('atk', `Attaquer <small>${c.arme}, ${STATS[c.att]} +${stat(h, c.att)}</small>`, 'gros')}${btn('tal', `${c.tal} <small>${f.tal.includes(f.who) ? 'Déjà utilisé' : c.td}</small>`, 'gros autre', f.tal.includes(f.who) ? 'disabled' : '')}`}</div></div>` },
 }
 const mirrors = (sc, p) => { const b = beam(sc), C = (x, y) => [x * 100 + 50, y * 100 + 50]
@@ -1098,25 +1543,29 @@ const mirrors = (sc, p) => { const b = beam(sc), C = (x, y) => [x * 100 + 50, y 
 const WORD = { ok: 'Réussite', prix: 'Réussite, à un prix', ko: 'Échec' }
 const rollView = () => { const r = S.roll; if (!r) return ''
   const h = S.heroes[r.hero], n = need(r), old = !r.at || Date.now() - r.at > 1500
-  const w = r.res && (r.res.crit ? 'Exploit !' : r.res.fumble ? 'Catastrophe !' : r.kind === 'def' ? (r.res.v === 'ok' ? 'Esquivé' : `Touché : ${fight().foes[r.foe].dmg} Blessures`) : r.kind === 'atk' ? (r.res.v === 'ok' ? 'Touché' : 'Manqué') : WORD[r.res.v])
-  const num = r.res && n === 1 && (r.kind === 'dmg' ? `${r.all ? r.res.sum + 1 : (r.res.sum + career(h).dmg) * r.x} dégâts` : r.field === 'hp' ? `${12 + r.res.sum + stat(h, 'F')} Blessures` : (r.field === 'sec' ? SECRETS : TRINKETS)[r.res.sum - 1])
+  const w = r.res && (r.res.crit ? 'Exploit !' : r.res.fumble ? 'Catastrophe !' : r.kind === 'def' ? (r.res.v === 'ok' ? 'Esquivé' : `Touché : ${coup(h, fight().foes[r.foe]) + (r.res.fumble ? 2 : 0)} Blessures`) : r.kind === 'atk' ? (r.res.v === 'ok' ? 'Touché' : 'Manqué') : WORD[r.res.v])
+  const num = r.res && n === 1 && (r.kind === 'dmg' ? `${r.all ? r.res.sum + 1 : degats(r)} dégâts${enchaine(r.foe) && !r.all ? ', enchaînement !' : ''}` : r.field === 'hp' ? `${12 + r.res.sum + stat(h, 'F')} Blessures` : r.field === 'lien' ? lien(r.hero, r.res.sum) : (r.field === 'sec' ? SECRETS : TRINKETS)[r.res.sum - 1])
   const o = r.opt != null && r.res && SCENES.find(s => s.id === r.sc).opts[r.opt]
-  return `<div class="jet ${r.res ? 'fini ' + r.res.v : ''} ${old ? 'pose' : ''} ${r.dice.length ? '' : 'neuf'}"><p class="kick">${esc(nom(h))}</p><h2>${esc(r.label)}</h2>
+  const adv = r.foe != null && !r.all && fight().foes[r.foe]
+  return `${adv && !MJ ? fig(adv.ic, adv.v, { ne: r.at ? 1 : r.ne }, `duel ${r.kind}`) : ''}<div class="jet ${adv ? 'face-a-face' : ''} ${r.res ? 'fini ' + r.res.v : ''} ${old ? 'pose' : ''} ${r.dice.length ? '' : 'neuf'}"><p class="kick">${esc(nom(h))}</p><h2>${esc(r.label)}</h2>
   ${n === 2 ? `<p class="calcul">2 dés + ${STATS[r.stat]} <b>${stat(h, r.stat)}</b>${r.mod ? ` ${r.mod > 0 ? '+' : '−'} ${Math.abs(r.mod)}` : ''}, il faut <b>${r.diff}</b></p>` : ''}
   <div class="des">${Array.from({ length: n }, (_, i) => r.dice[i] ? `<div class="de v${r.dice[i]}" style="--k:${i}"><div class="cube">${[1, 2, 3, 4, 5, 6].map(pips).join('')}</div></div>` : '<div class="de vide"></div>').join('')}</div>
   ${r.res ? `<div class="verdict">${n === 2 ? `<p class="total">${r.res.total}</p><p class="mot">${w}</p>${o ? `<p class="read">${esc(o[r.res.v])}</p>` : ''}` : `<p class="mot">${esc(num)}</p>`}
     <div class="suite">${btn('close', 'Continuer', 'gros')}${n === 2 && r.res.v !== 'ok' && fate(h) ? btn('fate', `Destin : relancer <small>${fate(h)} restant${fate(h) > 1 ? 's' : ''}</small>`, 'gros autre') : ''}</div></div>`
     : `<p class="consigne">${n === 2 ? 'Lancez vos deux dés, puis saisissez-les' : 'Lancez un dé, puis saisissez-le'}</p><div class="pave">${[1, 2, 3, 4, 5, 6].map(k => btn('die:' + k, pips(k), '', `aria-label="${k}"`)).join('')}</div>
-    <div class="suite">${n === 2 ? btn('mod:-1', '−1') + btn('mod:1', '+1') : ''}${btn('back', 'Effacer')}${btn('cancel', 'Annuler')}</div>`}</div>` }
+    <div class="suite">${n === 2 ? btn('mod:-1', '−1') + btn('mod:1', '+1') : ''}${btn('back', 'Effacer')}${btn('cancel', 'Annuler')}</div>
+    ${r.kind === 'test' ? `<div class="equipe"><p>Qui aide, et comment ? Un échec coûte 1 Blessure aux aidants.</p>${allies(r).map(i => btn('aide:' + i, `${esc(nom(S.heroes[i]))} aide <b>+1</b>`, r.aide?.includes(i) ? 'sel' : '')).join('')}</div>` : ''}
+    ${r.kind === 'def' && !r.dice.length ? `<div class="equipe">${r.pour != null ? `<p>Pour protéger ${esc(nom(S.heroes[r.pour]))} !</p>` : allies(r).filter(i => !fight().garde.includes(i)).map(i => btn('garde:' + i, `${esc(nom(S.heroes[i]))} s’interpose`)).join('')}</div>` : ''}`}</div>` }
 
 const hud = () => S.heroes.map((h, i) => { const v = hp(h), f = scene().type === 'fight' && fight()
-  return `<div class="heros ${v ? '' : 'aterre'} ${f && !f.done && f.who === i && !f.queue ? 'actif' : ''} ${f && f.acted.includes(i) ? 'joue' : ''}" ${f ? `data-a="who:${i}"` : ''}>${icon(career(h).ic)}<div><strong>${esc(nom(h))}</strong><span class="vie"><i style="width:${v / maxHp(h) * 100}%"></i></span><small>${v ? `${v} / ${maxHp(h)}` : 'À terre'} <em>${'✦'.repeat(fate(h))}</em></small></div>${!v && fate(h) ? btn('rise:' + i, 'Se relever ✦') : ''}</div>` }).join('')
+  return `<div class="heros ${v ? '' : 'aterre'} ${f && !f.done && f.who === i && !f.queue ? 'actif' : ''} ${f && f.acted.includes(i) ? 'joue' : ''}" ${f ? `data-a="who:${i}"` : ''}>${icon(career(h).ic)}<div><strong>${esc(nom(h))}</strong><span class="vie"><i style="width:${v / maxHp(h) * 100}%"></i></span><small>${v ? `${v} / ${maxHp(h)}` : 'À terre'} <em>${'✦'.repeat(fate(h))}</em></small></div>${h.inv?.length ? `<div class="sac">${h.inv.map((k, n) => ITEMS[k].use ? `<button data-a="use:${i}:${n}" title="${ITEMS[k].n}" aria-label="Utiliser ${ITEMS[k].n}">${icon(ITEMS[k].ic)}</button>` : icon(ITEMS[k].ic)).join('')}</div>` : ''}${!v && fate(h) ? btn('rise:' + i, 'Se relever ✦') : ''}</div>` }).join('')
 
 function render() {
   if (MJ) return renderMJ()
   const sc = scene(), changed = lastScene !== S.i
   if (changed) { Decor.go(sc.bg, lastScene < 0); Son.mood(sc.bg); if (lastScene >= 0) Son.play('page') }
-  const st = $('#scene'); st.className = `t-${sc.type} ${changed ? 'entre' : ''}`; st.innerHTML = VIEW[sc.type](sc); lastScene = S.i
+  if (changed) ne = Date.now()
+  const st = $('#scene'); st.className = `t-${sc.type} ${changed ? 'entre' : ''} ${sc.fig ? 'avecfig' : ''}`; st.innerHTML = VIEW[sc.type](sc) + portrait(sc); lastScene = S.i
   $('#jet').innerHTML = rollView(); document.body.classList.toggle('lance', !!S.roll)
   $('#heros').innerHTML = S.i > 2 && !['end'].includes(sc.type) ? hud() : ''
   Decor.dim(sc.type === 'title' ? 0 : sc.type === 'end' ? .35 : sc.bg[0] === 2 ? .35 : sc.type === 'text' ? .75 : 1)
@@ -1125,7 +1574,7 @@ const send = () => { if (mjWin && !mjWin.closed) mjWin.postMessage({ tn: 'state'
 
 // ── Fenêtre du MJ
 const notes = sc => { const n = sc.notes
-  return `<p class="mbut">${esc(n.but)}</p>${n.dire ? `<p class="mvoix"><b>Voix.</b> ${esc(n.dire)}</p>` : ''}<ul>${n.faire.map(x => `<li>${esc(x)}</li>`).join('')}</ul>${n.coince ? `<p class="mcoince"><b>Si ça coince.</b> ${esc(n.coince)}</p>` : ''}` }
+  return `<p class="mbut">${esc(n.but)}</p>${n.dire ? `<p class="mvoix"><b>Voix.</b> ${esc(n.dire)}</p>` : ''}<ul>${n.faire.map(x => `<li>${esc(x)}</li>`).join('')}</ul>${n.coince ? `<p class="mcoince"><b>Si ça coince.</b> ${esc(n.coince)}</p>` : ''}${VERS[sc.id] ? `<p class="mvers"><b>Pour enchaîner, dis :</b> « ${esc(VERS[sc.id])} »</p>` : ''}` }
 let t0 = Date.now(), vu = '', free = { h: 0, s: 'A', d: 9 }
 function renderMJ() {
   const sc = scene(), nx = SCENES[S.i + 1], ed = document.activeElement?.dataset?.n; if (ed != null && ed !== '') return
@@ -1133,7 +1582,7 @@ function renderMJ() {
   <main><section class="mnotes">${notes(sc)}${sc.type === 'text' || sc.type === 'end' ? `<h3>Texte à lire</h3>${sc.p.map((t, i) => `<p class="mlire ${i <= S.step ? 'dit' : ''}">${esc(t)}</p>`).join('')}` : ''}${nx ? `<p class="mnext">Ensuite : <b>${esc(nx.t)}</b></p>` : ''}</section>
   <section class="mjeu">${S.roll ? rollView() : ['text', 'end', 'title'].includes(sc.type) ? '' : `<div class="miroir-mj">${VIEW[sc.type](sc)}</div>`}
   ${sc.type === 'puzzle' && !pz(sc.id).ok ? `<div class="moutils">${btn('hint', `Indice (${pz(sc.id).hints}/${sc.hints.length})`)}${btn('solve', 'Résoudre', 'fort')}</div>` : ''}${sc.type === 'fight' && !fight().done ? `<div class="moutils">${btn('win', 'Terminer le combat')}</div>` : ''}</section>
-  <aside><h3>Héros</h3>${S.heroes.map((h, i) => `<div class="mh"><strong>${esc(nom(h))}</strong> <small>${species(h).n}, ${career(h).n}</small><div>${btn(`hp:${i}:-1`, '−')}<b>${hp(h)}/${maxHp(h)}</b>${btn(`hp:${i}:1`, '+')} <span>Destin</span>${btn(`fp:${i}:-1`, '−')}<b>${fate(h)}</b>${btn(`fp:${i}:1`, '+')}</div><p>${Object.keys(STATS).map(k => `${STATS[k]} ${stat(h, k)}`).join(', ')}</p>${h.lot.sec ? `<p><b>Secret.</b> ${SECRETS[h.lot.sec - 1]}</p>` : ''}${h.lot.obj ? `<p><b>Objet.</b> ${TRINKETS[h.lot.obj - 1]}</p>` : ''}</div>`).join('')}
+  <aside><h3>Bourse commune</h3><div class="mh">${btn('or:-5', '−5')}<b>${S.or} couronnes</b>${btn('or:5', '+5')}</div><h3>Héros</h3>${S.heroes.map((h, i) => `<div class="mh"><strong>${esc(nom(h))}</strong> <small>${species(h).n}, ${career(h).n}</small><div>${btn(`hp:${i}:-1`, '−')}<b>${hp(h)}/${maxHp(h)}</b>${btn(`hp:${i}:1`, '+')} <span>Destin</span>${btn(`fp:${i}:-1`, '−')}<b>${fate(h)}</b>${btn(`fp:${i}:1`, '+')}</div><p>${Object.keys(STATS).map(k => `${STATS[k]} ${stat(h, k)}`).join(', ')}</p>${h.lot.sec ? `<p><b>Secret.</b> ${SECRETS[h.lot.sec - 1]}</p>` : ''}${h.lot.obj ? `<p><b>Objet.</b> ${TRINKETS[h.lot.obj - 1]}</p>` : ''}${(h.inv || []).map((k, n) => `<p class="mobj"><b>${ITEMS[k].n}.</b> ${ITEMS[k].d} ${ITEMS[k].use ? btn(`use:${i}:${n}`, 'Utiliser') : ''}${btn(`donne:${i}:${n}`, 'Donner')}</p>`).join('')}${h.lot.lien ? `<p><b>Lien.</b> ${esc(lien(i, h.lot.lien))}</p>` : ''}</div>`).join('')}
   <h3>Jet libre</h3><div class="mlibre"><select data-f="h">${S.heroes.map((h, i) => `<option value="${i}" ${free.h == i ? 'selected' : ''}>${esc(nom(h))}</option>`).join('')}</select><select data-f="s">${Object.entries(STATS).map(([k, n]) => `<option value="${k}" ${free.s === k ? 'selected' : ''}>${n}</option>`).join('')}</select><select data-f="d">${[[7, 'Facile, 7'], [9, 'Difficile, 9'], [11, 'Héroïque, 11']].map(([v, n]) => `<option value="${v}" ${free.d == v ? 'selected' : ''}>${n}</option>`).join('')}</select>${btn(`free:${free.h}:${free.s}:${free.d}`, 'Lancer', 'fort')}</div>
   <h3>Aller à</h3><select id="saut">${SCENES.map((s, i) => `<option value="${i}" ${i === S.i ? 'selected' : ''}>${ACTS[s.act].n.split(' ')[0]} : ${esc(s.t)}</option>`).join('')}</select>
   <h3>Sauvegarde</h3><p>${btn('save', 'Enregistrer (S)')} ${btn('open', 'Charger (O)')}</p>
@@ -1176,7 +1625,7 @@ if (LIVRET) {
   document.body.className = 'mj'; document.title = 'Notes du MJ, ne pas projeter'
   $('#mj').className = 'seul'; $('#mj').innerHTML = '<p>En attente du spectacle. Ouvrez cette fenêtre depuis le jeu, avec la touche N.</p>'
   const hello = () => window.opener?.postMessage({ tn: 'hello' }, '*'); hello(); setInterval(() => { clock(); hello() }, 2000)
-} else { Decor.init($('#decor'), $('#poussiere')); if (S.i) S.roll = null; render() }
+} else { Decor.init($('#decor'), $('#poussiere')); Figures.init($('#figures')); if (S.i) S.roll = null; render() }
 
 let repos; const souris = () => { document.body.classList.add('souris'); document.body.classList.remove('fige'); clearTimeout(repos); repos = setTimeout(() => { document.body.classList.remove('souris'); if (!MJ && !LIVRET) document.body.classList.add('fige') }, 2500) }
 addEventListener('mousemove', souris); souris()

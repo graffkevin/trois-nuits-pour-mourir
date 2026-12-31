@@ -37,6 +37,32 @@ const TRINKETS = [
   'La clé d’une porte que vous n’avez jamais trouvée.',
 ]
 
+// Lien avec le joueur assis à gauche ; {x} devient son nom
+const LINKS = [
+  '{x} vous doit la vie. Vous le rappelez souvent.',
+  'Vous avez volé quelque chose à {x}. {x} cherche encore.',
+  'Vous avez promis à une mourante de veiller sur {x}.',
+  '{x} connaît votre secret, et n’en a jamais parlé.',
+  'Vous avez parié gros que {x} ne finirait pas l’année.',
+  'Vous êtes de la même famille que {x}. Personne ne doit savoir.',
+]
+
+// Équipement. s : bonus de caractéristique · dmg : dégâts en plus · arm : dégâts encaissés en moins
+// use : objet qui se consomme (soin, bombe, destin)
+const ITEMS = {
+  gnole: { n: 'Eau-de-vie naine', ic: 'fiole', d: 'À boire : rend 8 Blessures', use: 'soin', v: 8 },
+  bombe: { n: 'Bombe de Nuln', ic: 'bombe', d: 'À lancer : 6 dégâts à tous les ennemis', use: 'bombe', v: 6 },
+  gants: { n: 'Gants de lutteur', ic: 'gants', d: '+1 Force', s: { F: 1 } },
+  bottes: { n: 'Bottes de contrebandier', ic: 'bottes', d: '+1 Adresse', s: { A: 1 } },
+  grimoire: { n: 'Grimoire annoté', ic: 'grimoire', d: '+1 Savoir', s: { S: 1 } },
+  anneau: { n: 'Anneau d’os', ic: 'anneau', d: '+1 Présence', s: { P: 1 } },
+  bronze: { n: 'Lame de bronze', ic: 'dague', d: '+1 dégât', dmg: 1 },
+  dard: { n: 'Dard du scorpion', ic: 'scorpion', d: '+2 dégâts', dmg: 2 },
+  cuir: { n: 'Cuirasse cabossée', ic: 'cuirasse', d: 'Encaisse 1 dégât par coup', arm: 1 },
+  larme: { n: 'Larme de Ptra', ic: 'larme', d: 'À briser : rend 1 point de Destin', use: 'destin', v: 1 },
+  masque: { n: 'Masque de l’architecte', ic: 'masque', d: 'Encaisse 1 dégât, +1 Savoir', arm: 1, s: { S: 1 } },
+}
+
 const ACTS = [
   { n: 'Première nuit', t: 'La gueule de bois', d: 'Altdorf, capitale de l’Empire' },
   { n: 'Deuxième nuit', t: 'Le pays des morts', d: 'Les sables de Nehekhara' },
@@ -63,12 +89,13 @@ const SCENES = [
       coince: 'Inutile d’en dire plus. Le reste se découvre en jouant.' } },
 
   { id: 'heros', act: 0, type: 'heroes', bg: [2, 0], k: 'Création des personnages', t: 'Qui étiez-vous, avant de mourir ?', p: [],
-    notes: { min: '20 min', but: 'Chaque joueur choisit un peuple et un métier, puis lance trois fois un dé.', faire: [
+    notes: { min: '20 min', but: 'Chaque joueur choisit un peuple et un métier, puis lance quatre fois un dé.', faire: [
       'Commence par le métier : c’est lui qui donne envie. Les flèches ◂ ▸ font défiler les choix.',
-      'Fais lancer un dé pour les Blessures, un pour le Secret, un pour l’Objet. Clique la case, puis tape le chiffre.',
+      'Fais lancer un dé pour chaque case : Blessures, Secret, Objet, Lien. Clique la case, puis tape le chiffre.',
+      'Le Lien relie chacun à son voisin de gauche. Demande aux deux : « Comment c’est arrivé ? » C’est là que le groupe naît.',
       'Demande à chacun : « Comment tu t’appelles, et à quoi on te reconnaît dans une taverne ? »',
       'Les secrets sont connus des joueurs mais pas des autres personnages. Ils resservent en session 3, note ce qu’ils en disent.',
-      'Si les trois personnages se connaissent déjà, tu gagnes dix minutes : ce sont des compagnons de beuverie.'],
+      'Rappelle la règle d’équipe : on peut aider un ami sur un jet (+1), mais si ça rate, on souffre avec lui.'],
       coince: 'Nom en panne ? Greta, Otto, Klaus, Ilse, Grimnir, Bodo, Élandir.' } },
 
   { id: 'morgue', act: 0, type: 'text', bg: [2, 0], k: 'Quelque part, dans le froid', t: 'Vous êtes morts.', p: [
@@ -95,7 +122,7 @@ const SCENES = [
       'Quel que soit le résultat, ils obtiennent l’adresse de l’auberge. Un échec coûte quelque chose, il ne bloque jamais.'],
       coince: 'Anselm finit par dire : « Demandez à Greta, au Griffon Borgne. C’est là que tout le monde finit. Enfin, avant de finir ici. »' } },
 
-  { id: 'marque', act: 0, type: 'text', bg: [1, 0], k: 'Les douze coups de minuit', t: 'Trois rayons', p: [
+  { id: 'marque', fig: ['masque', 2], act: 0, type: 'text', bg: [1, 0], k: 'Les douze coups de minuit', t: 'Trois rayons', p: [
     'Au premier coup de minuit, vos trois paumes s’embrasent.',
     'Vous ne voyez plus la morgue. Vous voyez un désert, un soleil noir, et une femme au masque d’or. Il y a un trou à la place de sa poitrine.',
     '« Vous avez bu à ma coupe. Vous êtes ma garde, maintenant. »',
@@ -105,7 +132,7 @@ const SCENES = [
       'Le soleil dans leur paume a trois rayons. Un rayon s’éteindra à la fin de chaque session.'],
       coince: 'Ils demandent où aller ? L’ardoise mène au Griffon Borgne.' } },
 
-  { id: 'auberge', act: 0, type: 'approach', bg: [0, 0], k: 'Rue des Tanneurs', t: 'Le Griffon Borgne', p: [
+  { id: 'auberge', fig: ['chevre', 0], act: 0, type: 'approach', bg: [0, 0], k: 'Rue des Tanneurs', t: 'Le Griffon Borgne', p: [
     'Le silence tombe à votre entrée. Derrière le comptoir, Greta, deux mètres de muscles et un tablier, pose lentement son torchon.',
     '« Vous. Vous avez un sacré culot. Où est ma chèvre ? »'],
     opts: [
@@ -118,7 +145,8 @@ const SCENES = [
       'La chèvre s’appelle Volkmar, comme le Grand Théogoniste, chef du culte de Sigmar. C’est presque un blasphème.'],
       coince: 'Greta lâche l’adresse : « Vous êtes partis en chantant vers la maison Kessel. »' } },
 
-  { id: 'souvenirs', act: 0, type: 'puzzle', kind: 'seq', bg: [0, 0], k: 'Énigme', t: 'Que s’est-il passé hier ?', p: ['Remettez les cinq souvenirs dans l’ordre.'],
+  { id: 'souvenirs', butin: { or: 10, it: [] }, act: 0, type: 'puzzle', kind: 'seq', bg: [0, 0], k: 'Énigme à trois', t: 'Que s’est-il passé hier ?', p: ['Chacun ne se rappelle que d’un morceau de la nuit. Racontez-vous vos souvenirs, puis remettez-les dans l’ordre.'],
+    vis: [[3, 0], [1, 2], [4]], flou: true,
     cards: [
       { t: 'La coupe', d: 'Vous buvez dans une coupe en or, assis sur le couvercle d’un sarcophage.' },
       { t: 'La chèvre', d: 'Vous courez dans la rue avec une chèvre. Vos doigts sont tachés d’encre.' },
@@ -128,11 +156,11 @@ const SCENES = [
     ], sol: [3, 1, 4, 0, 2],
     win: 'Vous avez signé, vous avez volé une chèvre, et vous avez ouvert le sarcophage. La coupe était dedans.',
     hints: ['L’encre et la chèvre sont les deux fils à suivre.', 'On ne peut pas avoir les doigts tachés avant d’avoir signé.', 'Pour s’asseoir sur un couvercle, il faut l’avoir retiré.'],
-    notes: { min: '8 min', but: 'Première énigme, facile. Laisse-les parler entre eux.', faire: [
-      'Solution : contrat, chèvre, sarcophage, coupe, noir.',
-      'Clique les cartes dans l’ordre qu’ils te donnent. Une erreur remet tout à zéro, sans pénalité.',
-      'Garde pour toi ce qu’ils devraient commencer à soupçonner : ce sont eux, les pilleurs de tombe.'],
-      coince: 'Le bouton Indice affiche un indice à l’écran. Trois sont prévus.' } },
+    notes: { min: '10 min', but: 'Première énigme d’équipe : chaque joueur détient une pièce du puzzle.', faire: [
+      'L’écran appelle un joueur. Les deux autres ferment les yeux. Clique « Montrer », laisse-lui dix secondes, puis « Cacher ».',
+      'Ensuite chacun raconte ce qu’il a vu, avec ses mots. Encourage-les à en rajouter.',
+      'Solution : contrat, chèvre, sarcophage, coupe, noir. Une erreur remet tout à zéro, sans pénalité.'],
+      coince: 'Un souvenir oublié ? Le personnage peut le revoir en buvant une gorgée de bière de Greta. Elle est infecte.' } },
 
   { id: 'kessel', act: 0, type: 'approach', bg: [2, 1], k: 'Deux heures du matin', t: 'La maison Kessel', p: [
     'La porte est entrouverte. Le baron Kessel, collectionneur d’antiquités, vous attend dans son salon.',
@@ -148,11 +176,11 @@ const SCENES = [
       'S’ils réussissent la discrétion, dis-leur qu’ils frapperont les premiers. C’est toujours le cas, mais ils seront contents.'],
       coince: 'Une vitrine explose et le combat commence.' } },
 
-  { id: 'squelettes', act: 0, type: 'fight', bg: [2, 1], k: 'Combat', t: 'Les gardes de la vitrine', p: [],
+  { id: 'squelettes', butin: { or: 15, it: ['bronze'] }, act: 0, type: 'fight', bg: [2, 1], k: 'Combat', t: 'Les gardes de la vitrine', p: [],
     foes: [
       { n: 'Porte-lance', ic: 'crane', hp: 7, def: 7, dmg: 2, atk: 1 },
       { n: 'Archer sans yeux', ic: 'crane', hp: 6, def: 8, dmg: 2, atk: 1 },
-      { n: 'Capitaine de bronze', ic: 'crane', hp: 10, def: 8, dmg: 3, atk: 1 },
+      { n: 'Capitaine de bronze', ic: 'crane', v: 1, hp: 10, def: 8, dmg: 3, atk: 1 },
     ], win: 'Le dernier crâne roule jusqu’à vos pieds, claque des mâchoires, et s’éteint. Le bronze retombe en silence.',
     notes: { min: '15 min', but: 'Premier combat, il sert de tutoriel.', faire: [
       'Chaque héros agit une fois : clique un ennemi, puis « Attaquer ». Deux dés pour toucher, un dé pour les dégâts.',
@@ -161,7 +189,7 @@ const SCENES = [
       'Un héros à zéro est à terre. Il peut dépenser un point de Destin pour se relever.'],
       coince: 'Si ça traîne, fais tomber une armoire sur le dernier squelette et clique « Terminer le combat ».' } },
 
-  { id: 'coffre', act: 0, type: 'puzzle', kind: 'seq', bg: [2, 1], k: 'Énigme', t: 'Le coffre aux quatre sceaux', p: [
+  { id: 'coffre', butin: { or: 20, it: ['gnole'] }, act: 0, type: 'puzzle', kind: 'seq', bg: [2, 1], k: 'Énigme', t: 'Le coffre aux quatre sceaux', p: [
     '« Le roi naît avec l’astre. Il grandit sous l’aile qui voit de haut. Il meurt de la bête sans pattes. Mais celui qui pousse le jour devant lui le ramène. »'],
     cards: [{ ic: 'serpent' }, { ic: 'ankh' }, { ic: 'soleil' }, { ic: 'scarabee' }, { ic: 'oeil' }, { ic: 'faucon' }], sol: [2, 5, 0, 3],
     win: 'Les quatre sceaux pivotent. Dans le coffre : des lettres, un plan d’Altdorf, et l’empreinte vide d’un cœur.',
@@ -172,7 +200,7 @@ const SCENES = [
       'Le scarabée est l’étape difficile : les Égyptiens croyaient qu’il poussait le soleil.'],
       coince: 'Trois indices disponibles. Au-delà, laisse un joueur tenter un jet de Savoir (jet libre, difficulté 7) et donne la réponse.' } },
 
-  { id: 'lettres', act: 0, type: 'text', bg: [1, 3], k: 'Les lettres de Krohl', t: 'Celui qu’on ne nomme pas', p: [
+  { id: 'lettres', fig: ['crane', 2], act: 0, type: 'text', bg: [1, 3], k: 'Les lettres de Krohl', t: 'Celui qu’on ne nomme pas', p: [
     '« Il y a quatre mille ans, un prêtre refusa de mourir. Il s’appelait Nagash. Il inventa la nécromancie. »',
     '« Il fit bâtir une pyramide de pierre noire, plus haute que toutes les autres, pour y boire la mort elle-même. »',
     '« Une seule reine lui dit non. Il lui arracha le cœur, puis il effaça son nom de tous les murs. »',
@@ -183,30 +211,44 @@ const SCENES = [
       'Nagash, sa Pyramide noire et Khemri viennent du vrai lore de Warhammer. Krohl et la Reine sans Nom sont inventés pour ce scénario.'],
       coince: 'Le plan indique le Collège de Lumière, l’école des mages. Il faut y aller avant l’aube.' } },
 
-  { id: 'college', act: 0, type: 'approach', bg: [0, 1], k: 'Le Collège de Lumière', t: 'La pyramide invisible', p: [
+  { id: 'echoppe', act: 0, type: 'shop', fig: ['chevre', 0], bg: [0, 0], k: 'Boutique', t: 'L’arrière-boutique de Greta', p: [
+    'Greta pousse un tonneau. Derrière, un mur entier d’objets oubliés par des clients morts, ou pressés.',
+    '« Vous partez au casse-pipe ? Alors équipez-vous. Et rapportez ma chèvre. »'],
+    stock: [['gnole', 10], ['bombe', 15], ['gants', 20], ['bottes', 20], ['cuir', 25]],
+    notes: { min: '5 min', but: 'Une seule bourse pour trois : à eux de se mettre d’accord.', dire: 'Greta vante chaque objet en racontant la mort de son dernier propriétaire.', faire: [
+      'Clique un objet, puis le héros qui le portera. L’effet est automatique ensuite.',
+      'Un seul essai de marchandage par boutique : jet de Présence. Réussi, tout baisse de 5. Raté, tout monte de 2.',
+      'Tu peux ajouter ou retirer des couronnes dans ton panneau, par exemple si quelqu’un met son objet en gage.'],
+      coince: 'Donne-leur un sablier : « Je ferme dans deux minutes. »' } },
+
+  { id: 'college', act: 0, type: 'chain', bg: [0, 1], k: 'Le Collège de Lumière', t: 'La pyramide invisible', p: [
     'Une place vide. Les passants la contournent sans savoir pourquoi. Vos paumes brûlent, et vous la voyez : une pyramide de lumière, en plein cœur d’Altdorf.',
-    'Dans ses caves dort une porte que les mages ont juré de ne jamais ouvrir. Krohl l’a ouverte hier. Deux gardes barrent l’entrée.'],
+    'Dans ses caves dort une porte que les mages ont juré de ne jamais ouvrir. Krohl l’a ouverte hier. Il vous faut un plan, et trois complices.'],
     opts: [
-      { t: 'Baratiner les gardes', s: 'P', d: 9, ok: '« L’inspection des caves ? À cette heure ? Bon. Essuyez-vous les pieds. »', prix: 'Ils vous laissent passer, mais l’un d’eux vous accompagne. Il s’appelle Dieter. Il a des questions.', ko: 'Ils appellent un mage. Vous entrez en courant, un peu roussis.', dmg: 2 },
-      { t: 'Escalader la lumière', s: 'A', d: 11, ok: 'La lumière porte votre poids, si vous n’y pensez pas. Vous n’y pensez pas.', prix: 'Vous y pensez à trois mètres du sol. Vous arrivez, en boitant.', ko: 'Vous y pensez à six mètres du sol.', dmg: 3 },
-      { t: 'Réciter la formule des lettres', s: 'S', d: 9, ok: 'Les murs s’écartent comme un rideau. Une centaine de voix chantent, quelque part dessous.', prix: 'Les murs s’ouvrent. Votre ombre, elle, reste dehors quelques minutes.', ko: 'Mauvaise syllabe. Vos sourcils ne repousseront pas.', dmg: 1 },
+      { t: 'Occuper les gardes', s: 'P', d: 8, ok: 'Les gardes pleurent de rire. L’un d’eux vous raconte son mariage.', prix: 'Ils écoutent, mais commencent à se demander où sont les deux autres.', ko: 'Ils veulent voir vos papiers. Vous sortez une étiquette de morgue.', dmg: 1 },
+      { t: 'Grimper sur la lumière', s: 'A', d: 8, ok: 'La lumière porte votre poids, si vous n’y pensez pas. Vous lancez une corde aux autres.', prix: 'Vous y pensez à trois mètres du sol. La corde tient, vous un peu moins.', ko: 'Vous y pensez à six mètres du sol.', dmg: 2 },
+      { t: 'Réciter la formule', s: 'S', d: 8, ok: 'Les murs s’écartent comme un rideau. Vous passez tous les trois, sans un bruit.', prix: 'Les murs s’ouvrent. Vos ombres, elles, restent dehors quelques minutes.', ko: 'Mauvaise syllabe. Les murs s’ouvrent en hurlant. Vous courez, un peu roussis.', dmg: 2 },
     ],
-    notes: { min: '10 min', but: 'Dernier obstacle de la soirée. Garde de l’énergie pour la fin.', faire: [
-      'Un seul succès suffit au groupe.',
+    notes: { min: '10 min', but: 'Le casse. Une épreuve en relais, à préparer ensemble.', faire: [
+      'Laisse-leur deux minutes pour se répartir les rôles. Chacun en prend un seul.',
+      'L’élan se transmet : si le premier réussit largement, le suivant a un bonus. S’il rate, un malus. Fais-leur raconter le passage de relais.',
+      'Même un échec à la fin les fait entrer, plus bruyamment.',
       'Le Collège de Lumière d’Altdorf est réellement une pyramide cachée dans le lore.'],
-      coince: 'S’il est tard, passe directement à la scène suivante.' } },
+      coince: 'S’il est tard, raconte leur entrée en deux phrases et passe à la suite.' } },
 
   { id: 'fin1', act: 0, type: 'end', bg: [1, 1], k: 'Fin de la première nuit', t: 'La porte des dunes', p: [
     'Sous la pyramide, une arche de pierre donne sur du sable chaud. De l’autre côté, il fait jour, et le ciel est immense.',
+    'Derrière vous, quelqu’un arrive en courant. Frère Anselm, écarlate, vous tend trois paires de chaussures. « Vous les aviez… oubliées. »',
     'Dans votre paume, un rayon s’éteint.', 'Il en reste deux.'], rays: 2,
     notes: { min: '5 min', but: 'Couper net, sur l’image du désert.', faire: [
       'Demande : « Qui passe le premier ? » Attends la réponse, puis dis « On s’arrête là. »',
+      'Anselm part avec eux. C’est important : Krohl va l’enlever à la session suivante.',
       'Demande à chacun son moment préféré. C’est le meilleur moyen de préparer la suite.',
       'La partie se sauvegarde toute seule dans ce navigateur, sur cet ordinateur.'] } },
 
   // ───────────── Deuxième nuit
   { id: 'desert', act: 1, type: 'text', bg: [1, 1], k: 'Deuxième nuit', t: 'Nehekhara', rest: true, p: [
-    'La porte se referme derrière vous dans un soupir. Il n’y a plus que du sable, jusqu’au bord du monde.',
+    'La porte se referme derrière vous dans un soupir. « Ah », dit Anselm. Il n’y a plus que du sable, jusqu’au bord du monde.',
     'Ici s’élevait la première civilisation des hommes. Ses rois dépensaient plus pour leur tombeau que pour leur palais.',
     'Puis Nagash lança son grand rituel. Tout ce qui vivait mourut en une nuit. Et tout ce qui était mort se releva.',
     'Les rois se sont réveillés dans leurs tombes, momies furieuses, dans un royaume de poussière. Ils règnent encore.'],
@@ -216,21 +258,24 @@ const SCENES = [
       'Le contraste à souligner : ces morts-vivants ont leur fierté, ils détestent Nagash plus que tout.'],
       coince: 'Une question sur le lore ? « Votre personnage n’en sait rien » est toujours une bonne réponse.' } },
 
-  { id: 'marche', act: 1, type: 'approach', bg: [1, 1], k: 'Le désert', t: 'Soixante mille pas', p: [
-    'Une ligne noire barre l’horizon : la Pyramide. Entre elle et vous, une journée de marche, et un mur de sable qui avance.'],
+  { id: 'marche', butin: { or: 15, it: [] }, act: 1, type: 'chain', bg: [1, 1], k: 'Le désert', t: 'Encordés', p: [
+    'Une ligne noire barre l’horizon : la Pyramide. Entre elle et vous, une journée de marche, et un mur de sable qui avance.',
+    'Une seule corde, quatre voyageurs. Anselm se met au bout, « pour ne pas gêner ».'],
     opts: [
-      { t: 'Mener la marche', s: 'F', d: 9, ok: 'Vous tirez les autres jusqu’à un rocher. La tempête passe au-dessus de vous comme un troupeau.', prix: 'Vous arrivez à l’abri, sans la moitié de l’eau.', ko: 'Le sable vous arrache la peau.', dmg: 3 },
-      { t: 'Lire les étoiles', s: 'S', d: 9, ok: 'Les étoiles d’ici ont les noms d’anciens rois. L’une d’elles pointe droit vers Khemri.', prix: 'La bonne direction, après deux heures dans la mauvaise.', ko: 'Vous suivez une étoile. C’était un feu follet.', dmg: 2 },
-      { t: 'Repérer les pièges du sable', s: 'A', d: 9, ok: 'Une pointe de bronze dépasse. Puis dix, puis mille. Vous marchez sur une armée endormie. Doucement.', prix: 'Vous évitez les lances. Une main s’est quand même refermée sur votre botte. Elle l’a gardée.', ko: 'Vous mettez le pied sur une lance. Son propriétaire grogne.', dmg: 2 },
+      { t: 'Trouver le cap', s: 'S', d: 8, ok: 'Les étoiles d’ici portent les noms d’anciens rois. L’une d’elles pointe droit vers Khemri.', prix: 'La bonne direction, après deux heures dans la mauvaise.', ko: 'Vous suivez une étoile. C’était un feu follet.', dmg: 1 },
+      { t: 'Ouvrir la voie', s: 'A', d: 8, ok: 'Une pointe de bronze dépasse du sable. Puis dix, puis mille. Vous guidez les autres au milieu d’une armée endormie.', prix: 'Vous évitez les lances. Une main s’est quand même refermée sur votre botte. Elle l’a gardée.', ko: 'Vous mettez le pied sur une lance. Son propriétaire grogne.', dmg: 2 },
+      { t: 'Tenir la corde', s: 'F', d: 8, ok: 'La tempête frappe. Vous tenez, seul, pour tout le monde. Quand le sable retombe, la corde est coupée net au bout. Anselm a disparu.', prix: 'Vous tenez, les mains en sang. Quand le sable retombe, il n’y a plus personne au bout de la corde. Anselm a disparu.', ko: 'La tempête vous roule tous sur cent pas. Vous vous comptez. Il manque Anselm.', dmg: 3 },
     ],
-    notes: { min: '10 min', but: 'Un voyage en trois images. Chaque joueur prend une épreuve.', faire: [
-      'Demande : « À quoi pense ton personnage quand il croit qu’il va mourir ici ? »',
-      'L’armée enterrée est une vraie image des Rois des Tombes. Insiste dessus.'],
-      coince: 'La caravane de la scène suivante peut les recueillir à tout moment.' } },
+    notes: { min: '12 min', but: 'Un relais : le cap, le chemin, la corde. Et la disparition d’Anselm.', faire: [
+      'L’ordre est imposé, mais ils choisissent qui fait quoi. L’élan passe de l’un à l’autre.',
+      'Pendant la marche, demande à deux joueurs : « De quoi parlez-vous pour ne pas penser à la soif ? »',
+      'La corde est coupée, pas rompue. Laisse-les le remarquer.'],
+      coince: 'Une lueur au loin : la tente de Yasmina.' } },
 
-  { id: 'yasmina', act: 1, type: 'puzzle', kind: 'riddle', bg: [1, 2], k: 'Énigme', t: 'La marchande qui n’a pas d’ombre', p: [
+  { id: 'yasmina', butin: { or: 0, it: ['anneau'] }, fig: ['capuche', 1], act: 1, type: 'puzzle', kind: 'riddle', bg: [1, 2], k: 'Énigme', t: 'La marchande qui n’a pas d’ombre', p: [
     'Une tente, un feu, une théière. Yasmina vous sert à boire. Le feu n’éclaire aucune ombre derrière elle.',
-    '« J’ai mille marchandises. Je ne prends pas d’or. Répondez à ma devinette, et je vous donnerai de quoi parler à un roi. »'],
+    '« Votre ami à la cuillère ? Un homme en noir l’a emmené vers la Pyramide. J’ai mille marchandises, et ce renseignement était gratuit. »',
+    '« Le prochain ne l’est pas. Répondez à ma devinette, et je vous donnerai de quoi parler à un roi. »'],
     q: '« Plus je suis grande, moins on me voit. J’habite les tombes avant les morts. Un enfant me craint, une bougie me tue. »', a: 'L’obscurité',
     win: 'Yasmina sourit et vous tend un anneau d’os. « Devant Settra, ne dites jamais “servir”. Il ne supporte ce mot que dans une phrase : Settra ne sert pas. »',
     hints: ['Elle est dans cette tente, derrière vous.', 'On la chasse en allumant quelque chose.'],
@@ -240,9 +285,18 @@ const SCENES = [
       'Elle répond volontiers aux questions, une par personne, contre un souvenir du personnage.'],
       coince: 'Donne les deux indices, puis elle souffle la bougie.' } },
 
-  { id: 'scorpion', act: 1, type: 'fight', bg: [1, 2], k: 'Combat', t: 'Ce qui dort sous le sable', p: [],
+  { id: 'bazar', act: 1, type: 'shop', fig: ['capuche', 1], bg: [1, 2], k: 'Boutique', t: 'Le bazar sans ombre', p: [
+    'Yasmina déroule un tapis. Les objets y étaient déjà.',
+    '« Tout a appartenu à quelqu’un qui a dit : je reviens tout de suite. »'],
+    stock: [['gnole', 10], ['grimoire', 20], ['bottes', 20], ['cuir', 25], ['bombe', 15], ['larme', 30]],
+    notes: { min: '5 min', but: 'Dépenser le butin avant le scorpion.', dire: 'Yasmina ne vante rien. Elle dit seulement comment l’objet a échoué.', faire: [
+      'Pousse-les à penser équipe : qui prend les coups ? qui soigne ?',
+      'Ils sont à sec ? Yasmina échange 10 couronnes contre un vrai souvenir du personnage, raconté à voix haute. Ajoute-les dans ton panneau.'],
+      coince: 'Le vent se lève, elle replie son tapis.' } },
+
+  { id: 'scorpion', butin: { or: 20, it: ['dard'] }, act: 1, type: 'fight', bg: [1, 2], k: 'Combat', t: 'Ce qui dort sous le sable', p: [],
     foes: [
-      { n: 'Scorpion des tombes', ic: 'scorpion', hp: 26, def: 9, dmg: 4, atk: 2 },
+      { n: 'Scorpion des tombes', ic: 'scorpion', hp: 30, def: 9, dmg: 4, atk: 2 },
       { n: 'Nuée de scarabées', ic: 'scarabee', hp: 8, def: 7, dmg: 2, atk: 1 },
     ], win: 'Le scorpion s’effondre. Dans son ventre de pierre, un prêtre momifié vous regarde avec reproche.',
     notes: { min: '15 min', but: 'Le gros monstre de la session.', faire: [
@@ -254,12 +308,14 @@ const SCENES = [
   { id: 'khemri', act: 1, type: 'text', bg: [1, 2], k: 'La cité des rois', t: 'Khemri', p: [
     'Des centaines de pyramides sous la lune. Des avenues larges comme des fleuves. Et pas un souffle.',
     'Le long de la voie royale, dix mille squelettes se tiennent au garde-à-vous. Ils tournent la tête, tous en même temps.',
+    'Au premier rang, entre deux lanciers, il y a une chèvre. Vivante. Elle mâche un morceau de drapeau.',
     'Un héraut sans mâchoire vous désigne d’un doigt d’os. La foule s’ouvre. Tout au bout, il y a un trône.'],
     notes: { min: '4 min', but: 'La grande image de la campagne. Prends ton temps.', faire: [
-      'Fais une pause après « tous en même temps ».', 'Personne ne les attaque. C’est plus inquiétant.'],
+      'Fais une pause après « tous en même temps », puis une plus longue après la chèvre.',
+      'C’est bien Volkmar, la chèvre de Greta. Elle a suivi Krohl par la porte. Ici, elle a été nommée capitaine.', 'Personne ne les attaque. C’est plus inquiétant.'],
       coince: 'S’ils veulent fuir, dix mille squelettes font un pas, un seul, à l’unisson.' } },
 
-  { id: 'settra', act: 1, type: 'approach', bg: [2, 1], k: 'Audience royale', t: 'Settra l’Impérissable', p: [
+  { id: 'settra', fig: ['masque', 0], act: 1, type: 'approach', bg: [2, 1], k: 'Audience royale', t: 'Settra l’Impérissable', p: [
     'Le Roi des Rois se penche. Son masque d’or ne bouge pas quand il parle.',
     '« DES VIVANTS. EXPLIQUEZ CETTE FAUTE DE GOÛT. »'],
     opts: [
@@ -274,7 +330,7 @@ const SCENES = [
       'Quoi qu’il arrive, il leur impose l’épreuve du soleil.'],
       coince: 'Il s’ennuie et ordonne l’épreuve.' } },
 
-  { id: 'miroirs', act: 1, type: 'puzzle', kind: 'mirrors', bg: [2, 1], k: 'Énigme', t: 'L’épreuve de Ptra', p: [
+  { id: 'miroirs', butin: { or: 0, it: ['larme'] }, act: 1, type: 'puzzle', kind: 'mirrors', bg: [2, 1], k: 'Énigme', t: 'L’épreuve de Ptra', p: [
     '« PTRA EST LE SOLEIL. FAITES-LE ENTRER DANS MA MAISON. » Tournez les miroirs. Le rayon doit traverser les trois gemmes et atteindre la porte.'],
     w: 7, h: 5, start: [0, 0], goal: [6, 3], gems: [[1, 2], [4, 1], [5, 2]],
     mirrors: [[3, 0, 0], [3, 3, 1], [1, 3, 0], [1, 1, 1], [5, 1, 1], [5, 3, 0]],
@@ -285,17 +341,27 @@ const SCENES = [
       'Le rayon fait une boucle vers la gauche avant de repartir vers la porte.'],
       coince: 'Le bouton « Résoudre » de ton panneau termine l’énigme.' } },
 
-  { id: 'reine', act: 1, type: 'text', bg: [2, 1], k: 'La chambre effacée', t: 'La Reine sans Nom', p: [
+  { id: 'reine', fig: ['masque', 2], act: 1, type: 'text', bg: [2, 1], k: 'La chambre effacée', t: 'La Reine sans Nom', p: [
     'Derrière la porte, un tombeau. Sur chaque mur, un nom a été martelé, des milliers de fois.',
     'Elle est là, assise au bord du sarcophage. « Il a pris mon cœur pour s’en servir. Il a pris mon nom pour que personne ne me pleure. »',
     '« Mon nom est caché dans la Pyramide noire. Avec lui, je peux briser le rituel. Sans lui, je ne suis que votre malédiction. »',
-    '« Et si je récupère mon cœur, vous devrez choisir ce que j’en fais. »'],
+    '« Je marcherai avec vous. Là-bas, je ne serai plus qu’une voix. Et si nous reprenons mon cœur, c’est vous qui choisirez ce qu’il devient. »'],
     notes: { min: '6 min', but: 'Rendre la reine touchante, et annoncer le choix final.', dire: 'Elle est lasse et digne. Elle a de l’humour, un humour de quatre mille ans d’âge.', faire: [
       'Demande : « L’un de vous veut-il lui poser une question ? » Elle répond franchement, une fois à chacun.',
       'Elle ignore qui a ouvert son sarcophage à Altdorf. Regarde s’ils osent le lui avouer.'],
       coince: 'Deux objectifs pour la session 3 : trouver son nom, reprendre son cœur.' } },
 
-  { id: 'goules', act: 1, type: 'fight', bg: [1, 3], k: 'Combat', t: 'La chaussée des affamés', p: [],
+  { id: 'chemin', act: 1, type: 'puzzle', kind: 'seq', bg: [2, 1], k: 'Énigme à trois', t: 'Le chemin des étoiles', p: ['La reine pose un doigt sur chaque front. Chacun reçoit un tiers du chemin. Interdiction de parler : mimez.'],
+    vis: [[4, 5], [0, 2], [3, 1]], cards: [{ ic: 'serpent' }, { ic: 'ankh' }, { ic: 'soleil' }, { ic: 'scarabee' }, { ic: 'oeil' }, { ic: 'faucon' }], sol: [4, 0, 3, 5, 2, 1],
+    win: 'Six étoiles s’allument au plafond et glissent vers le sud. Un passage s’ouvre, droit vers la Pyramide noire.',
+    hints: ['Chacun a vu deux symboles, avec leur numéro. Montrez d’abord le numéro avec les doigts.', 'Le premier symbole ne cligne jamais.', 'Le dernier est une croix à boucle.'],
+    notes: { min: '8 min', but: 'Fou rire garanti : ils doivent mimer, sans un mot.', faire: [
+      'Un joueur regarde, les deux autres ferment les yeux. Clique « Montrer », puis « Cacher ».',
+      'Ensuite, plus un mot ni un son : seulement des gestes. Celui qui parle perd 1 Blessure (bouton − dans ton panneau).',
+      'Solution : œil, serpent, scarabée, faucon, soleil, ankh (la croix à boucle).'],
+      coince: 'Autorise les bruits d’animaux.' } },
+
+  { id: 'goules', butin: { or: 10, it: ['gnole'] }, act: 1, type: 'fight', bg: [1, 3], k: 'Combat', t: 'La chaussée des affamés', p: [],
     foes: [
       { n: 'Goule', ic: 'goule', hp: 7, def: 7, dmg: 2, atk: 1 },
       { n: 'Goule bavarde', ic: 'goule', hp: 7, def: 7, dmg: 2, atk: 1 },
@@ -326,19 +392,21 @@ const SCENES = [
       'Les Blessures sont soignées. Rappelle les points de Destin restants : c’est ce soir qu’il faut les dépenser.'],
       coince: 'Parle plus bas que d’habitude. Ça marche toujours.' } },
 
-  { id: 'couloir', act: 2, type: 'approach', bg: [2, 2], k: 'Le couloir', t: 'Le tunnel qui respire', p: [
-    'Le couloir se contracte, comme une gorge. Les dalles s’enfoncent. Des lames sortent des murs, au rythme d’une respiration.'],
+  { id: 'couloir', act: 2, type: 'chain', bg: [2, 2], k: 'Le tunnel', t: 'Le tunnel qui respire', p: [
+    'Le couloir se contracte, comme une gorge. Des lames sortent des murs, au rythme d’une respiration.',
+    'Seul, personne ne passe. À trois, peut-être.'],
     opts: [
-      { t: 'Courir entre deux souffles', s: 'A', d: 9, ok: 'Vous passez à l’instant exact. La lame vous coupe une mèche.', prix: 'Vous passez. Pas votre manteau.', ko: 'Vous avez compté trop vite.', dmg: 4 },
-      { t: 'Bloquer le mécanisme', s: 'F', d: 9, ok: 'Vous coincez la mâchoire de pierre. Elle gémit, comme quelqu’un.', prix: 'Vous tenez assez longtemps pour les autres. Votre arme est tordue.', ko: 'La pierre pousse plus fort que vous.', dmg: 4 },
-      { t: 'Parler aux murs', s: 'P', d: 11, ok: 'Vous demandez pardon aux morts. Les lames s’arrêtent. Une voix murmure : « Le babouin est honnête, mais pas ici. »', prix: 'Les lames ralentissent. On vous écoute.', ko: 'Ils répondent. Tous à la fois.', dmg: 2 },
+      { t: 'Bloquer la mâchoire', s: 'F', d: 8, ok: 'Vous coincez la pierre sur votre dos. Elle gémit, comme quelqu’un. « Allez-y ! »', prix: 'Vous tenez assez longtemps pour les autres. Votre arme est tordue.', ko: 'La pierre pousse plus fort que vous.', dmg: 3 },
+      { t: 'Courir entre deux souffles', s: 'A', d: 9, ok: 'Vous passez à l’instant exact et tirez le levier, de l’autre côté.', prix: 'Vous passez. Pas votre manteau. Le levier résiste, puis cède.', ko: 'Vous avez compté trop vite.', dmg: 4 },
+      { t: 'Calmer les morts', s: 'P', d: 9, ok: 'Vous demandez pardon aux esclaves emmurés. Les lames s’arrêtent. Une voix murmure : « Un seul des quatre dit vrai. »', prix: 'Les lames ralentissent. On vous écoute.', ko: 'Ils répondent. Tous à la fois. Vous sortez de là en rampant.', dmg: 2 },
     ],
-    notes: { min: '10 min', but: 'Le piège physique de la session.', faire: [
+    notes: { min: '10 min', but: 'Le piège à trois. Chacun tient la vie des autres.', faire: [
+      'Demande au premier : « Combien de temps peux-tu tenir ? » et regarde les deux autres paniquer.',
       'Laisse-les proposer des idées folles avec leurs objets. Le poulet peut être très utile.',
-      'La phrase sur le babouin prépare l’énigme suivante.'],
+      'La voix annonce la règle de l’énigme suivante.'],
       coince: 'La reine peut retenir les murs quelques secondes, contre un sourire las.' } },
 
-  { id: 'jarres', act: 2, type: 'puzzle', kind: 'seq', bg: [2, 2], k: 'Énigme', t: 'Les quatre gardiens', p: [
+  { id: 'jarres', butin: { or: 10, it: ['larme'] }, act: 2, type: 'puzzle', kind: 'seq', bg: [2, 2], k: 'Énigme', t: 'Les quatre gardiens', p: [
     'Quatre jarres à tête sculptée parlent à tour de rôle. Une seule dit la vérité. Dans laquelle se cache le nom de la reine ?'],
     cards: [
       { ic: 'faucon', t: 'Le Faucon', d: '« Le nom est chez le Chacal. »' },
@@ -367,17 +435,41 @@ const SCENES = [
       'Celui qui avoue regagne un point de Destin. Annonce-le après, pas avant.'],
       coince: 'Un joueur mal à l’aise peut se taire : c’est un choix prévu.' } },
 
-  { id: 'momies', act: 2, type: 'fight', bg: [2, 2], k: 'Combat', t: 'Les architectes emmurés', p: [],
+  { id: 'momies', butin: { or: 25, it: ['masque'] }, act: 2, type: 'fight', bg: [2, 2], k: 'Combat', t: 'Les architectes emmurés', p: [],
     foes: [
-      { n: 'Maître d’œuvre', ic: 'masque', hp: 16, def: 8, dmg: 4, atk: 1 },
-      { n: 'Contremaître', ic: 'masque', hp: 14, def: 8, dmg: 3, atk: 1 },
+      { n: 'Maître d’œuvre', ic: 'masque', v: 1, hp: 16, def: 8, dmg: 4, atk: 1 },
+      { n: 'Contremaître', ic: 'masque', v: 1, hp: 14, def: 8, dmg: 3, atk: 1 },
     ], win: 'Les bandelettes retombent. Sous l’une d’elles, un plan : la salle du rituel est juste au-dessus.',
     notes: { min: '12 min', but: 'Échauffement avant le final. Facultatif.', faire: [
       'Les momies sont lentes et désolées. Elles s’excusent en frappant.',
       'Si l’un des héros a obtenu un bel aveu à la pesée, une des momies peut s’incliner et le laisser passer.'],
       coince: 'S’il reste moins de 50 minutes, saute ce combat.' } },
 
-  { id: 'rituel', act: 2, type: 'approach', bg: [1, 3], k: 'Le sommet', t: 'Le rituel', p: [
+  { id: 'derniere', act: 2, type: 'shop', fig: ['capuche', 1], bg: [2, 2], k: 'Boutique', t: 'La dernière échoppe', p: [
+    'Au détour d’un couloir, une théière fume. Yasmina vous attend, assise au milieu de nulle part.',
+    '« Dernière boutique avant la fin du monde. Je ne reprends pas les invendus. »'],
+    stock: [['gnole', 10], ['bombe', 15], ['larme', 20], ['gants', 20], ['cuir', 25]],
+    notes: { min: '4 min', but: 'Tout dépenser avant le final.', faire: [
+      'Préviens-les : après, l’or ne servira plus à rien.',
+      'Laisse-les redistribuer leurs objets : le bouton « Donner » de ton panneau les fait passer d’un héros à l’autre.'],
+      coince: 'Quand ils se retournent, il n’y a plus qu’une théière, tiède.' } },
+
+  { id: 'offre', act: 2, type: 'vote', bg: [2, 2], fig: ['capuche', 0], k: 'La voix de Krohl', t: 'Un seul d’entre vous', p: [
+    '« Je n’ai besoin que d’un complice. Livrez-moi les deux autres, et la marque quittera votre paume. Vous vivrez. Riche. Seul. »',
+    'Fermez tous les yeux. Au signal, main ouverte pour trahir, poing fermé pour rester.'],
+    opts: [
+      { t: 'Trois poings', d: 'Personne ne trahit.', fate: 1, r: ['Le silence dure. Puis la voix de Krohl se fissure. « Vous êtes… tous les trois… idiots. »', 'Vos trois marques brillent ensemble. Pour la première fois, la reine rit. Chacun regagne un point de Destin.'] },
+      { t: 'Une main', d: 'Quelqu’un a accepté.', dmg: 2, fx: ['boss', 0, 5], r: ['Une marque s’éteint. Une seconde de soulagement, une seule. Puis elle se rallume, plus brûlante. Krohl ment toujours.', '« Merci », dit la voix. « C’était l’un de vous. Je vous laisse deviner lequel. » Chacun perd 2 Blessures, et Krohl se renforce.'] },
+      { t: 'Deux mains ou plus', d: 'La confiance est morte.', dmg: 3, fx: ['boss', 0, 8], r: ['Krohl rit si fort que la pyramide tremble. « Deux ! Et on dit que c’est moi, le monstre. »', 'Les marques vous brûlent jusqu’à l’os. Chacun perd 3 Blessures, et Krohl se renforce.'] },
+    ],
+    notes: { min: '8 min', but: 'Le grand moment de confiance entre joueurs.', faire: [
+      'Baisse la voix. Laisse-les discuter une minute AVANT de fermer les yeux, pas après.',
+      'Compte jusqu’à trois, regarde les mains, fais-les refermer, puis seulement ouvrir les yeux.',
+      'Ne révèle jamais qui a trahi. S’il y a un traître, savoure le silence.',
+      'Clique le résultat, puis → pour la suite.'],
+      coince: 'S’ils rient, attends. Le deuxième « fermez les yeux » sera sérieux.' } },
+
+  { id: 'rituel', fig: ['coeur', 1], act: 2, type: 'approach', bg: [1, 3], k: 'Le sommet', t: 'Le rituel', p: [
     'Le cœur de la reine flotte dans un feu vert. Frère Anselm est enchaîné dessous. Il vous voit et tente de sourire. « Bonsoir. Pardon pour le dérangement. »',
     'Krohl ne se retourne même pas. « Ah. Mes employés. Vous venez pour la tournée ? »'],
     opts: [
@@ -392,9 +484,9 @@ const SCENES = [
 
   { id: 'boss', act: 2, type: 'fight', bg: [1, 3], k: 'Combat final', t: 'Valdemar Krohl', p: [],
     foes: [
-      { n: 'Valdemar Krohl', ic: 'capuche', hp: 38, def: 9, dmg: 4, atk: 2 },
-      { n: 'Garde noir', ic: 'crane', hp: 9, def: 8, dmg: 3, atk: 1 },
-      { n: 'Garde noir', ic: 'crane', hp: 9, def: 8, dmg: 3, atk: 1 },
+      { n: 'Valdemar Krohl', ic: 'capuche', hp: 50, def: 9, dmg: 4, atk: 2 },
+      { n: 'Garde noir', ic: 'crane', v: 2, hp: 9, def: 8, dmg: 3, atk: 1 },
+      { n: 'Garde noir', ic: 'crane', v: 2, hp: 9, def: 8, dmg: 3, atk: 1 },
     ], win: 'Krohl tend la main vers une ombre immense, derrière lui. L’ombre le regarde. Puis elle le prend, lui, et se referme.',
     notes: { min: '20 min', but: 'Le grand final.', faire: [
       'Quand Krohl passe sous la moitié de ses Blessures, dis : « Derrière lui, une ombre à la couronne immense tourne la tête vers vous. » C’est Nagash. Il ne fait que regarder.',
@@ -402,7 +494,7 @@ const SCENES = [
       'Récompense les actions spectaculaires avec le bouton +1.'],
       coince: 'Tout le monde à terre ? La reine se relève et rend 5 Blessures à chacun. Une fois.' } },
 
-  { id: 'choix', act: 2, type: 'choice', bg: [1, 0], k: 'Le dernier choix', t: 'Un cœur dans vos mains', p: [
+  { id: 'choix', fig: ['coeur', 0], act: 2, type: 'choice', bg: [1, 0], k: 'Le dernier choix', t: 'Un cœur dans vos mains', p: [
     'Le cœur bat, tiède, dans vos mains. La reine vous regarde. Elle ne demande rien.'],
     opts: [
       { t: 'Le lui rendre', d: 'Elle redeviendra ce qu’elle était.', r: ['Elle le pose dans sa poitrine, et respire. Une fois, une seule, comme on goûte un vin.', '« Néféret », dit-elle. « J’avais oublié comme c’était joli. »', 'Au matin, un vent chaud traverse Khemri. Settra, sur son trône, incline la tête d’un millimètre. Dix mille soldats en parlent encore.', 'Le soleil s’efface de vos paumes. Vous êtes vivants.'] },
@@ -415,7 +507,7 @@ const SCENES = [
       'En cas de désaccord, laisse celui qui tient le cœur décider.'],
       coince: 'Demande à chacun : « Et ton personnage, il voudrait quoi ? »' } },
 
-  { id: 'epilogue', act: 2, type: 'text', bg: [0, 0], k: 'Trois semaines plus tard', t: 'Le Griffon Borgne', p: [
+  { id: 'epilogue', fig: ['chevre', 1], act: 2, type: 'text', bg: [0, 0], k: 'Trois semaines plus tard', t: 'Le Griffon Borgne', p: [
     'Il pleut sur Altdorf. Greta pose quatre pintes sur la table. La quatrième est pour Anselm, qui n’a jamais bu de sa vie.',
     'Sur le mur, une ardoise encadrée : « 14 pintes, 1 chèvre ».',
     'La porte s’ouvre. Une chèvre entre, seule, très digne. Elle porte autour du cou un anneau d’or au sceau de Settra.',
@@ -428,3 +520,42 @@ const SCENES = [
   { id: 'fin3', act: 2, type: 'end', bg: [1, 0], k: 'Fin', t: 'Trois nuits pour mourir', p: ['Vous avez survécu.', 'Pour l’instant.'], rays: 0,
     notes: { min: '', but: 'Applaudis-les. Puis laisse-les t’applaudir.', faire: ['Demande si quelqu’un veut une suite. Nagash connaît peut-être un nom.'] } },
 ]
+
+// Phrase à dire pour passer d'une scène à la suivante
+const VERS = {
+  monde: 'Mais avant de parler des morts, parlons de vous.',
+  heros: 'Voilà qui vous étiez hier soir. Maintenant… fermez les yeux.',
+  morgue: 'Il recule contre le mur. Il tient quelque chose de brillant.',
+  anselm: 'Quelque part au-dessus, une cloche se met à sonner.',
+  marque: 'La vision s’efface. Il vous reste une ardoise, et une adresse.',
+  auberge: 'Greta pose trois bières. À la première gorgée, quelque chose remonte.',
+  souvenirs: 'Le sarcophage. La maison Kessel. C’est à deux rues.',
+  kessel: 'La lumière bleue s’arrête. Puis elle se tourne vers vous.',
+  squelettes: 'Dans le silence, un déclic. Le coffre du cabinet vous attend.',
+  coffre: 'L’écriture des lettres est belle, régulière. C’est celle d’un homme très calme.',
+  lettres: 'Sur le plan, une pyramide, là où il n’y a qu’une place vide. Il va falloir de l’équipement.',
+  college: 'Vous descendez. Cent marches. L’air devient chaud, et sec.',
+  desert: 'Au loin, l’horizon se lève. Ce n’est pas une montagne, c’est une tempête.',
+  marche: 'La nuit tombe d’un coup. Une seule lumière, une tente.',
+  yasmina: '« Et maintenant, les affaires. »',
+  scorpion: 'Derrière la dune, la lune se lève sur une ville.',
+  khemri: 'Le trône bouge. Non : c’est celui qui est assis dessus.',
+  settra: '« ASSEZ PARLÉ. PROUVEZ-LE. »',
+  miroirs: 'Dans la lumière, une porte que personne n’avait vue depuis quarante siècles.',
+  reine: '« Approchez. Tous les trois. Et taisez-vous. »',
+  chemin: 'Le passage débouche sur une chaussée de dalles noires. Quelqu’un y mange. Bruyamment.',
+  goules: 'Il n’y a plus rien entre vous et la porte.',
+  dedans: 'Le couloir se resserre. Puis il se desserre. Il respire.',
+  couloir: 'De l’autre côté, quatre visages de pierre vous attendaient.',
+  jarres: 'Néféret. Le nom résonne, et le sol s’ouvre sur une salle immense.',
+  pesee: 'Les plateaux s’immobilisent. Dans les murs, quelque chose applaudit.',
+  momies: 'Dans le couloir suivant, une odeur de thé à la menthe.',
+  derniere: 'Vous montez. Une voix très polie vous parle à l’oreille.',
+  echoppe: 'Équipés, vous suivez le plan jusqu’à la place vide.',
+  bazar: 'La théière se met à trembler. Quand vous relevez la tête, Yasmina n’est plus là.',
+  offre: 'La dernière porte est ouverte. Une lumière verte en sort.',
+  rituel: 'Krohl referme son livre. « Bien. Nous avons essayé d’être civilisés. »',
+  boss: 'Le feu vert s’éteint. Le cœur tombe. L’un de vous le rattrape.',
+  choix: 'Le soleil se lève. Quelque part, très loin, une taverne ouvre.',
+  epilogue: 'Dehors, la pluie s’arrête.',
+}

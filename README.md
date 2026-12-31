@@ -20,4 +20,9 @@ Projet amical non officiel : textes et dessins originaux.
 **Règle** : deux dés à 6 faces + caractéristique, contre 7 (facile), 9 (difficile) ou 11 (héroïque). Manqué de 1 ou 2 : réussite, à un prix.
 Double 6 : exploit. Double 1 : catastrophe. En combat, manqué de peu reste manqué.
 
+**À trois** : aider un ami donne +1 au jet, mais un échec coûte 1 Blessure aux aidants. Dans les relais, l'élan d'un jet passe au suivant.
+En combat, frapper le même ennemi d'affilée ajoute 2 dégâts par coup, et chacun peut s'interposer une fois. L'or est commun, les objets se négocient.
+
+**Sauvegarde** : automatique dans le navigateur, et en JSON (héros, équipement, journal des choix et des jets) avec `S`.
+
 **Modifier l'histoire** : `src/scenario.js`, puis `./build.sh`.
