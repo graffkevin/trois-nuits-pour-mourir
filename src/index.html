@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trois nuits pour mourir</title>
+<style>
+/*STYLE*/
+</style>
+</head>
+<body>
+<canvas id="decor"></canvas><canvas id="poussiere"></canvas>
+<div id="scene"></div><div id="heros"></div><div id="jet"></div>
+<nav id="aide"><button data-a="prev" aria-label="Précédent">←</button><button data-a="next" aria-label="Suite">→</button><button data-a="mj">Notes MJ (N)</button><button data-a="full">Plein écran (F)</button><button data-a="son">Son (M)</button><button data-a="lum">Lumière (L)</button><button data-a="save">Enregistrer (S)</button><button data-a="open">Charger (O)</button><button data-a="undo">Annuler (Z)</button></nav>
+<div id="mj"></div>
+<input id="fichier" type="file" accept=".json,application/json" hidden><div id="toast" role="status"></div>
+<script>
+/*SCRIPT*/
+let repos; const souris = () => { document.body.classList.add('souris'); document.body.classList.remove('fige'); clearTimeout(repos); repos = setTimeout(() => { document.body.classList.remove('souris'); if (!MJ && !LIVRET) document.body.classList.add('fige') }, 2500) }
+addEventListener('mousemove', souris); souris()
+</script>
+</body>
+</html>
