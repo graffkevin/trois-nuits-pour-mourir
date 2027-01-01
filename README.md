@@ -1,9 +1,11 @@
 # Même pas morts !
 
 Support de jeu de rôle à projeter, pour un MJ et trois joueurs, en trois sessions de deux heures, dans l'univers de Warhammer Fantasy.
-Projet amical non officiel, pour un usage privé. Textes et décors dessinés originaux ; les illustrations de `images/` appartiennent à Games Workshop et aux éditeurs des jeux : ce dépôt doit rester privé.
+Projet amical non officiel, sans but commercial. Textes et décors dessinés originaux ; les illustrations de `images/` appartiennent à Games Workshop et aux éditeurs des jeux, et seront retirées à leur demande. Ce projet n'est ni affilié à Games Workshop ni approuvé par eux.
 
-**Jouer** : ouvrir `trois-nuits-pour-mourir.html` dans Chrome (fonctionne hors ligne), puis `N` pour les notes du MJ.
+**Jouer en ligne** : https://graffkevin.github.io/trois-nuits-pour-mourir/ (attention, le dépôt contient toute l'histoire).
+
+**Jouer hors ligne** : ouvrir `trois-nuits-pour-mourir.html` dans Chrome (fonctionne hors ligne), puis `N` pour les notes du MJ.
 **Livret imprimable du MJ** : ouvrir le même fichier avec `#livret` à la fin de l'adresse.
 
 | Touche | Effet |
