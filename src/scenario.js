@@ -84,7 +84,7 @@ const ACTS = [
 ]
 
 const SCENES = [
-  { id: 'titre', act: 0, type: 'title', bg: [1, 0], t: 'Même pas morts !', p: ['Une aventure dans le Monde de Warhammer'],
+  { id: 'titre', act: 0, type: 'title', bg: [0, 0], t: 'Même pas morts !', p: ['Une aventure dans le Monde de Warhammer'],
     notes: { min: 'Avant de commencer', but: 'Installer la table et l’ambiance.', faire: [
       'Baisse la lumière et mets le son : le jeu produit son ambiance tout seul.',
       'Explique la règle en une phrase : « Vous dites ce que vous faites. Si c’est risqué, vous lancez deux dés, vous ajoutez votre caractéristique, et on regarde. »',
@@ -291,7 +291,7 @@ const SCENES = [
       'L’homme en noir est déjà parti. Même rattrapé, il disparaît dans la fumée.', 'Quoi qu’il arrive, ils sortent vivants. Pour l’instant.'],
       coince: 'Le plancher cède et les dépose dehors.' } },
 
-  { id: 'fin1', act: 0, type: 'end', bg: [1, 0], k: 'L’aube', t: 'Vous êtes morts. Encore.', p: [
+  { id: 'fin1', act: 0, type: 'end', bg: [0, 0], k: 'L’aube', t: 'Vous êtes morts. Encore.', p: [
     'La maison Kessel s’effondre en étincelles. Vous êtes dans la neige, noirs de suie, et vivants.',
     'Frère Anselm arrive en courant, écarlate, trois paires de chaussures dans les bras. « Vous les aviez… oubliées. »',
     'Le soleil se lève. Dans votre paume, l’un des trois rayons s’éteint. Vos genoux plient, tous les trois, en même temps.',
@@ -467,7 +467,7 @@ const SCENES = [
       'Si Volkmar est leur alliée, elle arrive au premier jet. Le bonus est déjà compté.'],
       coince: 'Une roue saute, des papiers s’envolent, la charrette disparaît.' } },
 
-  { id: 'fin2', act: 1, type: 'end', bg: [1, 0], k: 'Fin de la deuxième nuit', t: 'Décidément.', p: [
+  { id: 'fin2', act: 1, type: 'end', bg: [0, 2], k: 'Fin de la deuxième nuit', t: 'Décidément.', p: [
     'Au loin, Sire Enguerrand s’allonge dans l’herbe, sa tête sous le bras. « Ah », dit-il. Et il meurt, ravi.',
     'Dans vos mains, un contrat. Vous reconnaissez l’écriture. C’est la vôtre.',
     '« Nous, soussignés, avons ouvert le tombeau et remis le cœur à maître Krohl, contre trente couronnes et une tournée. »',

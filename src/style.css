@@ -187,3 +187,4 @@ kbd{display:inline-grid;place-items:center;min-width:3.4rem;height:3.4rem;border
 body[data-t=puzzle] #peinture .voile,body[data-t=fight] #peinture .voile,body[data-t=heroes] #peinture .voile,body[data-t=carte] #peinture .voile{background:rgba(9,6,14,.6)}body[data-t=title] #peinture .voile,body[data-t=end] #peinture .voile{background:radial-gradient(rgba(9,6,14,.5),rgba(9,6,14,.15) 70%)}
 #peinture .eclat{opacity:0;mix-blend-mode:screen}.sansfig .portrait{visibility:hidden}.mj #peinture,.livret #peinture{display:none}
 @media(prefers-reduced-motion:reduce){.toile{animation:none}}
+body:not(.pret):not(.mj):not(.livret) #decor{opacity:0}.peint #decor{opacity:0}#decor{transition:opacity .6s}

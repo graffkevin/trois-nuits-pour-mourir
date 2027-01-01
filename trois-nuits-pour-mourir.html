@@ -218,6 +218,7 @@ kbd{display:inline-grid;place-items:center;min-width:3.4rem;height:3.4rem;border
 body[data-t=puzzle] #peinture .voile,body[data-t=fight] #peinture .voile,body[data-t=heroes] #peinture .voile,body[data-t=carte] #peinture .voile{background:rgba(9,6,14,.6)}body[data-t=title] #peinture .voile,body[data-t=end] #peinture .voile{background:radial-gradient(rgba(9,6,14,.5),rgba(9,6,14,.15) 70%)}
 #peinture .eclat{opacity:0;mix-blend-mode:screen}.sansfig .portrait{visibility:hidden}.mj #peinture,.livret #peinture{display:none}
 @media(prefers-reduced-motion:reduce){.toile{animation:none}}
+body:not(.pret):not(.mj):not(.livret) #decor{opacity:0}.peint #decor{opacity:0}#decor{transition:opacity .6s}
 
 </style>
 </head>
@@ -314,7 +315,7 @@ const ACTS = [
 ]
 
 const SCENES = [
-  { id: 'titre', act: 0, type: 'title', bg: [1, 0], t: 'Même pas morts !', p: ['Une aventure dans le Monde de Warhammer'],
+  { id: 'titre', act: 0, type: 'title', bg: [0, 0], t: 'Même pas morts !', p: ['Une aventure dans le Monde de Warhammer'],
     notes: { min: 'Avant de commencer', but: 'Installer la table et l’ambiance.', faire: [
       'Baisse la lumière et mets le son : le jeu produit son ambiance tout seul.',
       'Explique la règle en une phrase : « Vous dites ce que vous faites. Si c’est risqué, vous lancez deux dés, vous ajoutez votre caractéristique, et on regarde. »',
@@ -521,7 +522,7 @@ const SCENES = [
       'L’homme en noir est déjà parti. Même rattrapé, il disparaît dans la fumée.', 'Quoi qu’il arrive, ils sortent vivants. Pour l’instant.'],
       coince: 'Le plancher cède et les dépose dehors.' } },
 
-  { id: 'fin1', act: 0, type: 'end', bg: [1, 0], k: 'L’aube', t: 'Vous êtes morts. Encore.', p: [
+  { id: 'fin1', act: 0, type: 'end', bg: [0, 0], k: 'L’aube', t: 'Vous êtes morts. Encore.', p: [
     'La maison Kessel s’effondre en étincelles. Vous êtes dans la neige, noirs de suie, et vivants.',
     'Frère Anselm arrive en courant, écarlate, trois paires de chaussures dans les bras. « Vous les aviez… oubliées. »',
     'Le soleil se lève. Dans votre paume, l’un des trois rayons s’éteint. Vos genoux plient, tous les trois, en même temps.',
@@ -697,7 +698,7 @@ const SCENES = [
       'Si Volkmar est leur alliée, elle arrive au premier jet. Le bonus est déjà compté.'],
       coince: 'Une roue saute, des papiers s’envolent, la charrette disparaît.' } },
 
-  { id: 'fin2', act: 1, type: 'end', bg: [1, 0], k: 'Fin de la deuxième nuit', t: 'Décidément.', p: [
+  { id: 'fin2', act: 1, type: 'end', bg: [0, 2], k: 'Fin de la deuxième nuit', t: 'Décidément.', p: [
     'Au loin, Sire Enguerrand s’allonge dans l’herbe, sa tête sous le bras. « Ah », dit-il. Et il meurt, ravi.',
     'Dans vos mains, un contrat. Vous reconnaissez l’écriture. C’est la vôtre.',
     '« Nous, soussignés, avons ouvert le tombeau et remis le cœur à maître Krohl, contre trente couronnes et une tournée. »',
@@ -1743,7 +1744,7 @@ const Peinture = (() => {
   const go = async id => {
     const moi = ++n, [f, o = {}] = PEINTURES[id] || []
     const ok = f && await charger(f); if (moi !== n) return
-    vider(); document.body.classList.toggle('peint', !!ok); document.body.classList.toggle('sansfig', !!(ok && o.seul)); if (!ok) return
+    vider(); document.body.classList.toggle('peint', !!ok); document.body.classList.add('pret'); document.body.classList.toggle('sansfig', !!(ok && o.seul)); if (!ok) return
     const t = document.createElement('div'); t.className = 'toile'
     t.innerHTML = `<div style="background-image:url(images/${f}.jpg);filter:brightness(${Math.min(1.15, (o.l ?? .85) * 1.3)});transform:translate(${o.x || 0}%,${o.y || 0}%) scale(${(o.m ? -1 : 1) * (o.z || 1)},${o.z || 1})"></div>`
     el.prepend(t); t.offsetWidth; t.classList.add('la')

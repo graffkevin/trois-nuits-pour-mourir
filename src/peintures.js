@@ -20,7 +20,7 @@ const Peinture = (() => {
   const go = async id => {
     const moi = ++n, [f, o = {}] = PEINTURES[id] || []
     const ok = f && await charger(f); if (moi !== n) return
-    vider(); document.body.classList.toggle('peint', !!ok); document.body.classList.toggle('sansfig', !!(ok && o.seul)); if (!ok) return
+    vider(); document.body.classList.toggle('peint', !!ok); document.body.classList.add('pret'); document.body.classList.toggle('sansfig', !!(ok && o.seul)); if (!ok) return
     const t = document.createElement('div'); t.className = 'toile'
     t.innerHTML = `<div style="background-image:url(images/${f}.jpg);filter:brightness(${Math.min(1.15, (o.l ?? .85) * 1.3)});transform:translate(${o.x || 0}%,${o.y || 0}%) scale(${(o.m ? -1 : 1) * (o.z || 1)},${o.z || 1})"></div>`
     el.prepend(t); t.offsetWidth; t.classList.add('la')
