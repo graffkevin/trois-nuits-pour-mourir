@@ -69,7 +69,7 @@ const DIRE = {
     avant: ['Il est huit heures du soir, il neige, et vous êtes officiellement morts. Personne ne vous attend nulle part.', 'Quelqu’un vous a tués. Ou alors vous avez soif. La nuit est à vous.'],
     apres: ['Vous allez où ?'],
     si: [['Ils se séparent', 'Très bien, on fait chacun son tour. Toi, tu vas où ?'], ['Ils ne savent pas quoi faire', 'Vous avez une ardoise de taverne, une adresse, et personne ne vous attend pour dîner. Qu’est-ce qui vous intrigue le plus ?'],
-      ['Ils veulent aller ailleurs', 'Bien sûr que ça existe. Décris-moi la porte. (Regarde « Ils vont ailleurs », plus bas.)'], ['Ils veulent juste se poser', 'Vous trouvez un banc, sous un porche. La neige tombe. De quoi parlez-vous ?'], ['Il reste une heure de jeu', 'Au bout de la rue, un homme en noir vous salue, puis s’éloigne sans se presser. Vous le suivez ? (Bouton « Lancer une fin », plus bas.)']] },
+      ['Ils veulent aller ailleurs', 'Bien sûr que ça existe. Décris-moi la porte. (Regarde « Ils vont ailleurs », sous ta carte.)'], ['Ils veulent juste se poser', 'Vous trouvez un banc, sous un porche. La neige tombe. De quoi parlez-vous ?'], ['Il reste une heure de jeu', 'Au bout de la rue, un homme en noir vous salue, puis s’éloigne sans se presser. Vous le suivez ? (Bouton « Lancer une fin », plus bas.)']] },
   squelettes: {
     avant: ['Trois squelettes en armure sortent des vitrines. Ils ont l’air de très mauvaise humeur. Combat !'],
     apres: ['Deux dés pour toucher, un pour les dégâts. Vous lancez aussi vos esquives : moi, je ne lance rien.', 'Frapper à plusieurs sur le même paie : 2 dégâts de plus à chaque coup d’affilée. Et le décor est à vous.'],
@@ -176,7 +176,7 @@ const DIRE = {
   village: {
     avant: ['Vous êtes libres, célèbres, et en robe. Devant la boucherie, une saucisse essaie de s’enfuir.', 'Ici, plus rien ne meurt. Certains trouvent ça pratique.'],
     apres: ['Vous allez où ?'],
-    si: [['Ils se séparent', 'Parfait. Toi, tu vas où ? Les autres, patience, je reviens.'], ['« C’est quoi, la Bretonnie ? »', 'Des chevaliers magnifiques, une fée dans un lac, et des paysans qui paient pour tout ça.'], ['Ils veulent aller ailleurs', 'Bien sûr. Décris-moi l’endroit. (Regarde « Ils vont ailleurs », plus bas.)'],
+    si: [['Ils se séparent', 'Parfait. Toi, tu vas où ? Les autres, patience, je reviens.'], ['« C’est quoi, la Bretonnie ? »', 'Des chevaliers magnifiques, une fée dans un lac, et des paysans qui paient pour tout ça.'], ['Ils veulent aller ailleurs', 'Bien sûr. Décris-moi l’endroit. (Regarde « Ils vont ailleurs », sous ta carte.)'],
       ['Ils veulent souffler', 'Il y a un vieux banc, au soleil. Une dame vous apporte du cidre. Qu’est-ce que vous vous dites ?'], ['Ils soupçonnent leur marque', 'Tu la regardes. Elle bat. Une fois par minute.'], ['Il reste 50 minutes', 'Anselm accourt. « Une charrette noire vient d’arriver derrière la chapelle. »']] },
   chevalier: {
     avant: ['Le château est immense, et vide. Il ne reste qu’un serviteur. Il porte un plateau. Sur le plateau, il y a une tête.'],
