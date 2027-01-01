@@ -133,8 +133,8 @@ h1{font-size:6.6rem;margin:.4rem 0 2rem}
 .fig{pointer-events:none}.ennemi{overflow:visible;width:31rem;background:linear-gradient(transparent 30%,rgba(12,9,16,.88) 72%);border-color:transparent}.ennemi:hover{background:linear-gradient(transparent 30%,rgba(60,30,14,.9) 80%)}
 .ennemi .fig{width:30rem;height:30rem;margin:-3rem 0 -3.4rem}.ennemi.chef{width:42rem}.ennemi.chef .fig{width:42rem;height:40rem}.ennemi strong,.ennemi small,.ennemi .vie{position:relative}
 .ennemi.mort{filter:none;transform:none;opacity:.5}
-.portrait{position:fixed;right:2rem;top:1rem;width:62rem;height:62rem}.t-text .portrait{width:78rem;height:78rem;right:0;top:0}.avecfig .recit{max-width:78rem}.avecfig .large>.intro,.avecfig .large>h1,.avecfig .large>.read,.avecfig .devinette{max-width:82rem}
-.t-approach.avecfig .voies,.t-choice.avecfig .voies{position:relative;margin-top:7rem}
+.portrait{position:fixed;right:2rem;top:1rem;width:62rem;height:62rem}.t-text .portrait{width:78rem;height:78rem;right:0;top:0}body:not(.peint) .avecfig .recit{max-width:78rem}body:not(.peint) .avecfig .large>.intro,body:not(.peint) .avecfig .large>h1,body:not(.peint) .avecfig .large>.read,body:not(.peint) .avecfig .devinette{max-width:82rem}
+body:not(.peint) .t-approach.avecfig .voies,body:not(.peint) .t-choice.avecfig .voies{position:relative;margin-top:7rem}
 .duel{position:fixed;left:3rem;top:50%;width:66rem;height:66rem;translate:0 -50%}.jet.face-a-face{margin-left:62rem;max-width:72rem}
 .titre h1 span,.recit h1 span{background:linear-gradient(100deg,#fff6dd 20%,#f4c766 38%,#fffdf2 47%,#e59a35 58%,#fff0cc 78%) 0 0/260% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none;filter:drop-shadow(0 .3rem .5rem rgba(0,0,0,.9)) drop-shadow(0 0 2.4rem rgba(255,130,30,.4));animation:lustre 9s linear infinite;padding:.08em .03em}
 .entre .titre h1 span,.entre .recit h1 span{animation:forge 1.4s calc(var(--i)*.16s + .5s) both,lustre 9s linear infinite}
@@ -153,12 +153,12 @@ h1{font-size:6.6rem;margin:.4rem 0 2rem}
 .combo{position:absolute;top:-1rem;z-index:1;background:var(--or);color:#1a0f06;font-size:1.9rem;padding:.2rem 1.2rem;border-radius:2rem;animation:respire 1s infinite}.ennemi{position:relative}
 .mvers{margin-top:14px;padding:10px 14px;border:1px solid var(--ligne);border-radius:5px;font-size:18px}.mvers b{color:var(--or);display:block;font-size:14px}
 #figures,#poussiere{pointer-events:none}
-.avecfig .large{align-self:end}.avecfig .portrait{z-index:-1}.t-heroes .fiche{gap:.5rem;padding:1rem 1.6rem}.t-heroes .blason{width:7.4rem;height:7.4rem;padding:1.1rem;margin:.6rem auto .2rem}.t-heroes .lot{min-height:4.6rem;padding:.35rem 1rem}
+body:not(.peint) .avecfig .large{align-self:end}body:not(.peint) .avecfig .portrait{z-index:-1}.t-heroes .fiche{gap:.5rem;padding:1rem 1.6rem}.t-heroes .blason{width:7.4rem;height:7.4rem;padding:1.1rem;margin:.6rem auto .2rem}.t-heroes .lot{min-height:4.6rem;padding:.35rem 1rem}
 .etal .carte{padding:0}.etal .voir{background:none;border:0;width:100%;height:100%;padding:1.6rem 1.2rem;display:flex;flex-direction:column;align-items:center;gap:.6rem}.etal .carte .ic{width:7rem;height:7rem}.etal strong{font-size:2.5rem}.etal span{font-size:1.8rem}.etal em{color:var(--or);font-size:2rem;margin-top:auto}.etal .qui{padding:0 1.2rem 1.2rem;width:100%;margin:0}.etal .cher em{color:#ff9d88}.etal .cher .voir{opacity:.75}
 .comptoir{display:flex;gap:1.4rem;align-items:center;margin-top:2rem;flex-wrap:wrap}.comptoir button b{color:var(--or)}.bourse{display:flex;align-items:center;gap:1rem;font-size:2.4rem;margin-right:2rem;text-shadow:0 0 6px #000}.bourse b{font:400 4rem/1 var(--titre);color:var(--or)}.bourse .ic{width:5rem;height:5rem}
 .butin{display:grid;gap:.8rem;margin-top:1.4rem;justify-items:start}.combat .butin{justify-items:center}.gain{color:var(--or);font-size:2.4rem;animation:braise 1.4s .3s both;text-shadow:0 0 6px #000}.tresor{display:flex;align-items:center;gap:1.4rem;background:var(--voile);border:1px solid var(--or);border-radius:.4rem;padding:.8rem 1.6rem;animation:monte .7s .5s both;box-shadow:0 0 4rem rgba(255,155,47,.35)}.tresor .ic{width:5.4rem;height:5.4rem}.tresor strong{font:400 2.6rem/1 var(--titre);display:block}.tresor small{font-size:1.8rem}
 .heros .sac{flex:none;display:flex;flex-wrap:wrap;gap:.3rem;max-width:14rem;justify-content:end}.sac .ic{width:3.1rem;height:3.1rem;opacity:.85}.sac button{padding:.2rem;line-height:0;border-color:var(--or)}
-.carte{background:var(--voile)}.avecfig .voie,.avecfig .carte{background:rgba(12,9,16,.9)}.avecfig .carte.sel{background:rgba(96,54,14,.95)}.etal{align-items:start}.etal .voir{min-height:21rem}
+.carte{background:var(--voile)}body:not(.peint) .avecfig .voie,body:not(.peint) .avecfig .carte{background:rgba(12,9,16,.9)}body:not(.peint) .avecfig .carte.sel{background:rgba(96,54,14,.95)}.etal{align-items:start}.etal .voir{min-height:21rem}
 .jet:has(.verdict) .mot{max-width:22em;text-wrap:balance}
 .t-heroes{padding-top:1.4rem!important;padding-bottom:1.4rem!important}.t-heroes h1{font-size:4.4rem;margin-bottom:1rem}.t-heroes .blason{width:6.2rem;height:6.2rem;padding:.9rem}.t-heroes .lot{min-height:4.2rem}
 .aparte{font-size:2.6rem;font-style:italic;color:#ffe2a6;max-width:26em;text-shadow:0 0 6px #000}
@@ -209,14 +209,14 @@ kbd{display:inline-grid;place-items:center;min-width:3.4rem;height:3.4rem;border
 .mj .lieux{grid-template-columns:1fr 1fr}.mj .petit{font-size:14px;opacity:.8;margin-bottom:8px}.mj .moutils{flex-wrap:wrap}.mj kbd{min-width:24px;height:24px;font-size:14px;border-width:1px}.mj .carte kbd{right:6px;top:6px}.mj .plan button{padding:0}.mj .endroit .voies{grid-template-columns:1fr}
 .mj .mlire{opacity:1}.mj .mecran .apres{opacity:.6}.mj .mlire.dit{color:#ffdc9c}
 .rideau{display:grid;place-content:center;justify-items:center;gap:18px;height:90vh;text-align:center}.rideau p{font-size:20px}
-.t-puzzle .miroirs{height:36vh}.t-puzzle:has(.miroirs){padding-top:3rem}.t-puzzle:has(.miroirs) h1{margin-bottom:1rem}.t-puzzle:has(.miroirs) .sous{min-height:0;margin-top:1rem}.gagne .miroirs{height:32vh}.avecfig .gagne .intro{display:none}.gagne:has(.miroirs) .sous{margin-top:1rem}.t-lieux .endroit .voie{padding:1.1rem 1.5rem}.t-lieux .endroit .voies{margin-top:1.6rem}
+.t-puzzle .miroirs{height:36vh}.t-puzzle:has(.miroirs){padding-top:3rem}.t-puzzle:has(.miroirs) h1{margin-bottom:1rem}.t-puzzle:has(.miroirs) .sous{min-height:0;margin-top:1rem}.gagne .miroirs{height:32vh}body:not(.peint) .avecfig .gagne .intro{display:none}.gagne:has(.miroirs) .sous{margin-top:1rem}.t-lieux .endroit .voie{padding:1.1rem 1.5rem}.t-lieux .endroit .voies{margin-top:1.6rem}
 .grandecarte .plan{width:84rem;margin:auto}.grandecarte{align-self:start}
 
 #peinture{position:fixed;inset:0;overflow:hidden;pointer-events:none}#peinture>*,.toile>div{position:absolute;inset:0}.toile{opacity:0;transition:opacity 1.3s;animation:camera 40s ease-in-out infinite alternate}.toile.la{opacity:1}.toile>div{background-size:cover;background-position:center}
 @keyframes camera{from{transform:scale(1.03)}to{transform:scale(1.11) translate(-1%,-1%)}}
 #peinture .voile{opacity:0;transition:opacity 1s;background:linear-gradient(90deg,rgba(9,6,14,.78),rgba(9,6,14,.45) 45%,rgba(9,6,14,0) 75%),linear-gradient(0deg,rgba(9,6,14,.7),transparent 35%)}.peint #peinture .voile{opacity:1}
 body[data-t=puzzle] #peinture .voile,body[data-t=fight] #peinture .voile,body[data-t=heroes] #peinture .voile,body[data-t=carte] #peinture .voile{background:rgba(9,6,14,.6)}body[data-t=title] #peinture .voile,body[data-t=end] #peinture .voile{background:radial-gradient(rgba(9,6,14,.5),rgba(9,6,14,.15) 70%)}
-#peinture .eclat{opacity:0;mix-blend-mode:screen}.sansfig .portrait{visibility:hidden}.mj #peinture,.livret #peinture{display:none}
+#peinture .eclat{opacity:0;mix-blend-mode:screen}.peint .portrait{display:none}.mj #peinture,.livret #peinture{display:none}
 @media(prefers-reduced-motion:reduce){.toile{animation:none}}
 body:not(.pret):not(.mj):not(.livret) #decor{opacity:0}.peint #decor{opacity:0}#decor{transition:opacity .6s}
 
@@ -224,12 +224,38 @@ body:not(.pret):not(.mj):not(.livret) #decor{opacity:0}.peint #decor{opacity:0}#
 .piste span{font:italic 2rem/1.15 var(--texte)}.piste strong{font:400 2.7rem/1.05 var(--titre);color:var(--or)}.piste.vu{border-left-color:var(--jade)}.piste.vu strong{color:var(--jade)}.piste.grave{border-left-color:#c4402c}.piste.grave strong{color:#ff8a66}.piste.clos{opacity:.55}
 .mj .pistes{grid-auto-flow:row;gap:6px}.mj .piste span{font-size:15px}.mj .piste strong{font-size:17px}.mj .fins{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mj .fins button{text-align:left;display:grid;gap:2px}.mj .fins small{opacity:.8}
 
+.rubrique{font:italic 1.9rem/1 var(--texte);color:var(--or);margin:1.8rem 0 0;text-shadow:0 0 5px #000}.rubrique+.voies,.rubrique+.pistes{margin-top:.8rem!important}
+.voie.idee{grid-column:1/-1;border:1px dashed var(--or);padding:.9rem 1.6rem!important}.idee .voir{display:flex;align-items:baseline;gap:1.4rem}.idee strong{font-size:2.5rem}.autrement{margin-top:.8rem;background:none;font-size:1.7rem;opacity:.85;padding:.3rem 1rem}
+body:not(.peint) .avecfig .voie.idee{max-width:none}
+.chemins{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.chemins path{fill:none;stroke:#a3180f;stroke-width:3.5;stroke-dasharray:10 8;vector-effect:non-scaling-stroke;stroke-linecap:round;animation:marche 1.2s linear infinite}@keyframes marche{to{stroke-dashoffset:-18}}
+.pin .ic,.legende i{background:radial-gradient(circle at 35% 30%,#f3d48c,#c98f2e 62%,#8d5c14);color:#3b1f06}.pin .ic{box-shadow:0 .3cqw .6cqw rgba(40,12,4,.7),inset 0 0 0 .25cqw rgba(80,45,8,.5)}
+.pin.vu .ic,.legende .vu{background:radial-gradient(circle at 35% 30%,#7d8f78,#4d6350 62%,#33453a);color:#e6efd9}.pin.clos .ic,.legende .clos{background:#a39682;color:#5b5046}.pin.clos b{opacity:.65}
+.pin.ici .ic,.legende .ici{background:radial-gradient(circle at 35% 30%,#e0523a,#a11a12 62%,#6a0f0a);color:#fff0cf}.pin.ici .ic{outline:none;width:7.6cqw;height:7.6cqw}.pin.ici{z-index:3}.pin em{font:700 1.9cqw/1 var(--texte);background:#a11a12;color:#fff0cf;padding:.45cqw .9cqw;border-radius:.4cqw;white-space:nowrap;animation:saute 1.4s ease-in-out infinite}@keyframes saute{50%{transform:translateY(-.6cqw)}}
+.pin.ici{transform:translate(-50%,-7cqw)}.pin.ici:hover{transform:translate(-50%,-7cqw) scale(1.05)}
+.pin.mene .ic{animation:appel 1.6s ease-in-out infinite}.legende .mene{box-shadow:0 0 0 .3rem #a3180f}@keyframes appel{0%,100%{box-shadow:0 0 0 .25cqw #a3180f}50%{box-shadow:0 0 0 .9cqw rgba(163,24,15,.45)}}
+.legende{list-style:none;padding:0;margin:1.4rem 0 0;display:flex;flex-wrap:wrap;gap:.6rem 2rem;justify-content:center;font-size:1.8rem;text-shadow:0 0 5px #000}.legende li{display:flex;align-items:center;gap:.7rem}.legende i{width:1.8rem;height:1.8rem;border-radius:50%;flex:none}.legende .inconnu{background:none;border:2px dashed #e0a070}
+.mj .legende{font-size:14px;gap:4px 14px;justify-content:start;margin:10px 0}.mj .legende i{width:14px;height:14px}.mj .rubrique{font-size:16px;margin:12px 0 6px}.mj .idee .voir{display:block}
+.grandecarte .plan{width:min(80rem,88vh)}.parcarte .legende{font-size:1.6rem}
+@media(prefers-reduced-motion:reduce){.pin em,.pin.mene .ic,.chemins path{animation:none}}
+
+/* L'écran montre, le MJ raconte */
+.bref{display:none}.muet .conte{display:none}.muet .bref{display:inline}
+.muet #scene:is(.t-text,.t-end,.t-approach,.t-chain,.t-choice,.t-vote,.t-shop,.t-lieux,.t-fight) .read,.muet .verdict .read,.muet .gagne .victoire{display:none}
+.muet :is(.t-text,.t-end) h1{font-size:9rem}
+.vignette{position:relative;width:24rem;height:24rem;margin:0 auto .6rem;border-radius:.5rem;overflow:hidden;border:2px solid rgba(242,184,75,.45);box-shadow:0 1rem 3rem #000}.vignette>div{width:100%;height:100%;filter:brightness(1.35) contrast(1.05)}
+.vignette.duel{position:fixed;left:6rem;width:52rem;height:52rem;margin:0}.ennemi.touche .vignette{animation:frappe .7s}.ennemi.mort .vignette{filter:grayscale(1) brightness(.5)}
+.voies:has(>:nth-child(3).idee){grid-template-columns:repeat(3,1fr)}.voies:has(>:nth-child(3).idee) .idee{grid-column:auto}.t-lieux .voies:has(>:nth-child(4).idee){grid-template-columns:repeat(4,1fr)}.t-lieux .voies:has(>:nth-child(4).idee) .idee{grid-column:auto}
+.t-lieux .idee .voir,.voies:has(>:nth-child(3).idee) .idee .voir{display:block}
+.t-approach .idee .qui{grid-template-columns:repeat(4,1fr)}.t-approach .idee .qui:has(>:nth-child(3):last-child){grid-template-columns:repeat(3,1fr)}
+.mj .voies{grid-template-columns:1fr!important}.mj .idee .qui{grid-template-columns:1fr 1fr!important}
+.t-lieux .endroit .voies,.t-lieux .rubrique{margin-top:1.2rem}
+
 </style>
 </head>
 <body>
 <canvas id="decor"></canvas><div id="peinture"><div class="voile"></div><div class="eclat"></div></div><canvas id="figures"></canvas><canvas id="poussiere"></canvas>
 <div id="scene"></div><div id="heros"></div><div id="jet"></div><div id="fx"></div>
-<nav id="aide"><button data-a="home">Accueil</button><button data-a="reset" data-sur="1">Nouvelle partie</button><button data-a="prev" aria-label="Précédent">←</button><button data-a="next" aria-label="Suite">→</button><button data-a="mj">Notes MJ (N)</button><button data-a="full">Plein écran (F)</button><button data-a="son">Son (M)</button><button data-a="lum">Lumière (L)</button><button data-a="save">Enregistrer (S)</button><button data-a="open">Charger (O)</button><button data-a="undo">Annuler (Z)</button></nav>
+<nav id="aide"><button data-a="home">Accueil</button><button data-a="reset" data-sur="1">Nouvelle partie</button><button data-a="prev" aria-label="Précédent">←</button><button data-a="next" aria-label="Suite">→</button><button data-a="carte">Carte (C)</button><button data-a="texte">Texte (T)</button><button data-a="mj">Notes MJ (N)</button><button data-a="full">Plein écran (F)</button><button data-a="son">Son (M)</button><button data-a="lum">Lumière (L)</button><button data-a="save">Enregistrer (S)</button><button data-a="open">Charger (O)</button><button data-a="undo">Annuler (Z)</button></nav>
 <div id="mj"></div>
 <input id="fichier" type="file" accept=".json,application/json" hidden><div id="toast" role="status"></div>
 <script>
@@ -322,8 +348,8 @@ const SCENES = [
   { id: 'titre', act: 0, type: 'title', bg: [0, 0], t: 'Même pas morts !', p: ['Une aventure dans le Monde de Warhammer'],
     notes: { min: 'Avant de commencer', but: 'Installer la table et l’ambiance.', faire: [
       'Baisse la lumière et mets le son : le jeu produit son ambiance tout seul.',
-      'Explique la règle en une phrase : « Vous dites ce que vous faites. Si c’est risqué, vous lancez deux dés, vous ajoutez votre caractéristique, et on regarde. »',
-      'Ton métier de MJ tient en trois verbes : décrire, demander « que faites-vous ? », et dire oui le plus souvent possible.',
+      'Les choix à l’écran sont des exemples. Décris d’abord, laisse-les proposer, et ne montre du doigt que s’ils sèchent.',
+      'Une idée non prévue : carte « Votre idée ». Ils choisissent la caractéristique, et c’est toi qui racontes le résultat.',
       'Pour les sessions 2 et 3, entre par les portes en bas de l’écran titre : les personnages sont conservés.'],
       coince: 'Tu as un trou ? Fais arriver quelqu’un, de préférence en colère.' } },
 
@@ -333,9 +359,9 @@ const SCENES = [
     'La magie existe. Elle rend fou, quand elle ne tue pas avant. Ceux qui la pratiquent sans permis finissent sur un bûcher.',
     'Et sous la terre, les morts dorment. En principe.'],
     notes: { min: '3 min', but: 'Donner juste assez de décor. Ils ne connaissent pas l’univers : c’est parfait, leurs personnages non plus.', faire: [
-      'Lis lentement. Chaque appui sur → fait apparaître un paragraphe.',
+      'À l’écran, les joueurs n’ont que l’image et le titre : c’est toi qui racontes. La touche T affiche le texte si tu préfères.',
       'S’ils posent des questions : l’Empire ressemble à l’Allemagne de la Renaissance, en plus sale et avec des monstres.'],
-      coince: 'Inutile d’en dire plus. Le reste se découvre en jouant.' } },
+      coince: 'Passe vite si vous connaissez déjà l’univers.' } },
 
   { id: 'heros', act: 0, type: 'heroes', bg: [2, 0], k: 'Création des personnages', t: 'Qui étiez-vous, avant de mourir ?', p: [],
     notes: { min: '20 min', but: 'Chaque joueur choisit un peuple et un métier, puis lance cinq fois un dé.', faire: [
@@ -354,7 +380,7 @@ const SCENES = [
     'Vous êtes allongés sur de la pierre, pieds nus. Une étiquette est attachée à votre gros orteil.',
     'À côté, quelqu’un fredonne en aiguisant un outil. Vous vous redressez. Une lanterne se brise. Un jeune homme en robe noire vous fixe, blanc comme un cierge.',
     '« Vous… vous étiez morts. Tous les trois. Depuis ce matin. J’ai vérifié. »'],
-    notes: { min: '5 min', but: 'Le choc d’ouverture. Dis « Vous êtes morts » puis laisse un vrai silence.', dire: 'Le jeune homme est frère Anselm, novice de Morr, dieu des morts. Voix tremblante, très poli, il s’excuse tout le temps.', faire: [
+    notes: { min: '5 min', but: 'Le choc d’ouverture. Dis « Vous êtes morts » puis laisse un vrai silence. Ils étaient vraiment morts ce matin. Ce soir ils sont vraiment vivants : ils respirent, saignent, ont faim et froid. Une seule chose a changé, le soleil dans leur paume.', dire: 'Le jeune homme est frère Anselm, novice de Morr, dieu des morts. Voix tremblante, très poli, il s’excuse tout le temps.', faire: [
       'Demande à chacun ce que dit son étiquette de pied. Laisse-les inventer.',
       'Puis : « Que faites-vous ? » et passe à la suite.',
       'Rends Anselm attachant. Il revient dans les trois histoires, et il faut qu’on tienne à lui.'],
@@ -365,11 +391,11 @@ const SCENES = [
     opts: [
       { t: 'Rassurer Anselm', s: 'P', d: 7, ok: 'Il baisse la cuillère. « On vous a trouvés sur les marches de la maison Kessel. Sans blessure. Et vous sentiez la chèvre. »', prix: 'Il parle, mais il a déjà sonné la cloche d’alarme. Il faut faire vite.', ko: 'Il vous jette de l’eau bénite, puis le seau.', dmg: 1 },
       { t: 'Fouiller vos affaires', s: 'A', d: 7, ok: 'Une ardoise du Griffon Borgne : « 14 pintes, 1 chèvre, à régler ». Et une pièce d’or très ancienne, à l’effigie d’un roi inconnu.', prix: 'Vous trouvez l’ardoise du Griffon Borgne, et une chaussure qui n’est à personne.', ko: 'Le coffre vous tombe sur le pied. À l’intérieur, une ardoise du Griffon Borgne.', dmg: 1 },
-      { t: 'Examiner votre propre corps', s: 'S', d: 9, ok: 'Votre cœur bat une fois par minute. Votre paume porte un soleil doré à trois rayons, tatoué sous la peau.', prix: 'Un soleil doré à trois rayons est gravé dans votre paume. Il est chaud.', ko: 'Vous ne trouvez pas votre pouls. Vous préférez ne pas insister. Un soleil doré brille dans votre paume.' },
+      { t: 'Examiner votre propre corps', s: 'S', d: 9, ok: 'Tout marche. Le cœur, les poumons, même le mal de dos. Mais dans votre paume, un soleil doré à trois rayons, sous la peau. Il bat, tout seul, une fois par minute.', prix: 'Vous êtes en pleine forme. Anselm trouve ça très vexant. Dans votre paume, un soleil doré à trois rayons. Il est chaud.', ko: 'Vous vous pincez. Aïe. Vous êtes donc vivants, et vous avez un bleu. Et un soleil doré à trois rayons dans la paume.' },
     ],
-    notes: { min: '10 min', but: 'Premiers jets. Trois joueurs, trois approches : chacun en prend une.', faire: [
+    notes: { min: '10 min', but: 'Premiers jets. Les trois approches sont des exemples, leurs idées valent autant.', faire: [
       'Clique l’approche, puis le personnage. Le joueur lance ses deux dés, tu tapes les deux chiffres au clavier.',
-      'Si un joueur a une autre idée, dis oui et utilise « Jet libre » dans ton panneau.',
+      'Autre idée ? Carte « Votre idée » : difficulté 8, avec la caractéristique de leur choix.',
       'Quel que soit le résultat, ils ont de quoi partir : l’auberge et la maison Kessel. Un échec coûte quelque chose, il ne bloque jamais.'],
       coince: 'Anselm finit par dire : « Demandez à Greta, au Griffon Borgne. C’est là que tout le monde finit. Enfin, avant de finir ici. »' } },
 
@@ -388,7 +414,7 @@ const SCENES = [
       { id: 'marches', depart: 1, ic: 'oeil', n: 'La maison Kessel', d: 'On vous a trouvés morts sur ses marches.', x: 76, y: 30,
         p: ['Une grande maison noire, au bout d’une rue vide. Sur les marches, dans la neige, vos trois silhouettes. Quelqu’un a posé une bougie à côté.'],
         q: ['Mettez-vous dans vos traces. Ça fait quoi ?', 'Dedans, pas un bruit. Vous êtes sûrs de vouloir entrer maintenant ?'],
-        gens: [['Un voisin, à sa fenêtre', '« Le baron ne sort plus. Il a fait livrer du sable. Du sable ! Et il a commandé à boire pour quatre. »'], ['Un chien', 'Il vous renifle, réfléchit, puis commence à creuser un trou.']],
+        gens: [['Un voisin, à sa fenêtre', '« Le baron ne sort plus. Lundi, on lui a livré une caisse, il y avait du sable partout. Et hier, il a fait monter à boire pour cinq. »'], ['Un chien', 'Il vous renifle, réfléchit, puis commence à creuser un trou.']],
         opts: [
           { t: 'Examiner vos traces', s: 'S', d: 7, ok: 'On vous a déposés là, bien rangés, par ordre de taille. Vous n’êtes pas morts ici. Une seule paire de bottes repart, vers le fleuve.', prix: 'Vous n’êtes pas morts ici : on vous a posés. Le voisin vous a vus vous recoucher dans la neige.', ko: 'La neige est froide. C’est tout ce que vous apprenez.', puis: { ok: 'Par ordre de taille. Qui fait ça ? Quel genre de personne range des cadavres ?', prix: 'Il ferme ses volets. Très vite.', ko: 'Il y a des soirs comme ça.' } },
           { t: 'Regarder par la fenêtre', s: 'A', d: 8, atout: 'kessel', ok: 'Un homme assis, un verre à la main, parfaitement immobile. Derrière lui, une lumière bleue se promène. Si vous entrez, vous saurez où mettre les pieds.', prix: 'Vous voyez le salon, et une lumière bleue. La gouttière vous reste dans la main.', ko: 'La gouttière cède. Vous aussi.', dmg: 1, puis: { ok: 'Retenez bien la disposition : 1 de plus à tous vos jets, à l’intérieur.', prix: 'Ça vous servira à l’intérieur : 1 de plus. Et tu as une gouttière.', ko: 'Le chien recule d’un pas, pour te laisser la place dans le trou.' } }],
@@ -399,12 +425,12 @@ const SCENES = [
         gens: [['Le prêtre', '« Vous connaissiez les défunts ? Il me manque une anecdote gentille. Une seule suffirait. »'], ['Une vieille dame qui pleure', '« Je ne les connaissais pas. Je viens pour le buffet. »']],
         opts: [
           { t: 'Corriger votre éloge', s: 'P', d: 8, fate: 1, ok: 'Le prêtre note tout. L’éloge est magnifique. La salle pleure, vous aussi. Vous gagnez un point de Destin.', prix: 'L’éloge est magnifique, mais il dure deux heures. Vous gagnez un point de Destin et une crampe.', ko: 'Le prêtre vous trouve bien informé. Il recule, un marteau à la main.', puis: { ok: 'Dis-nous la phrase qu’il a gardée pour la fin.', prix: 'Quelqu’un ronfle au premier rang. C’est ta famille.', ko: 'Tu sors à reculons, en chantant un cantique.' } },
-          { t: 'Lire le registre des morts', s: 'S', d: 8, ok: 'Trois noms, les vôtres. Cause du décès : « poison, très cher ». Payé d’avance par un homme en noir.', prix: 'Vos trois noms, et la cause : « poison ». Le prêtre vous a vus lire.', ko: 'Vous lisez la mauvaise page. Une certaine Hilda est morte d’un fromage.', puis: { ok: 'Payé d’avance. Avant votre mort, donc. Ça vous inspire quoi ?', prix: 'Du poison. Mais versé par qui ?', ko: 'Pauvre Hilda. Mais ça ne vous avance pas.' } }],
-        vers: [['cercueils', 'Trois cercueils vides. À votre taille'], ['apothicaire', 'Le prêtre parle de « poison »'], ['logis', 'Votre logeuse pleure au premier rang'], ['marche', 'Suivre la vieille dame et le buffet']] },
+          { t: 'Lire le registre des morts', s: 'S', d: 8, ok: 'Trois noms, les vôtres. Cause du décès : « poison, très cher ». Obsèques payées hier matin, par un homme en noir.', prix: 'Vos trois noms, et la cause : « poison ». Le prêtre vous a vus lire.', ko: 'Vous lisez la mauvaise page. Une certaine Hilda est morte d’un fromage.', puis: { ok: 'Hier matin. Vous êtes morts cette nuit. Ça vous inspire quoi ?', prix: 'Du poison. Mais versé par qui ?', ko: 'Pauvre Hilda. Mais ça ne vous avance pas.' } }],
+        vers: [['cercueils', 'Trois cercueils vides. À votre taille'], ['apothicaire', 'Le prêtre parle de « poison »'], ['logis', 'Une couronne de fleurs, signée « votre logeuse »'], ['marche', 'Le buffet arrive du marché de nuit']] },
       { id: 'marche', ic: 'rat', n: 'Le marché de nuit', d: 'Soupes, lames et rumeurs, sous les lanternes.', x: 42, y: 42,
         p: ['Cent lanternes, mille odeurs. On vend des saucisses, des amulettes, et des saucisses-amulettes.'],
         q: ['Prenez votre temps. Qu’est-ce que chacun de vous a envie de faire, ici ?'],
-        gens: [['Un marchand d’amulettes', '« Celle-ci protège de la mort ! » Il vous regarde mieux. « Vous l’avez déjà achetée ? »'], ['Une enfant', '« Maman, les monsieurs-dames, ils font pas de buée quand ils parlent. »']],
+        gens: [['Un marchand d’amulettes', '« Celle-ci protège de la mort ! » Il vous regarde mieux. « Vous l’avez déjà achetée ? »'], ['Une enfant', '« Maman, c’est les gens de l’affiche. Ceux qui sont morts. »']],
         opts: [
           { t: 'Acheter un plan de la ville', s: 'P', d: 7, it: ['plan'], ok: 'Un cartographe borgne vous cède son seul plan juste. « Les autres, je les ai dessinés de l’œil qui manque. »', prix: 'Vous avez le plan. Le cartographe a votre écharpe.', ko: 'Il vous vend un plan. C’est celui d’une autre ville.', puis: { ok: 'Regardez l’écran : vous voyez enfin toute la ville, même ce qu’on ne montre pas aux visiteurs.', prix: 'Tu as froid, mais tu sais où tu as froid.', ko: 'Elle est très jolie, cette ville. Quelqu’un d’autre vend des plans ? Les quais, peut-être.' } },
           { t: 'Jouer aux dés avec les bateliers', s: 'P', d: 8, or: 15, ok: 'Vous gagnez 15 couronnes et trois ennemis.', prix: 'Vous gagnez 15 couronnes. On vous demande très poliment de ne jamais revenir.', ko: 'Vous perdez vos lacets.', puis: { ok: 'Tu as triché ? Sois honnête, ils ne t’entendent pas.', prix: 'Ils ont souri en le disant. C’était le plus inquiétant.', ko: 'Tu marches un peu moins vite, maintenant.' } },
@@ -418,9 +444,9 @@ const SCENES = [
           { t: 'Faire parler le batelier', s: 'P', d: 8, it: ['plan'], ok: 'Il parle d’une caisse venue du sud, très loin au sud. Et il vous donne son plan de la ville, pour que vous partiez.', prix: 'Il donne son plan de la ville, et garde votre ceinture.', ko: 'Il vous montre la rivière. De très près.', dmg: 1, puis: { ok: 'Du sable, une caisse, le sud. Et cet homme en noir qui paie tout.', prix: 'Tu tiens ton pantalon d’une main. Mais tu as un plan.', ko: 'L’eau est à deux degrés. Pas l’accueil.' } },
           { t: 'Repêcher un tonneau', s: 'F', d: 8, it: ['gnole'], ok: 'De l’eau-de-vie naine. Le fleuve a bon goût, pour une fois.', prix: 'Le tonneau est plein. Un poisson à l’intérieur a l’air très heureux.', ko: 'C’est le tonneau qui vous a repêché.', dmg: 1, puis: { ok: 'Les deux autres, vous l’avez aidé, ou vous avez commenté ?', prix: 'On garde le poisson ?', ko: 'Tu ressors avec une algue en moustache. Ça te va bien.' } }],
         vers: [['peniche', 'Monter sur une péniche noire, sans lanterne'], ['egouts', 'La traînée de sable entre sous terre'], ['marches', 'Des traces de bottes montent vers une grande maison'], ['griffon', 'La passeuse a soif, et elle est bavarde']] },
-      { id: 'logis', depart: 1, ic: 'homme', n: 'Chez vous', d: 'Une chambre, au-dessus d’un tanneur.', x: 14, y: 40,
+      { id: 'logis', depart: 1, ic: 'homme', n: 'Chez vous', d: 'La chambre que vous louez à trois, au-dessus d’un tanneur.', x: 14, y: 40,
         p: ['Votre logeuse ouvre, pousse un cri, puis se reprend. « Morts ou pas, le loyer, c’est le premier du mois. » Derrière elle, quelqu’un a déjà mis vos pantoufles.'],
-        q: ['À quoi ressemble ta chambre ? Quel objet veux-tu absolument récupérer ?'],
+        q: ['Une seule chambre pour trois. Qui dort où ? Et quel objet voulez-vous absolument récupérer ?'],
         gens: [['La logeuse', '« J’ai pleuré. Dix bonnes minutes. Après, j’ai passé l’annonce. »'], ['Le nouveau locataire', '« C’est douillet. Par contre, il y a un poulet. »']],
         opts: [
           { t: 'Récupérer vos économies', s: 'A', d: 7, or: 10, ok: 'Sous la troisième latte, 10 couronnes. Et un mot que vous n’avez pas écrit : « Merci pour hier soir. V. »', prix: '10 couronnes, et un mot signé « V. ». Le locataire garde les pantoufles.', ko: 'Le locataire dort sur la latte. Il a le sommeil léger et le poing lourd.', dmg: 1, puis: { ok: '« V. » Vous connaissez quelqu’un dont le nom commence par V ?', prix: '« V. » Ça ne te dit rien. Les pantoufles, elles, te manquent.', ko: 'Tu t’excuses. Dans ta propre chambre.' } },
@@ -439,8 +465,8 @@ const SCENES = [
         q: ['Qu’est-ce que tu touches, alors que c’est écrit « Ne pas toucher » ?'],
         gens: [['L’apothicaire', '« Satisfait ou remboursé. Personne n’est jamais revenu. » Un temps. « Jusqu’ici. »'], ['Le bocal', 'Il cligne. Une fois pour oui, deux fois pour non. Il s’ennuie beaucoup.']],
         opts: [
-          { t: 'Demander qui a acheté du poison', s: 'P', d: 8, ok: '« Trois doses. Un homme maigre, tout en noir. Il a demandé si ça faisait mal. J’ai trouvé ça délicat. » La livraison : maison Kessel.', prix: '« Un homme en noir, livré maison Kessel. » Il vous facture le renseignement, et le poison, qui n’était pas réglé. Vous refusez.', ko: '« Secret professionnel. » Il montre un squelette dans un coin. « Mon dernier associé était bavard. »', puis: { ok: 'Un assassin qui s’inquiète pour vous. C’est presque gentil.', prix: 'Il veut que vous payiez votre propre poison. Réaction ?', ko: 'Le squelette a l’air d’accord.' } },
-          { t: 'Faire examiner votre sang', s: 'S', d: 8, it: ['gnole'], ok: 'Votre sang est doré, et sec comme du sable. « Vous êtes morts. Mais quelqu’un n’est pas d’accord. » Il vous offre une bouteille, pour se remettre.', prix: 'Du sable doré coule de votre doigt. L’apothicaire boit, puis vous laisse la bouteille.', ko: 'Il pique. Rien ne sort. Il pique encore. Il commence à y prendre goût.', dmg: 1, puis: { ok: 'Quelqu’un n’est pas d’accord. Qui ? Vous n’en savez rien. Moi non plus.', prix: 'Vous avez tous regardé vos mains. C’est normal.', ko: 'Tu reprends ton bras. Poliment, mais fermement.' } }],
+          { t: 'Demander qui a acheté du poison', s: 'P', d: 8, ok: '« Trois doses. Un homme maigre, tout en noir. Il a demandé si ça faisait mal. J’ai trouvé ça délicat. » La livraison : maison Kessel.', prix: '« Un homme en noir, livré maison Kessel. » Il vous facture le renseignement, et une dose de poison, que l’homme en noir a oublié de régler. Vous refusez.', ko: '« Secret professionnel. » Il montre un squelette dans un coin. « Mon dernier associé était bavard. »', puis: { ok: 'Un assassin qui s’inquiète pour vous. C’est presque gentil.', prix: 'Il veut que vous payiez votre propre poison. Réaction ?', ko: 'Le squelette a l’air d’accord.' } },
+          { t: 'Vous faire ausculter', s: 'S', d: 8, it: ['gnole'], ok: 'Il sent votre haleine, et recule. « Mon poison. Une dose entière. Vous étiez morts, c’est garanti. Et là, vous êtes en pleine santé. Ce n’est pas un remède, ça. C’est quelqu’un. » Il vous offre une bouteille, pour se remettre.', prix: '« Vous étiez morts. Et vous ne l’êtes plus. Je ne vends rien qui fasse ça. » Il boit, puis vous laisse la bouteille.', ko: 'Il vous fait une prise de sang. Puis une autre. Il commence à y prendre goût.', dmg: 1, puis: { ok: 'Quelqu’un vous a fait revenir. Qui ? Vous n’en savez rien. Moi non plus.', prix: 'Vous étiez morts. Pour de bon. Dis-moi ce que ça te fait.', ko: 'Tu reprends ton bras. Poliment, mais fermement.' } }],
         vers: [['marches', 'L’adresse de livraison : maison Kessel'], ['quais', 'Le poison est arrivé par bateau'], ['temple', 'Il livre aussi des cierges. Pour ce soir. Pour vous'], ['marche', 'Le bocal regarde fixement vers le marché']] },
       { id: 'guet', ic: 'cuirasse', n: 'La caserne du guet', d: 'Des gardes, des cellules, et votre dossier.', x: 44, y: 85,
         p: ['Au mur, vos trois portraits, très ressemblants. En dessous : « RECHERCHÉS. VOL DE CHÈVRE. » Un sergent lève les yeux de son bouillon.'],
@@ -461,7 +487,11 @@ const SCENES = [
       'Demande où ils vont et clique la piste. Tu peux aussi les envoyer n’importe où depuis ta carte.',
       'Chaque nouveau lieu fait avancer l’heure. À partir de onze heures (trois lieux visités), les quatre fins s’ouvrent. C’est eux qui choisissent laquelle, souvent sans le savoir.',
       'Les fins : entrer chez Kessel (ou par la cave), monter sur la péniche, s’allonger dans les cercueils, rester boire. Les boutons « Lancer une fin », plus bas, marchent à tout moment.',
-      'L’enquête : qui les a tués, et pourquoi ? Presque chaque lieu donne un bout de réponse. Personne ne sait pourquoi ils sont revenus : toi non plus, tu ne sais pas.',
+      'L’enquête : qui les a tués, et pourquoi ? Presque chaque lieu donne un bout de réponse. Personne en ville ne sait pourquoi ils sont revenus.',
+      'LA VÉRITÉ, pour toi seul. Hier, dix heures du soir : l’homme en noir leur paie à boire au Griffon et leur fait signer un contrat. Minuit : ils volent la chèvre et partent en chantant. Deux heures : dans la cave de Kessel, ils sortent quelque chose d’un petit sarcophage, puis il leur sert à boire dans une coupe en or. Quatre heures : ils meurent, il les pose sur les marches. Il empoisonne aussi le baron. Au matin : le guet, puis la morgue. Ce soir : ils se relèvent.',
+      'Ce qu’ils peuvent trouver ce soir, toujours à trois endroits au moins : c’était du poison (temple, apothicaire, journal). Un homme en noir a tout payé (Greta, guet, apothicaire, temple). Tout passe par la maison Kessel (Anselm, quais, apothicaire, guet). Il part en Bretonnie (dans chaque fin).',
+      'Ce qu’ils ne trouveront pas : ce qu’il y avait dans le sarcophage, et qui les a relevés. C’est pour les deux autres soirées. S’ils demandent : « Bonne question. »',
+      'L’homme en noir a fini son travail et prépare son départ. Il passe chez Kessel effacer ses traces, aux quais charger la caisse, au temple vérifier les corps, au Griffon boire un dernier verre. C’est pour ça qu’on peut le croiser à chaque fin.',
       'Ils inventent un lieu ? Dis oui. « Ils vont ailleurs », plus bas, te donne quelqu’un et un problème.',
       'Compte une heure pour la fin, palmarès compris. S’il est tard, choisis la plus proche de là où ils sont.'],
       coince: 'Un homme en noir passe au bout de la rue. Il salue poliment, et tourne au coin. Il allait vers la fin la plus proche.' } },
@@ -522,11 +552,11 @@ const SCENES = [
 
   { id: 'squelettes', butin: { or: 15, it: ['bronze'] }, act: 0, type: 'fight', bg: [2, 1], k: 'Combat', t: 'Les gardes de la vitrine', p: [],
     foes: [
-      { n: 'Porte-lance', ic: 'crane', hp: 7, def: 7, dmg: 2, atk: 1 },
-      { n: 'Archer sans yeux', ic: 'crane', hp: 6, def: 8, dmg: 2, atk: 1 },
-      { n: 'Capitaine de bronze', ic: 'crane', v: 1, hp: 10, def: 8, dmg: 3, atk: 1 },
+      { n: 'Porte-hache', ic: 'crane', hp: 7, def: 7, dmg: 2, atk: 1 },
+      { n: 'Porte-bouclier', ic: 'crane', hp: 6, def: 8, dmg: 2, atk: 1 },
+      { n: 'Gardien à la faux', ic: 'crane', v: 1, hp: 10, def: 8, dmg: 3, atk: 1 },
     ], win: 'Le dernier crâne roule jusqu’à vos pieds, claque des mâchoires, et s’éteint. Le bronze retombe en silence.',
-    notes: { min: '15 min', but: 'Premier combat, il sert de tutoriel.', faire: [
+    notes: { min: '15 min', but: 'Premier combat. Léger, pour prendre le rythme.', faire: [
       'Chaque héros agit une fois : clique un ennemi, puis « Attaquer ». Deux dés pour toucher, un dé pour les dégâts.',
       'Puis c’est le tour des ennemis : le joueur visé lance deux dés pour esquiver. Toi, tu ne lances jamais rien.',
       'Les ennemis râlent dans des bulles, une par tour. Lis-les avec une voix idiote, en restant très sérieux.',
@@ -537,7 +567,7 @@ const SCENES = [
   { id: 'coffre', butin: { or: 20, it: ['gnole'] }, act: 0, type: 'puzzle', kind: 'seq', bg: [2, 1], k: 'Énigme', t: 'Le coffre aux quatre sceaux', p: [
     '« Le roi naît avec l’astre. Il grandit sous l’aile qui voit de haut. Il meurt de la bête sans pattes. Mais celui qui pousse le jour devant lui le ramène. »'],
     cards: [{ ic: 'serpent' }, { ic: 'ankh' }, { ic: 'soleil' }, { ic: 'scarabee' }, { ic: 'oeil' }, { ic: 'faucon' }], sol: [2, 5, 0, 3],
-    win: 'Les quatre sceaux pivotent. Dans le coffre : le journal du baron, trois verres sales, et un creux en forme de cœur.',
+    win: 'Les quatre sceaux pivotent. Dans le coffre : le journal du baron, une coupe en or encore collante, et un creux en forme de cœur.',
     hints: ['Quatre symboles sur six. Une phrase, un symbole.', 'L’aile appartient à un oiseau. L’œil est un piège.', 'Un insecte du désert roule une boule devant lui, comme le soleil.'],
     notes: { min: '10 min', but: 'Énigme de symboles, à résoudre à voix haute.', faire: [
       'Solution : soleil, faucon, serpent, scarabée.',
@@ -548,9 +578,9 @@ const SCENES = [
   { id: 'registre', act: 0, type: 'text', bg: [2, 0], k: 'Le journal du baron', t: 'Trois volontaires', p: [
     '« Lundi. Livré : un sarcophage, d’une taille ridicule. Il est froid. Monsieur V. veut qu’on l’ouvre. J’ai dit non. Il a souri. »',
     '« Mardi. Monsieur V. a trouvé trois volontaires au Griffon Borgne. Il dit qu’ils ne coûteront rien. Après. »',
-    '« Mercredi. C’est fait. Ils ont bu. Ils sont morts. J’ai très soif. Il y a du sable dans mon verre. »',
-    'La dernière ligne tremble. « L’un des trois vient de bouger. »'],
-    notes: { min: '5 min', but: 'Ils savent maintenant qui les a tués, mais pas pourquoi ils sont revenus. Laisse-les sur cette question.', faire: [
+    '« Mercredi. C’est fait. Ils ont bu dans la coupe. Ils sont morts. Monsieur V. part pour la Bretonnie. Il m’a servi un verre, pour fêter ça. Il y a du sable au fond. »',
+    'La dernière ligne tremble. « Lui n’a pas bu. »'],
+    notes: { min: '5 min', but: 'Ils savent maintenant qui les a tués, mais pas pourquoi ils sont revenus. Laisse-les sur cette question. Le baron a été tué par le même homme, le même soir.', faire: [
       'Fais lire le journal par un joueur.',
       'S’ils cherchent le sarcophage : il est au sous-sol, vide. Le creux dans le coffre a la forme d’un cœur.',
       'Monsieur V. est Valdemar Krohl. Ils n’apprendront son nom que plus tard. Ne le donne pas.'],
@@ -562,7 +592,7 @@ const SCENES = [
     opts: [
       { t: 'Trouver une sortie', s: 'S', d: 8, ok: 'La fumée file vers la bibliothèque. Derrière les livres, une fenêtre.', prix: 'Une fenêtre, derrière la bibliothèque. Il faut juste traverser les flammes.', ko: 'Vous ouvrez un placard. Il brûlait aussi.', dmg: 1 },
       { t: 'Tenir le plafond', s: 'F', d: 8, ok: 'Une poutre tombe. Vous l’attrapez au vol. « Passez ! »', prix: 'Vous tenez la poutre. Vos sourcils, non.', ko: 'La poutre vous accompagne jusqu’au sol.', dmg: 3 },
-      { t: 'Sauter le premier', s: 'A', d: 8, ok: 'Vous crevez la vitre et atterrissez dans la neige. Les autres vous atterrissent dessus.', prix: 'Un rosier amortit la chute. Un grand rosier.', ko: 'Deux étages, et pas de neige à cet endroit.', dmg: 2 },
+      { t: 'Sauter le premier', s: 'A', d: 8, ok: 'Vous crevez la vitre et atterrissez dans la neige. Les autres vous atterrissent dessus.', prix: 'Un rosier amortit la chute. Un grand rosier.', ko: 'Vous étiez à l’étage. Vous l’aviez oublié.', dmg: 2 },
     ],
     notes: { min: '8 min', but: 'Une fuite en relais, rapide. Chacun prend un rôle.', dire: 'L’homme en noir est poli, las, agacé. Il ne menace jamais. Il ne donne pas son nom.', faire: [
       'Parle vite, compte à voix haute, ne les laisse pas réfléchir trop longtemps.',
@@ -571,7 +601,7 @@ const SCENES = [
 
   { id: 'fin1', act: 0, type: 'end', suite: 'reveil', issue: 1, bg: [0, 0], k: 'L’aube, fin 1 sur 4', t: 'Vous êtes morts. Encore.', p: [
     'La maison Kessel s’effondre en étincelles. Vous êtes dans la neige, noirs de suie, et vivants.',
-    'Frère Anselm arrive en courant, écarlate, trois paires de chaussures dans les bras. « Vous les aviez… oubliées. »',
+    'Frère Anselm arrive en courant, écarlate, trois étiquettes à la main. « Vous les aviez… oubliées. »',
     'Le soleil se lève. Dans votre paume, l’un des trois rayons s’éteint. Vos genoux plient, tous les trois, en même temps.',
     'La dernière chose que vous entendez, c’est Anselm. « Oh non. Pas encore. »'], rays: 2,
     notes: { min: '5 min', but: 'Couper net, sans rien expliquer.', faire: [
@@ -587,7 +617,7 @@ const SCENES = [
     opts: [
       { t: 'Se glisser à bord', s: 'A', d: 8, ok: 'Trois ombres de plus. Personne ne compte les ombres.', prix: 'Vous êtes à bord. Votre botte, non.', ko: 'Plouf. On vous repêche à la gaffe, sans un mot.', dmg: 1 },
       { t: 'Se faire passer pour l’équipage', s: 'P', d: 8, ok: 'Vous prenez une rame et vous arrêtez de respirer. Vous êtes terriblement convaincants.', prix: 'On vous croit. On vous donne aussi la pire rame.', ko: 'Vous dites bonjour. Les vrais ne disent jamais bonjour.' },
-      { t: 'Lire l’étiquette de la caisse', s: 'S', d: 8, ok: '« Contenu : royal. Fragile. Prochaine livraison : Saint-Mouron, Bretonnie. » Et trois verres sales, dans la paille.', prix: '« Prochaine livraison : Bretonnie. » Le reste est taché. C’est votre écriture.', ko: '« HAUT. BAS. » Quelqu’un a barré les deux.' },
+      { t: 'Lire l’étiquette de la caisse', s: 'S', d: 8, ok: '« Contenu : royal. Fragile. Prochaine livraison : Saint-Mouron, Bretonnie. » Et une coupe en or, encore collante, dans la paille.', prix: '« Prochaine livraison : Bretonnie. » Le reste est taché de bière. La vôtre, sûrement.', ko: '« HAUT. BAS. » Quelqu’un a barré les deux.' },
     ],
     notes: { min: '10 min', but: 'Une scène d’infiltration, lente et froide. Ils approchent enfin l’homme en noir.', dire: 'L’homme en noir est poli, las, agacé. Il ne donne pas son nom.', faire: [
       'Chuchote. Fais craquer le bois. Laisse-les se faire des signes.',
@@ -600,7 +630,7 @@ const SCENES = [
       { n: 'Rameuse noyée', ic: 'goule', hp: 7, def: 7, dmg: 2, atk: 1 },
       { n: 'Le capitaine', ic: 'goule', hp: 10, def: 8, dmg: 3, atk: 1 },
     ], win: 'Le capitaine salue, se couche sur le pont, et redevient ce qu’il était : un noyé, très soulagé.',
-    notes: { min: '15 min', but: 'Premier combat, il sert de tutoriel.', faire: [
+    notes: { min: '15 min', but: 'Premier combat. Léger, pour prendre le rythme.', faire: [
       'Chaque héros agit une fois : clique un ennemi, puis « Attaquer ». Deux dés pour toucher, un dé pour les dégâts.',
       'Puis c’est le tour des ennemis : le joueur visé lance deux dés pour esquiver. Toi, tu ne lances jamais rien.',
       'Le pont est glissant : accorde 1 de plus à qui s’en sert, bouton +1.',
@@ -622,7 +652,7 @@ const SCENES = [
 
   { id: 'fin1b', act: 0, type: 'end', suite: 'reveil', issue: 2, bg: [0, 0], k: 'L’aube, fin 2 sur 4', t: 'Au bord du fleuve', p: [
     'La péniche s’enfonce sans un bruit, comme si elle s’excusait. Vous êtes sur la berge, trempés, et vivants.',
-    'Une barque arrive, en zigzag. Frère Anselm rame très mal. Entre ses pieds, trois paires de chaussures. « Vous les aviez… oubliées. »',
+    'Une barque arrive, en zigzag. Frère Anselm rame très mal. Entre ses dents, trois étiquettes. « Vous les aviez… oubliées. »',
     'Le soleil se lève sur l’eau. Dans votre paume, l’un des trois rayons s’éteint. Vos genoux plient, tous les trois, en même temps.',
     'La dernière chose que vous entendez, c’est Anselm. « Oh non. Pas encore. »'], rays: 2,
     notes: { min: '5 min', but: 'Couper net, sans rien expliquer.', faire: ['Ils demanderont pourquoi. Réponds seulement : « Bonne question. »',
@@ -647,7 +677,7 @@ const SCENES = [
   { id: 'miroir', act: 0, type: 'choice', bg: [2, 0], k: 'Un petit miroir', t: 'Il se penche sur vous', p: [
     'Il sort un petit miroir de poche et l’approche de vos lèvres, un par un. Il attend la buée.'],
     opts: [
-      { t: 'Ne rien faire', d: 'Vous ne respirez presque plus, de toute façon.', fate: 1, r: ['Le miroir reste net. Il le regarde longtemps. Puis il vous regarde, vous.', '« Morts », dit-il. « Et pourtant, vous avez changé de chaussettes. » Il claque des doigts. Chacun gagne un point de Destin, pour son sang-froid.'] },
+      { t: 'Ne rien faire', d: 'Retenir votre souffle. Le plus longtemps possible.', fate: 1, r: ['Vous ne respirez plus. Le miroir reste net. Il compte à voix basse : vingt, trente, quarante. Vous devenez violets. Il vous regarde, vous.', '« Morts », dit-il. « Et pourtant, vous avez changé de chemise. » Il claque des doigts. Chacun gagne un point de Destin, pour son sang-froid.'] },
       { t: 'Lui attraper le poignet', d: 'Tous les trois, en même temps.', r: ['Trois mains se ferment sur sa manche. Dans la salle, quelqu’un s’évanouit sur le buffet.', 'Sa manche se vide. Du sable coule entre vos doigts. Sa voix vient d’ailleurs : « Bien. Alors on va refermer. »'] },
       { t: 'Crier « BOUH »', d: 'C’est votre enterrement, après tout.', r: ['Il ne sursaute pas. Il soupire. Derrière lui, quarante personnes quittent le temple par les fenêtres.', '« Très drôle. » Il range son miroir. « Vous autres. Terminez la cérémonie. »'] },
     ],
@@ -661,7 +691,7 @@ const SCENES = [
       { n: 'Porteur de droite', ic: 'crane', hp: 7, def: 7, dmg: 2, atk: 1 },
       { n: 'Maître de cérémonie', ic: 'crane', v: 1, hp: 10, def: 8, dmg: 3, atk: 1 },
     ], win: 'Le maître de cérémonie tombe en morceaux, dans l’ordre, avec beaucoup de dignité.',
-    notes: { min: '15 min', but: 'Premier combat, il sert de tutoriel.', faire: [
+    notes: { min: '15 min', but: 'Premier combat. Léger, pour prendre le rythme.', faire: [
       'Chaque héros agit une fois : clique un ennemi, puis « Attaquer ». Deux dés pour toucher, un dé pour les dégâts.',
       'Puis c’est le tour des ennemis : le joueur visé lance deux dés pour esquiver. Toi, tu ne lances jamais rien.',
       'Tout sert d’arme : couronnes de fleurs, cierges, couvercle de cercueil.',
@@ -670,7 +700,7 @@ const SCENES = [
 
   { id: 'fin1c', act: 0, type: 'end', suite: 'reveil', issue: 3, bg: [2, 0], k: 'L’aube, fin 3 sur 4', t: 'Ponctuels, pour une fois', p: [
     'Le temple est vide, à part le prêtre. Il n’a pas cessé de lire. « Ils étaient… comment dire… remuants. »',
-    'Frère Anselm arrive en courant, trois paires de chaussures dans les bras. « Vous les aviez… oubliées. »',
+    'Frère Anselm arrive en courant, trois étiquettes à la main. « Vous les aviez… oubliées. »',
     'Le soleil traverse les vitraux. Dans votre paume, l’un des trois rayons s’éteint. Vos genoux plient, tous les trois, en même temps. Vous retombez dans vos cercueils.',
     'La dernière chose que vous entendez, c’est Anselm. « Oh non. Pas encore. » Et le prêtre, soulagé : « Amen. »'], rays: 2,
     notes: { min: '5 min', but: 'Couper net, sans rien expliquer.', faire: ['Ils demanderont pourquoi. Réponds seulement : « Bonne question. »',
@@ -693,7 +723,7 @@ const SCENES = [
 
   { id: 'payeur', act: 0, type: 'approach', bg: [0, 0], k: 'Quatre heures du matin', t: 'L’homme qui paie tout', p: [
     'La salle est vide. Un homme maigre, tout en noir, s’assoit à votre table et pose quatre bières. « Morts ce matin, debout ce soir. Vous êtes épuisants. »',
-    '« Posez vos questions. Une chacun. Après, je suis attendu. »'],
+    '« Posez vos questions. Une chacun. Après, j’ai une voiture pour la Bretonnie. »'],
     opts: [
       { t: 'Demander : pourquoi nous ?', s: 'P', d: 8, ok: '« Parce que vous avez signé sans lire. Vous n’imaginez pas comme c’est devenu rare. »', prix: '« Parce que vous étiez là. » Il a l’air sincère. C’est pire.', ko: '« C’est une question très triste », dit-il, et il passe à la suivante.' },
       { t: 'Goûter son verre', s: 'S', d: 9, ok: 'Amande, et métal. Le goût d’hier soir. Il avait échangé les verres. Vous les échangez encore. Il sourit : « Bien. »', prix: 'Le goût d’hier soir. Vous n’avez bu qu’une gorgée. Il a noté laquelle.', ko: 'C’est de la bière. Juste de la bière. C’est presque décevant.' },
@@ -706,7 +736,7 @@ const SCENES = [
 
   { id: 'fin1d', act: 0, type: 'end', suite: 'reveil', issue: 4, bg: [0, 0], k: 'L’aube, fin 4 sur 4', t: 'La maison offre', p: [
     'Il ne reste que du sable sur sa chaise. Greta empile les tabourets en fredonnant votre chanson.',
-    'La porte s’ouvre. Frère Anselm, essoufflé, trois paires de chaussures dans les bras. « Vous les aviez… oubliées. »',
+    'La porte s’ouvre. Frère Anselm, essoufflé, trois étiquettes à la main. « Vous les aviez… oubliées. »',
     'Le soleil entre par la fenêtre. Dans votre paume, l’un des trois rayons s’éteint. Vos trois têtes se posent sur la table, en même temps.',
     'Greta croit que vous dormez. Elle vous met une couverture. La dernière chose que vous entendez, c’est Anselm. « Oh non. Pas encore. »'], rays: 2,
     notes: { min: '5 min', but: 'Couper net, sans rien expliquer. Celle-ci se lit tout bas.', faire: ['Ils demanderont pourquoi. Réponds seulement : « Bonne question. »',
@@ -783,7 +813,7 @@ const SCENES = [
     '« Quinze duels perdus ce mois-ci », dit la tête. « QUINZE ! Et toujours vivant. C’est d’un ennui. »'],
     opts: [
       { t: 'Compatir', s: 'P', d: 8, fate: 1, ok: '« Enfin quelqu’un qui comprend. » La tête pleure. Le corps lui tend un mouchoir, et rate. Vous gagnez un point de Destin.', prix: 'Il vous raconte les quinze duels. Avec les gestes. Vous gagnez un point de Destin.', ko: 'Vous avez dit « garder la tête froide ». Long silence.' },
-      { t: 'Examiner la coupure', s: 'S', d: 8, ok: 'Pas une goutte de sang, et le même froid que dans votre poitrine. Ce qui le retient vient d’en bas. De la chapelle.', prix: 'Même froid que dans votre poitrine. Vous avez éternué dedans. Il l’a senti.', ko: 'Vous reculez la tête pour mieux voir. Le corps vous gifle.', dmg: 1 },
+      { t: 'Examiner la coupure', s: 'S', d: 8, ok: 'Pas une goutte de sang, et le même froid que dans votre paume. Ce qui le retient vient d’en bas. De la chapelle.', prix: 'Même froid que dans votre paume. Vous avez éternué dedans. Il l’a senti.', ko: 'Vous reculez la tête pour mieux voir. Le corps vous gifle.', dmg: 1 },
       { t: 'Lui offrir un beau duel', s: 'F', d: 9, or: 20, ok: 'Vous gagnez en trois passes. Il rayonne. « MERVEILLEUX ! Seize ! » Il vous lance une bourse de 20 couronnes.', prix: 'Vous gagnez, et 20 couronnes. Il veut recommencer demain. Et après-demain.', ko: 'Il gagne. Il en est encore plus triste que vous.', dmg: 3 },
     ],
     notes: { min: '10 min', but: 'Le personnage le plus drôle de la soirée. La tête parle, le corps fait autre chose.', dire: 'Une voix de grand seigneur, très théâtrale. La tête se plaint, le corps s’excuse par gestes.', faire: [
@@ -1169,7 +1199,7 @@ const EXPLOITS = [
 const REPLIQUES = {
   equipage: [[2, 'Blub. (Il a l’air de donner un ordre.)'], [0, 'Trente ans que je rame. Je ne sais toujours pas où on va.'], [1, 'J’ai de l’eau dans les oreilles. Depuis mardi.'], [2, 'Pas de passagers sans billet !']],
   porteurs: [[2, 'Un peu de tenue. C’est un enterrement.'], [0, 'À gauche, toujours à gauche. J’ai le dos ruiné.'], [1, 'Moi, je remplace. D’habitude, je suis dans un mur.'], [2, 'La famille est priée de se recoucher !']],
-  squelettes: [[2, 'Quatre mille ans de garde, et c’est tombé sur mon jour de repos.'], [0, 'On devait surveiller des vases. Des VASES.'], [1, 'Je vise mieux d’habitude. J’avais des yeux.'], [2, 'Je le mettrai dans mon rapport !']],
+  squelettes: [[2, 'Quatre mille ans de garde, et c’est tombé sur mon jour de repos.'], [0, 'On devait surveiller des vases. Des VASES.'], [1, 'Ce bouclier a quatre mille ans. Moi aussi. Un seul de nous deux se plaint.'], [2, 'Je le mettrai dans mon rapport !']],
   scorpion: [[1, 'Bzzz. (La nuée a l’air de rire.)'], [0, 'KLAK. (C’est du scorpion. Ce n’est pas un compliment.)'], [0, 'KLAK KLAK. (Il insiste.)']],
   cimetiere: [[0, 'Trois semaines que j’essaie de dormir. TROIS SEMAINES.'], [1, 'Et l’autre, à côté, qui ronfle alors qu’il ne respire pas.'], [2, 'Je les enterre le matin, ils ressortent le soir. J’en ai assez.'], [1, 'De mon vivant, j’étais plus calme. Demandez à mon mari. Là, à gauche.']],
   momies: [[0, 'Pardon. Vraiment. Ce n’est pas personnel.'], [1, 'Le chantier devait durer six mois. SIX MOIS.'], [0, 'Et on n’a jamais été payés.'], [1, 'Attention à la marche. On n’a pas eu le budget.']],
@@ -1204,38 +1234,37 @@ const PALMARES_VIDE = { t: 'Figurant émérite', d: 'A survécu, à la surprise 
 // si : [situation, phrase] · suites : pour chaque choix de la scène, la phrase qui suit la réussite, le prix ou l'échec
 const DIRE = {
   titre: {
-    avant: ['Bienvenue. Ce soir, vous allez jouer trois personnes qui ont fait une très grosse bêtise. Elles ne s’en souviennent pas encore.',
-      'La règle est simple. Je décris, vous me dites ce que vous faites. Si c’est risqué, vous lancez deux dés, vous ajoutez votre caractéristique, et on regarde.',
-      'Il n’y a pas de mauvaise idée. Vous jouez ensemble, pas les uns contre les autres. Enfin, normalement.'],
-    apres: ['Tout le monde a un verre et deux dés ? Alors on y va.'],
-    si: [['Quelqu’un n’a jamais joué', 'Imagine un film dont tu écris ton personnage en direct. Tu dis « je fais ça », et je te dis ce qui se passe.'],
-      ['« On peut mourir ? »', 'Très bonne question. Garde-la, on y répond dans dix minutes.']] },
+    avant: ['Ce soir, vous jouez trois personnes qui ont fait une très grosse bêtise. Elles ne s’en souviennent pas encore.',
+      'Côté système, c’est léger : 2d6 plus une caractéristique, contre 7, 9 ou 11. Raté d’un ou deux points, ça passe, mais ça se paie. Et vous avez du Destin pour relancer.',
+      'Ce qui s’affiche à l’écran, ce sont des exemples. La ville est grande, et rien n’est prévu dans un ordre précis.'],
+    apres: ['Servez-vous à boire. Ça commence mal pour vous.'],
+    si: [['« C’est le vrai Warhammer ? »', 'Le monde, oui. Les règles, non : j’ai gardé le fromage et jeté les tableaux.'],
+      ['« On peut mourir ? »', 'Oui. Assez vite, même.']] },
   monde: {
-    avant: ['Je vous plante le décor. C’est court, promis.'],
+    avant: ['An 2522. L’Empire va mal, comme d’habitude.'],
     apres: ['Voilà. C’est sale, c’est dangereux, et la bière est bonne. Vous habitez là.'],
     si: [['« C’est qui, Sigmar ? »', 'Le dieu de l’Empire. Imaginez un barbare tellement doué avec un marteau qu’on a fini par lui construire des églises.'],
       ['« Il y a des elfes, des nains ? »', 'Oui, et vous pouvez en jouer un. C’est l’étape suivante.']] },
   heros: {
-    avant: ['On crée vos personnages. Choisissez d’abord un métier, celui qui vous fait envie. Ensuite un peuple.',
-      'Quatre caractéristiques : Force pour cogner, Adresse pour esquiver et se faufiler, Savoir pour comprendre, Présence pour convaincre.'],
-    apres: ['Maintenant, les dés. D’abord la Vocation : on va voir comment votre belle carrière a vraiment commencé.',
+    avant: ['Un métier, un peuple. Le reste, ce sont les dés qui décident, et ils ne vous aiment pas.'],
+    apres: ['On commence par la Vocation : ce que vous vouliez faire, et ce qui s’est vraiment passé.',
       'Chacun son tour : comment tu t’appelles, et à quoi on te reconnaît dans une taverne ?',
       'Regardez votre Lien. Vous deux, racontez-nous : comment c’est arrivé ?',
-      'Dernière règle, la plus importante. Vous pouvez aider un ami : il gagne 1 à son jet. Mais si ça rate, vous souffrez aussi.'],
+      'On peut aider un autre sur un jet : 1 de plus pour lui. Si ça rate, vous prenez aussi.'],
     si: [['La Vocation fait un 1', 'Ah. Il y a eu une petite erreur administrative. Vos anciens collègues vous saluent.'],
       ['Quelqu’un n’aime pas son nouveau métier', 'C’est l’administration impériale. Tu peux faire une réclamation. Une seule.'],
-      ['Quelqu’un n’a pas de nom', 'Tu as dix secondes. Après, tu t’appelles Bodo.'],
+      ['Quelqu’un n’a pas de nom', 'Alors tu t’appelles Bodo. Désolé, c’est signé.'],
       ['Un secret gêne un joueur', 'Relance le dé, prends-en un autre. Personne n’a rien vu.']] },
   morgue: {
     avant: ['Fermez les yeux deux secondes. Vraiment. Vous êtes morts.'],
-    apres: ['Rouvrez les yeux. Il y a une étiquette attachée à ton orteil. Qu’est-ce qui est écrit dessus ?', 'Et toi ? Et la tienne ?', 'Le jeune homme tremble. Que faites-vous ?'],
+    apres: ['Rouvrez les yeux. Il y a une étiquette attachée à ton orteil. Qu’est-ce qui est écrit dessus ?', 'Le jeune homme tremble. Il regarde vos pieds, puis la porte, puis vos pieds.'],
     si: [['Ils attaquent Anselm', '« Non ! Je suis novice ! Je ne suis même pas payé ! » Il s’est accroupi derrière un seau.'],
       ['Ils veulent partir tout de suite', 'La porte est ouverte. Il neige dehors, et vous êtes en drap. Vos vêtements sont dans le coffre, derrière lui.'],
-      ['« On est des morts-vivants ? »', '« Je… je préfère ne pas remplir ce formulaire », dit le jeune homme.']] },
+      ['« On est des morts-vivants ? »', 'Tu as froid, tu as faim et tu as mal au dos. Un mort-vivant n’a pas mal au dos. « Je n’ai pas de formulaire pour ça », dit le jeune homme.']] },
   anselm: {
-    avant: ['Vous avez trois pistes devant vous. Chacun en prend une. Mettez-vous d’accord.'],
-    apres: ['Qui se charge de quoi ? Et surtout : comment tu t’y prends ?'],
-    si: [['Un joueur propose autre chose', 'Bonne idée. Lance deux dés, on va voir. (Bouton « Jet libre ».)'],
+    avant: ['Une morgue, la nuit. Vous, un novice, et un coffre fermé.'],
+    apres: ['Il ne sait pas s’il doit vous saluer ou vous recoucher. Vous faites quoi ?'],
+    si: [['Un joueur propose autre chose', 'Vas-y. Avec quoi, Force, Adresse, Savoir, Présence ? (Carte « Votre idée ».)'],
       ['Ils sont méchants avec Anselm', '« D’accord. Très bien. Je note : le défunt est désagréable. »'],
       ['Ils demandent où aller', '« Demandez à Greta, au Griffon Borgne. C’est là que tout le monde finit. Enfin, avant de finir ici. »']],
     suites: [
@@ -1244,7 +1273,7 @@ const DIRE = {
       { ok: 'Une fois par minute. Touchez votre poignet. Vous aussi. Attendez. Attendez encore.', prix: 'Regardez vos mains. Les vôtres aussi, vous deux.', ko: 'Anselm murmure : « Moi non plus, je ne l’avais pas trouvé. »' }] },
   auberge: {
     avant: ['Vous poussez la porte de l’auberge. Trente personnes vous reconnaissent. Vous n’en reconnaissez aucune.'],
-    apres: ['Avant de répondre à Greta : racontez-moi chacun une chose honteuse que votre personnage a faite ici hier soir.', 'Greta attend. Qui lui parle ? Et les deux autres, que font-ils ?'],
+    apres: ['Avant de répondre à Greta : racontez-moi chacun une chose honteuse que votre personnage a faite ici hier soir.', 'Greta attend. Toute la salle aussi.'],
     si: [['Ils veulent se battre avec Greta', 'Elle retrousse une manche. Une seule. Toute la salle recule d’un pas. Tu es sûr de toi ?'],
       ['Ils promettent de payer', '« Vous disiez ça aussi hier. Vous l’avez même chanté. »'],
       ['« Elle s’appelle comment, la chèvre ? »', '« Volkmar. Comme le chef du culte de Sigmar. Et elle a meilleur caractère. »'],
@@ -1259,7 +1288,7 @@ const DIRE = {
     si: [['Ils partent sur une fausse piste', 'Attendez. Regardez bien vos doigts. À quel moment sont-ils tachés d’encre ?'], ['Un joueur ne dit rien', 'Et toi ? Tu fais une drôle de tête. Tu as vu quoi ?']] },
   kessel: {
     avant: ['Une grande maison, au bout d’une rue vide. Parlez moins fort, on pourrait vous entendre.'],
-    apres: ['Autour de vous : des masques, des bijoux, des momies de chats. Et quelque chose qui bouge, au fond. Qui fait quoi ?'],
+    apres: ['Autour de vous : des masques, des bijoux, des momies de chats. Et quelque chose qui bouge, au fond.'],
     si: [['Ils touchent une vitrine', 'Le verre est glacé. De l’autre côté, un chat momifié a tourné la tête. Il regardait par là, avant ?'],
       ['Ils volent quelque chose', 'C’est dans ta poche. C’est tiède. Tu préfères ne pas y penser.'],
       ['Ils parlent au baron', 'Un filet de sable coule de sa bouche. On dirait qu’il essaie de répondre.']],
@@ -1268,17 +1297,17 @@ const DIRE = {
       { ok: 'Il a séché de l’intérieur, en une seconde. Il n’a pas eu le temps de poser son verre.', prix: 'Tu secoues la main. Le sable revient.', ko: 'Tu fais quoi du nez ? Je note.' },
       { ok: 'Quatre sceaux, un poème gravé. Mais ce sera pour plus tard : on marche derrière vous.', prix: 'La maison entière a tremblé. Et dans le couloir, quelqu’un a répondu.', ko: 'La porte va très bien, merci pour elle.' }] },
   ville: {
-    avant: ['Voilà, vous êtes libres. Vous avez jusqu’à l’aube, et une seule question : qui vous a tués ?', 'Ici, il n’y a pas de bon ordre. Chaque endroit vous donnera des pistes, et vous suivrez celles qui vous plaisent. La fin dépend de vous.'],
-    apres: ['Alors, on commence par quoi ?'],
+    avant: ['Il est huit heures du soir, il neige, et vous êtes officiellement morts. Personne ne vous attend nulle part.', 'Quelqu’un vous a tués. Ou alors vous avez soif. La nuit est à vous.'],
+    apres: ['Vous allez où ?'],
     si: [['Ils se séparent', 'Très bien, on fait chacun son tour. Toi, tu vas où ?'], ['Ils ne savent pas quoi faire', 'Vous avez une ardoise de taverne, une adresse, et personne ne vous attend pour dîner. Qu’est-ce qui vous intrigue le plus ?'],
       ['Ils veulent aller ailleurs', 'Bien sûr que ça existe. Décris-moi la porte. (Regarde « Ils vont ailleurs », plus bas.)'], ['Ils veulent juste se poser', 'Vous trouvez un banc, sous un porche. La neige tombe. De quoi parlez-vous ?'], ['Il reste une heure de jeu', 'Au bout de la rue, un homme en noir vous salue, puis s’éloigne sans se presser. Vous le suivez ? (Bouton « Lancer une fin », plus bas.)']] },
   squelettes: {
     avant: ['Trois squelettes en armure sortent des vitrines. Ils ont l’air de très mauvaise humeur. Combat !'],
-    apres: ['Chacun joue une fois : tu choisis un ennemi, tu lances deux dés pour toucher, puis un dé pour les dégâts.', 'Une astuce : si vous frappez tous le même, chaque coup fait 2 dégâts de plus que le précédent. Parlez-vous.', 'Quand ce sera leur tour, c’est vous qui lancerez pour esquiver. Moi, je ne lance rien, je regarde.'],
+    apres: ['Deux dés pour toucher, un pour les dégâts. Vous lancez aussi vos esquives : moi, je ne lance rien.', 'Frapper à plusieurs sur le même paie : 2 dégâts de plus à chaque coup d’affilée. Et le décor est à vous.'],
     si: [['Un joueur tente une cascade', 'J’adore. Vas-y, et je te donne 1 de plus. (Bouton +1.)'], ['Ils veulent fuir', 'La porte d’entrée claque toute seule. La maison a l’air de tenir à vous.'],
       ['Ça traîne', 'Une armoire bascule, lentement, et règle le problème. (Bouton « Terminer le combat ».)']] },
   coffre: {
-    avant: ['Retour au coffre. Quatre sceaux à presser, dans le bon ordre. Le clavier est à vous, je vous lis ce qui est gravé.'],
+    avant: ['Un coffre de pierre, quatre sceaux à presser, dans le bon ordre. Le clavier est à vous, je vous lis ce qui est gravé.'],
     apres: ['Quatre phrases, quatre symboles. Mais il y en a six devant vous. Lesquels sont des pièges ?'],
     si: [['Ils bloquent', 'Prenez une phrase à la fois. La première : quel astre voit-on naître chaque matin ?'], ['Ils tapent dessus', 'Le coffre a vu passer des siècles. Tu viens de te faire mal à la main.'],
       ['Vraiment bloqués', 'Tente un jet de Savoir. Peut-être qu’un vieux cours te revient. (Jet libre, difficulté 7.)']] },
@@ -1288,7 +1317,7 @@ const DIRE = {
     si: [['« Pourquoi on est revenus ? »', 'Le journal n’en parle pas. Le baron non plus n’avait pas l’air de comprendre.'], ['Ils cherchent le sarcophage', 'Il est à la cave, ouvert et vide. Autour, trois verres, et des traces de pieds. Les vôtres.'], ['« C’est qui, V. ? »', 'Personne ne le sait. Mais quelqu’un marche dans le couloir.']] },
   incendie: {
     avant: ['Vous levez la tête. Il est là, dans l’encadrement de la porte. Il a l’air fatigué.'],
-    apres: ['Vous avez trente secondes. Un trouve la sortie, un tient le plafond, un saute le premier. Qui fait quoi ?', 'Celui qui réussit bien aide le suivant. Vite !'],
+    apres: ['Ça brûle, c’est fermé, et le plafond se penche vers vous. Vous faites quoi ?', 'Ce que l’un réussit porte le suivant. Vite !'],
     si: [['Ils attaquent l’homme en noir', 'Ta main traverse sa manche. Il n’y a que du sable. « Je ne suis pas venu en personne. Je ne suis pas idiot. »'], ['Ils veulent sauver des objets', 'Une seule chose. Tu prends quoi ?'], ['Ils lui demandent son nom', '« Nous avons passé une soirée entière ensemble. Je suis un peu vexé. »']],
     suites: [
       { ok: 'Une fenêtre ! Mais le plafond craque. Quelqu’un, vite !', prix: 'La fenêtre est de l’autre côté du feu. Et le plafond craque !', ko: 'Un autre voit la fenêtre, derrière les livres. Et le plafond craque !' },
@@ -1296,7 +1325,7 @@ const DIRE = {
       { ok: 'Vous êtes un tas, dans la neige. Un tas vivant.', prix: 'Tu as des épines à des endroits dont on ne parlera pas.', ko: 'Tu as creusé un trou à ta forme. Les autres tombent dedans.' }] },
   peniche: {
     avant: ['Le brouillard avale tout. À partir de maintenant, on chuchote. Vous aussi.'],
-    apres: ['L’homme en noir est à vingt pas. Il ne vous a pas vus. Qui fait quoi ?'],
+    apres: ['L’homme en noir est à vingt pas. Il ne vous a pas vus. Pour l’instant.'],
     si: [['Ils appellent l’homme en noir', 'Il lève un doigt, sans se retourner. « Une minute. Je compte. »'], ['Ils parlent aux rameurs', 'Le premier ouvre la bouche. Il en sort un petit poisson.'], ['Ils veulent repartir', 'Vous vous retournez. Le quai est déjà loin.']],
     suites: [
       { ok: 'Vous êtes assis entre deux noyés. Lequel de vous a le fou rire ?', prix: 'Elle flotte. Elle vous suit.', ko: 'Tu es trempé, et le noyé qui t’a repêché te tapote le dos.' },
@@ -1304,11 +1333,11 @@ const DIRE = {
       { ok: 'Une livraison. Royale. Et trois verres. Ça vous rappelle quelque chose ?', prix: 'Ton écriture. Tu ne te souviens pas d’avoir écrit ça.', ko: 'Tu penches la tête. Non. Ça n’aide pas.' }] },
   equipage: {
     avant: ['Les rames tombent. Les noyés se lèvent, et l’eau leur sort des manches. Combat !'],
-    apres: ['Chacun joue une fois : tu choisis un ennemi, tu lances deux dés pour toucher, puis un dé pour les dégâts.', 'Une astuce : si vous frappez tous le même, chaque coup fait 2 dégâts de plus que le précédent. Parlez-vous.', 'Quand ce sera leur tour, c’est vous qui lancerez pour esquiver. Moi, je ne lance rien, je regarde.'],
+    apres: ['Deux dés pour toucher, un pour les dégâts. Vous lancez aussi vos esquives : moi, je ne lance rien.', 'Frapper à plusieurs sur le même paie : 2 dégâts de plus à chaque coup d’affilée. Et le décor est à vous.'],
     si: [['Ils jettent un ennemi par-dessus bord', 'Il coule. Puis il remonte par l’autre côté. Il a l’habitude. (Accorde quand même le bonus +1.)'], ['Ils veulent sauter à l’eau', 'L’eau est noire, glacée, et elle bouge dans le mauvais sens.'], ['Ça traîne', 'Une vague balaie le pont. Il en manque un. (Bouton « Terminer le combat ».)']] },
   naufrage: {
     avant: ['L’homme en noir vous regarde enfin. Il a l’air fatigué.'],
-    apres: ['Vous coulez. Un bouche le trou, un tient la barre, un lance l’amarre. Qui fait quoi ? Vite !', 'Celui qui réussit bien aide le suivant.'],
+    apres: ['Un trou dans la coque, personne à la barre, et la rive qui s’éloigne. Vous faites quoi ?', 'Ce que l’un réussit porte le suivant. Vite !'],
     si: [['Ils attaquent l’homme en noir', 'Ta main traverse sa manche. Du sable. « Je ne suis pas venu en personne. Je ne suis pas idiot. »'], ['Ils veulent sauver la caisse', 'Elle pèse le poids d’un cheval. Elle coule comme un cheval.'], ['« Je ne sais pas nager »', 'C’est le moment d’apprendre.']],
     suites: [
       { ok: 'Ça tient ! Mais vous tournez sur vous-mêmes. Quelqu’un à la barre !', prix: 'Tu es assis sur le trou. Ne bouge plus. Quelqu’un à la barre !', ko: 'L’eau est aux genoux. Quelqu’un à la barre, vite !' },
@@ -1320,7 +1349,7 @@ const DIRE = {
     si: [['« Quoi ? Mais pourquoi ? »', 'Bonne question.'], ['« Et la péniche ? »', 'Au fond. Mais la caisse était déjà vide.'], ['Ils veulent continuer', 'Je sais. C’est exactement pour ça que je m’arrête.']] },
   cercueils: {
     avant: ['Allongez-vous, ou fermez les yeux. Le satin est doux. Quelqu’un a mis un petit coussin.', 'Chut. Il arrive.'],
-    apres: ['Il est juste au-dessus de vous. Qui fait quoi, sans bouger les lèvres ?'],
+    apres: ['Il est juste au-dessus de vous. Et vous avez le nez qui gratte.'],
     si: [['Quelqu’un rit', 'Un mort qui rit, ça s’entend. Lance deux dés, Présence, difficulté 8. (Jet libre.)'], ['Ils se lèvent', 'Cinquante personnes crient. Lui, non. Il sort un carnet.'], ['Ils écoutent le discours', '« … et Otto, qui aimait tant les oiseaux. » Personne ici ne s’appelle Otto.']],
     suites: [
       { ok: 'Le prêtre verse une larme. Tu es très beau, en mort.', prix: 'Une dame murmure : « On dirait qu’il pleure. » Oui, madame.', ko: 'L’homme en noir penche la tête. « Tiens », dit-il.' },
@@ -1328,12 +1357,12 @@ const DIRE = {
       { ok: 'Il ne comprend pas. Retenez ça : il ne comprend pas non plus.', prix: 'Aïe. Interdit de dire aïe.', ko: 'Tu as très envie de chanter avec lui.' }] },
   miroir: {
     avant: ['Il s’accroupit. Vous sentez son haleine. Elle ne sent rien.'],
-    apres: ['Une seule décision pour vous trois. À voix basse.'],
+    apres: ['À voix basse, sans bouger les lèvres : vous faites quoi ?'],
     si: [['Ils ne sont pas d’accord', 'Le miroir descend. Trois, deux, un…'], ['Ils ont une autre idée', 'Très bien. Fais-la. (Choisis la réponse la plus proche, il finira par appeler les porteurs.)']],
     suites: [{ ok: 'Personne n’avait pensé aux chaussettes.' }, { ok: 'Vous tenez une manche vide. Et il rit, quelque part.' }, { ok: 'Le buffet est à vous, du coup.' }] },
   porteurs: {
     avant: ['Les porteurs laissent tomber leurs capuches. Ils sont très maigres. Ils sont même très, très maigres. Combat !'],
-    apres: ['Chacun joue une fois : tu choisis un ennemi, tu lances deux dés pour toucher, puis un dé pour les dégâts.', 'Une astuce : si vous frappez tous le même, chaque coup fait 2 dégâts de plus que le précédent. Parlez-vous.', 'Quand ce sera leur tour, c’est vous qui lancerez pour esquiver. Moi, je ne lance rien, je regarde.'],
+    apres: ['Deux dés pour toucher, un pour les dégâts. Vous lancez aussi vos esquives : moi, je ne lance rien.', 'Frapper à plusieurs sur le même paie : 2 dégâts de plus à chaque coup d’affilée. Et le décor est à vous.'],
     si: [['Ils se battent avec le mobilier', 'Un couvercle de cercueil ? Le tien ? Parfait. Ajoute 1. (Bouton +1.)'], ['Ils veulent fuir', 'Les portes sont coincées par les couronnes de fleurs. Vous étiez très aimés.'], ['Ça traîne', 'Le grand lustre grince. Puis il ne grince plus. (Bouton « Terminer le combat ».)']] },
   fin1c: {
     avant: ['Il fait presque jour. Vous respirez. C’est fini.'],
@@ -1341,7 +1370,7 @@ const DIRE = {
     si: [['« Quoi ? Mais pourquoi ? »', 'Bonne question.'], ['« On nous enterre pour de vrai ? »', 'Le prêtre a déjà fermé son livre.'], ['Ils veulent continuer', 'Je sais. C’est exactement pour ça que je m’arrête.']] },
   tournee: {
     avant: ['Vous posez vos manteaux. Dehors, il y a un mystère. Ici, il y a de la bière. Levez vos verres.'],
-    apres: ['Une cadence, une chanson, une danse. Qui commence ? Celui qui réussit bien chauffe la salle pour le suivant.', 'Et entre deux : si c’était votre dernière soirée, vous diriez quoi aux deux autres ?'],
+    apres: ['La salle est à vous. Vous la faites chavirer comment ? Ce que l’un réussit chauffe la salle pour le suivant.', 'Et entre deux : si c’était votre dernière soirée, vous diriez quoi aux deux autres ?'],
     si: [['Ils veulent reprendre l’enquête', 'Greta hausse les épaules. « À cette heure-ci ? C’est l’enquête qui va venir à vous. »'], ['Ils invitent Greta à danser', 'Elle accepte. Vous n’avez pas dansé : vous avez été dansé.'], ['Ils chantent pour de vrai', 'Encore ! Un point de Destin pour tout le monde. (Boutons + du Destin.)']],
     suites: [
       { ok: 'Il est très sérieux, pour la main. À qui la chanson ?', prix: 'Ton coude ne plie plus que dans un sens. À qui la chanson ?', ko: 'La bassine était propre, au moins ? À qui la chanson ?' },
@@ -1349,7 +1378,7 @@ const DIRE = {
       { ok: 'Dernier verre. La salle se vide, doucement.', prix: 'Greta note quelque chose sur l’ardoise. La salle se vide, doucement.', ko: 'Tu regardes le plafond. Il est joli. La salle se vide, doucement.' }] },
   payeur: {
     avant: ['Plus personne. Juste vous, et lui. Il a mis un dessous de verre.'],
-    apres: ['Il vous doit bien ça. Une question chacun, ou un geste. Qui commence ?'],
+    apres: ['Votre assassin, à portée de main, et de bonne humeur. Il attend.'],
     si: [['Ils l’attaquent', 'Ton coup traverse du sable. Sa voix continue, sans se presser : « … et donc, je disais. »'], ['« Pourquoi on est revenus ? »', '« Je n’en sais rien », dit-il. Et pour la première fois, il a l’air vexé.'], ['Ils lui demandent son nom', '« Nous avons passé une soirée entière ensemble. Deux, maintenant. Je suis un peu blessé. »'], ['Ils trinquent avec lui', 'Il trinque. Il regarde chacun dans les yeux. Il est très bien élevé.']],
     suites: [
       { ok: 'Signé quoi ? Il ne répondra pas. Ce n’était pas ta question.', prix: 'Il remet ta chope sur le dessous de verre.', ko: 'Et tu es vraiment triste, maintenant.' },
@@ -1365,19 +1394,19 @@ const DIRE = {
     si: [['« Quoi ? Mais pourquoi ? »', 'Bonne question.'], ['« On est morts pour de vrai ? »', 'Votre cœur s’est arrêté. Encore.'], ['Ils veulent continuer', 'Je sais. C’est exactement pour ça que je m’arrête.']] },
   reveil: {
     avant: ['Avant de reprendre : qui me raconte la dernière fois ? Et vos théories, elles ont changé ?', 'Bien. Fermez les yeux. Vous connaissez la procédure.'],
-    apres: ['Rouvrez les yeux. Tout le monde vous regarde. Vous êtes en robe. Que faites-vous ?'],
+    apres: ['Rouvrez les yeux. Tout le monde vous regarde. Vous êtes en robe.'],
     si: [['Ils se rendorment', 'Un enfant te pince le bras. « Il est chaud, le saint ! »'], ['« On est où ? »', 'Au soleil, à l’accent et au fromage : en Bretonnie. À trois semaines de route de votre morgue.'], ['Ils regardent leur paume', 'Le soleil est toujours là. Mais il n’a plus que deux rayons.']] },
   chapelle: {
     avant: ['On vous a exposés. Il y a une pancarte. Et des horaires.'],
-    apres: ['Trois pistes : la foule, Anselm, et votre propre cercueil. Qui fait quoi ?'],
+    apres: ['Deux cents fidèles attendent un signe. Anselm aussi, mais pas le même.'],
     si: [['Ils avouent ne pas être des saints', '« Quelle humilité ! » La foule pleure deux fois plus fort.'], ['On leur demande un miracle', 'Un fermier te tend un navet. « Faites-en deux. »'], ['Ils veulent partir', 'La foule s’écarte avec respect. Puis elle vous suit. Partout.']],
     suites: [
       { ok: 'Dis-nous ta bénédiction. Les mots exacts, ils vont les broder.', prix: 'Ils t’ont déjà amené un âne. « Il boite, mon saint. »', ko: 'Trente vaches font la queue. Littéralement.' },
       { ok: 'Un homme en noir, encore. Il vous tue, puis il vous vend. Quel sens du commerce.', prix: '« Trente couronnes. Je les ai données au temple. Presque toutes. »', ko: '« Vous êtes vivants ! Enfin… Vous êtes debout ! »' },
       { ok: '« État neuf. » C’est plutôt flatteur. Et une crypte, juste sous vos pieds.', prix: 'Tu as un doigt qui saigne. Un peu. Très lentement.', ko: 'On entend, de l’extérieur : « IL EST RETOURNÉ SE REPOSER ! »' }] },
   village: {
-    avant: ['Vous êtes libres, et célèbres. Un village, un mystère, et toute la soirée.', 'Question du jour : pourquoi est-ce que plus rien ne meurt, ici ?'],
-    apres: ['Où est-ce que vous voulez aller ?'],
+    avant: ['Vous êtes libres, célèbres, et en robe. Devant la boucherie, une saucisse essaie de s’enfuir.', 'Ici, plus rien ne meurt. Certains trouvent ça pratique.'],
+    apres: ['Vous allez où ?'],
     si: [['Ils se séparent', 'Parfait. Toi, tu vas où ? Les autres, patience, je reviens.'], ['« C’est quoi, la Bretonnie ? »', 'Des chevaliers magnifiques, une fée dans un lac, et des paysans qui paient pour tout ça.'], ['Ils veulent aller ailleurs', 'Bien sûr. Décris-moi l’endroit. (Regarde « Ils vont ailleurs », plus bas.)'],
       ['Ils veulent souffler', 'Il y a un vieux banc, au soleil. Une dame vous apporte du cidre. Qu’est-ce que vous vous dites ?'], ['Ils soupçonnent leur marque', 'Tu la regardes. Elle bat. Une fois par minute.'], ['Il reste 50 minutes', 'Anselm accourt. « Une charrette noire vient d’arriver derrière la chapelle. »']] },
   chevalier: {
@@ -1394,23 +1423,23 @@ const DIRE = {
     si: [['Ils veulent discuter', '« Discuter ? Je discute depuis TROIS SEMAINES avec mon voisin de tombe ! »'], ['Ils proposent une berceuse', 'Lance deux dés, Présence, difficulté 9. Et chante. Pour de vrai. (Si c’est réussi : « Terminer le combat ».)'], ['Ils s’excusent', '« Ah. Ben ça, c’est la première fois. » Il baisse sa pelle. Un peu.']] },
   dame: {
     avant: ['L’eau du lavoir se lève toute seule. Elle a un visage, et elle a l’air agacée.', 'À partir de maintenant, interdit de parler. Pas un mot, pas un son.'],
-    apres: ['Montrez d’abord le numéro avec vos doigts, puis mimez. C’est parti. Chut.'],
+    apres: ['Le numéro avec les doigts, puis le mime. Chut.'],
     si: [['Quelqu’un parle', 'Une gifle d’eau froide. Tu perds 1 Blessure. (Bouton −.)'], ['Ils n’y arrivent pas', 'Bon. Elle autorise les bruits d’animaux.'], ['« C’est quoi, ces symboles ? »', 'Personne, ici, n’en a jamais vu de pareils. Gardez ça dans un coin.']] },
   crypte: {
-    avant: ['La clé tourne. Un escalier, et un noir complet. Presque complet.', 'Cette énigme est à vous. Venez tous les trois devant le clavier.'],
+    avant: ['La clé tourne. Un escalier, et un noir complet. Presque complet.', 'Le clavier est à vous trois.'],
     apres: ['La lumière doit traverser les trois gemmes, puis toucher la porte. Chacun ses miroirs, alors parlez-vous.'],
     si: [['Ils bloquent', 'Suivez le rayon avec le doigt, depuis la gauche. Où est-ce qu’il se perd ?'], ['Un seul joueur commande', 'Chacun ne touche qu’à ses miroirs. Tu peux demander. Poliment.']] },
   scorpion: {
     avant: ['Le reliquaire se déplie. Une patte. Deux. Huit. Et un dard. Il n’y a pas de scorpions en Bretonnie.'],
-    apres: ['Il attaque deux fois par tour. Battez-vous intelligemment : concentrez vos coups.', 'Chacun peut s’interposer une fois pour prendre un coup à la place d’un ami.'],
+    apres: ['Il attaque deux fois par tour. Et chacun de vous peut s’interposer une fois, pour prendre un coup à la place d’un autre.'],
     si: [['Un joueur veut grimper dessus', 'Tu es fou. Lance deux dés, Adresse, difficulté 9. Si ça passe, ta prochaine attaque touche.'], ['Ils veulent fuir', 'La porte s’est refermée. Il y a du sable sous le seuil.'], ['Ils souffrent trop', 'Il recule, il hésite, et il s’enfonce dans le sol. (Bouton « Terminer le combat ».)']] },
   coeur: {
     avant: ['Plus un bruit. Approchez. Doucement.'],
-    apres: ['Il y a un cœur, et il bat comme le vôtre. Mais personne ne vous dira pourquoi. Pas ce soir.'],
+    apres: ['Il y a un cœur, et il bat exactement comme le soleil dans votre paume. Mais personne ne vous dira pourquoi. Pas ce soir.'],
     si: [['Ils veulent le prendre', 'Tu tends la main. Ta paume te brûle. Et derrière toi, quelqu’un toussote.'], ['Ils attaquent l’homme en noir', 'Ton arme traverse du sable. « Toujours pas », dit-il.'], ['« C’est mon cœur ? »', 'Non. Le tien est bien là. Il bat juste… avec lui.']] },
   poursuite: {
     avant: ['Il s’enfuit avec le cœur. Et avec Anselm. Courez !'],
-    apres: ['Un trouve une monture, un trouve un raccourci, un saute sur la charrette. Qui fait quoi ? Vite !'],
+    apres: ['Elle prend de l’avance, et vous êtes à pied. En robe. Vous faites quoi ?'],
     si: [['Ils veulent tirer sur les chevaux', 'Ils n’ont plus de peau. Je ne suis pas sûr que ça les dérange.'], ['Ils appellent Volkmar', 'Bêêê ! Une forme blanche saute la haie. Elle a amené des amis.'], ['Ils remarquent le silence', 'Derrière vous, la poule sans tête s’est enfin couchée.']],
     suites: [
       { ok: 'Décris-nous ta monture. Et son regard. Qui guide, maintenant ?', prix: 'Il soupire à chaque pas. Qui guide, maintenant ?', ko: 'Les autres ont trouvé un âne. Toi, tu cours. Qui guide, maintenant ?' },
@@ -1426,7 +1455,7 @@ const DIRE = {
     si: [['Ils veulent récupérer la chèvre', 'Un lancier fait non de la tête. Apparemment, elle est capitaine.'], ['Ils veulent fuir', 'Dix mille squelettes font un pas. Un seul. En même temps.'], ['« Qui a sculpté nos visages ? »', 'La pierre a des milliers d’années. Elle te ressemble. Même le nez.'], ['Ils saluent la foule', 'Au troisième rang, un squelette lève la main. Son voisin la lui rabaisse.']] },
   settra: {
     avant: ['Vous êtes devant Settra, premier Roi des Rois. Il est mort depuis des millénaires, et il n’est toujours pas d’accord.'],
-    apres: ['Il attend. Parlez-lui, pour de vrai : je suis Settra. Qu’est-ce que vous me dites ?'],
+    apres: ['Je suis Settra. Qu’est-ce que vous me dites ?'],
     si: [['Un joueur dit « servir »', '« SETTRA NE SERT PAS. SETTRA RÈGNE. »'], ['Ils utilisent le conseil de Yasmina', 'Il marque un temps. « QUELQU’UN VOUS A BIEN ÉLEVÉS. » (Bouton +1, deux fois, avant le jet.)'],
       ['Ils demandent de l’aide', '« SETTRA N’AIDE PAS. SETTRA AUTORISE. »'], ['Ils plaisantent', 'Silence. Dix mille crânes se tournent vers toi. « … CONTINUEZ. »'], ['« Quelle reine ? »', '« ELLE N’A PLUS DE NOM. C’EST TOUT LE PROBLÈME. »'], ['Ils parlent de la chèvre', '« LA CAPITAINE A TOUTE NOTRE CONFIANCE. »']],
     suites: [
@@ -1444,11 +1473,11 @@ const DIRE = {
       ['« Tu veux quoi, une fois ton cœur repris ? »', '« Que ce soit à vous de choisir. Moi, on ne m’a jamais demandé. »'], ['« Et si on refuse ? »', '« Alors il fera jour, et vous ne le verrez pas. »']] },
   pyramide: {
     avant: ['Vous y êtes. Parlez doucement. Les murs écoutent, et certains répondent.'],
-    apres: ['Plusieurs passages devant vous. Lequel vous attire ?', 'Ce soir, ne gardez rien pour plus tard : il n’y a pas de plus tard.'],
+    apres: ['Vous allez où ? Et ne gardez rien pour plus tard : il n’y a pas de plus tard.'],
     si: [['Ils montent directement', 'La porte du sommet demande : « QUEL NOM ? » Et vous ne l’avez pas.'], ['Ils appellent Anselm', '« Je vais bien ! » Un temps. « Enfin, non ! Mais ne courez pas, ça glisse ! »'], ['Ils veulent se reposer', 'La salle des esclaves est silencieuse. On vous y laissera tranquilles un moment.'], ['Il reste une heure', 'La pyramide tremble. En haut, Krohl a commencé à réciter.']] },
   echoppe: {
     avant: ['Greta vous fait signe de la suivre. Elle regarde derrière elle, puis pousse un tonneau.'],
-    apres: ['Une seule bourse pour vous trois. Décidez ensemble : de quoi avez-vous vraiment besoin ?', 'L’un de vous peut marchander. Une seule fois. Si ça rate, elle augmente ses prix.'],
+    apres: ['Une seule bourse pour vous trois. Et on peut marchander, une fois. Si ça rate, elle augmente.'],
     si: [['Ils demandent d’où ça vient', '« Le propriétaire ? Mort. Mais pas à cause de l’objet. Pas directement. »'], ['Ils veulent voler', 'Greta ne lève même pas les yeux. « Repose. »'], ['Ils n’en finissent pas', '« Je ferme dans deux minutes. Après, c’est le balai. »']] },
   yasmina: {
     avant: ['Une roulotte, au bord du chemin. Et une odeur de thé à la menthe, qui n’a rien à faire ici.'],
@@ -1457,11 +1486,11 @@ const DIRE = {
       ['Ils la questionnent sur son ombre', '« Je l’ai vendue. Un bon prix. »'], ['Ils veulent un autre renseignement', '« Une réponse contre un souvenir. Racontez-m’en un vrai, de votre personnage. »'], ['« D’où tu viens ? »', '« Du sud. Vous y passerez. Tout le monde y passe. »']] },
   bazar: {
     avant: ['Elle déroule un tapis. Vous êtes sûrs qu’il était vide. Il ne l’est plus.'],
-    apres: ['Dépensez, mais réfléchissez en équipe : qui prend les coups ? Qui soigne ?', 'On peut marchander une fois. Qui s’y risque ?'],
+    apres: ['Tout est à vendre, sauf la théière. On peut marchander, une fois.'],
     si: [['Ils n’ont plus d’argent', '« Dix couronnes contre un souvenir. Un vrai. » (Bouton +5, deux fois.)'], ['Ils hésitent trop', 'Le vent se lève. Elle commence à rouler le tapis.'], ['Ils demandent si elle est morte', 'Elle regarde sa tasse. « Quelle drôle de question. »']] },
   couloir: {
-    avant: ['Le tunnel respire. À chaque souffle, des lames sortent des murs. Vous ne passerez pas seuls.'],
-    apres: ['Un bloque la pierre, un court jusqu’au levier, un calme les morts. Qui prend quoi ?', 'Toi qui bloques : combien de temps peux-tu tenir ? Et vous deux, ça vous rassure ?'],
+    avant: ['Le tunnel respire. À chaque souffle, des lames sortent des murs. Le levier est tout au bout.'],
+    apres: ['Inspire. Expire. Inspire. Vous passez comment ?'],
     si: [['Idée folle avec un objet', 'Montre-moi. Si ça tient debout, tu as 1 de plus. (Bouton +1.)'], ['Ils sacrifient le poulet', 'Le poulet traverse. Sans une égratignure. Il vous attend de l’autre côté.'], ['Ils paniquent', 'La reine murmure : « Je peux les retenir. Le temps d’un souffle. Allez. »']],
     suites: [
       { ok: 'Tes genoux tremblent, mais ça tient. Cours, toi ! Cours !', prix: 'Ton arme plie. Il reste trois secondes. Cours !', ko: 'Ça te plie en deux. Mais les autres ont vu l’ouverture. Cours !' },
@@ -1473,7 +1502,7 @@ const DIRE = {
     si: [['Ils veulent toutes les casser', 'Tu peux. Mais chaque mauvaise jarre vous fera mal à tous les trois.'], ['Ils bloquent', 'Essayez une hypothèse : « le nom est chez le Faucon ». Maintenant, comptez combien disent vrai.'], ['Ils interrogent une jarre', '« Je suis une jarre. Que voulez-vous que je vous dise ? »']] },
   pesee: {
     avant: ['Plus de blagues, un instant. Chacun va passer devant cette balance, seul.'],
-    apres: ['Tu as un secret, il est sur ta fiche. Trois possibilités : l’avouer, mentir, ou te taire. Que fais-tu ?', 'S’il avoue : « Dis-le-leur. Avec tes mots. »'],
+    apres: ['Tu as un secret, il est sur ta fiche. La balance le connaît déjà. Que fais-tu ?', 'S’il avoue : « Dis-le-leur. Avec tes mots. »'],
     si: [['Un joueur est mal à l’aise', 'Tu peux te taire. C’est un vrai choix, et personne ne te jugera.'], ['Le secret fait rire tout le monde', 'La balance, elle, ne rit pas. Alors, c’est vrai ?'], ['Un aveu touche un autre joueur', 'Tu viens d’apprendre ça. Tu lui réponds quoi ?']],
     suites: [
       { ok: 'Vous deux, vous venez d’entendre ça. Quelqu’un veut dire quelque chose ?' },
@@ -1494,7 +1523,7 @@ const DIRE = {
     suites: [{ ok: 'Il comptait là-dessus. C’était son meilleur plan. Vous venez de le vexer.' }, { ok: 'L’un de vous sait. Les deux autres se demandent. On continue ?' }, { ok: 'Regardez-vous bien. Vous allez devoir vous battre ensemble dans cinq minutes.' }] },
   rituel: {
     avant: ['Le sommet. Le ciel est vert. Et Anselm est là, vivant.'],
-    apres: ['C’est maintenant ou jamais. Trois choses à tenter avant que Krohl ne finisse sa phrase. Qui fait quoi ?'],
+    apres: ['Krohl n’a pas fini sa phrase. Vous avez ce temps-là, pas plus. Vous faites quoi ?'],
     si: [['Ils attaquent tout de suite', 'Vous pouvez. Mais chaque chose que vous réussissez ici l’affaiblit pour la suite.'], ['Ils parlent à Krohl', '« Vous croyez que je suis le méchant ? Je suis le seul ici à avoir un projet. »'], ['Ils n’ont pas le nom de la reine', 'Vous l’avez entendu, dans la jarre. Néféret. Il est temps de le crier.']],
     suites: [
       { ok: '« PARDON ! » crie Anselm, par réflexe. Krohl hurle. C’était la bonne main.', prix: 'Anselm court se cacher derrière toi. Krohl ferme son livre.', ko: '« Ça brûle, oui. J’aurais dû vous prévenir. Pardon. »' },
@@ -1502,12 +1531,12 @@ const DIRE = {
       { ok: 'Elle est là. Avec vous. Elle a entendu son nom.', prix: 'Quelque part dans le feu, quelqu’un se retourne.', ko: 'Le nom se perd. Mais elle, elle l’a entendu.' }] },
   boss: {
     avant: ['Krohl se retourne enfin. Vous avez signé son contrat, bu à ses frais et gâché sa soirée. Combat final !'],
-    apres: ['Dépensez tout : Destin, bombes, talents. Et parlez-vous. Qui attire les coups ? Qui frappe ?'],
+    apres: ['C’est le moment de vider vos poches : Destin, bombes, talents.'],
     si: [['Krohl passe sous la moitié', 'Derrière lui, une ombre à la couronne immense tourne la tête vers vous. Elle ne fait que regarder.'], ['Anselm est libre et quelqu’un va mal', '« J’ai appris ça sur des morts. Normalement, c’est pareil. » Tu récupères 3 Blessures. (Bouton +.)'],
       ['Tout le monde est à terre', 'Silence. Puis une main d’or se pose sur votre épaule. « Debout, ma garde. » Chacun récupère 5 Blessures. (Bouton +, une seule fois.)'], ['Ils veulent négocier', '« Trop tard. Il fallait lire les petites lignes. »'], ['Une action spectaculaire', 'Ça, ça mérite 1 de plus. (Bouton +1.)']] },
   choix: {
     avant: ['Plus un bruit. Le cœur est dans vos mains. Il bat.'],
-    apres: ['Trois possibilités. Aucune n’est la bonne. Vous avez trois minutes, parlez-en.', 'Et ton personnage, il voudrait quoi ?', 'On vote. Fermez les yeux. Qui veut le rendre ? Qui veut le garder ? Qui veut le briser ?'],
+    apres: ['Le rendre, le garder, le briser. Ou autre chose. Parlez-en.', 'Et ton personnage, il voudrait quoi ?', 'On vote. Fermez les yeux. Qui veut le rendre ? Qui veut le garder ? Qui veut le briser ?'],
     si: [['Ils demandent à la reine', '« On m’a toujours dit ce que je devais vouloir. Je ne vous ferai pas ça. »'], ['Ils ne sont pas d’accord', 'Le cœur bat dans une seule paire de mains. Qui le tient ? Alors c’est toi qui décides.'], ['Un joueur veut le garder pour lui', 'Regarde tes amis. Tu le leur dis comment ?']],
     suites: [{ ok: 'Laisse un vrai silence, puis : « Elle est partie. Et vous, vous êtes là. »' }, { ok: 'Laisse un vrai silence, puis : « Lequel de vous le porte ? »' }, { ok: 'Laisse un vrai silence, puis : « C’est fini. Vraiment fini. »' }] },
   epilogue: {
@@ -1530,12 +1559,13 @@ const RAPPEL = {
 // Valable partout
 const DIRE_PARTOUT = [
   ['Personne ne parle', '{x}, tu regardes autour de toi. Qu’est-ce que tu remarques en premier ?'],
-  ['Tout le monde parle en même temps', 'Stop. Une seconde. On fait le tour : toi d’abord.'],
-  ['Une idée absurde mais drôle', 'D’accord. Lance les dés.'],
-  ['Une idée impossible', 'Ça, non. Mais tu pourrais faire quelque chose de proche. Quoi ?'],
+  ['Ils s’éparpillent', 'D’accord, on coupe en trois scènes. {x}, à toi, les autres arrivent.'],
+  ['Une idée que tu n’avais pas prévue', 'Ça se tente. Avec quelle caractéristique ? (Carte « Votre idée », difficulté 8.)'],
+  ['Une idée délirante', 'Tu peux essayer. Ce sera 11.'],
   ['Une question dont tu ignores la réponse', 'Ton personnage n’en sait rien. Et toi, tu en penses quoi ?'],
-  ['Ils se disputent', 'Vous avez dix secondes. Après, le monde décide à votre place.'],
-  ['Tu es perdu', 'On fait une pause de cinq minutes. Resservez-vous.'],
+  ['Ils débattent trop longtemps', 'Pendant que vous discutez, la porte s’ouvre.'],
+  ['Ils prennent une direction imprévue', 'Très bien. Vous arrivez devant… (Regarde « Ils vont ailleurs », ou pioche un lieu sur ta carte.)'],
+  ['Il te faut une minute', 'Pause. Resservez-vous.'],
 ]
 
 // Phrases pour chaque issue de dés ; {n} : héros qui lance, {e} : ennemi, {x} : chiffre
@@ -1567,11 +1597,11 @@ const maintenant = () => {
     }
     const v = r.res.v, m = r.res.mot || r.res.sum || 0
     if (r.kind === 'test') {
-      const o = r.opt != null && SCENES.find(s => s.id === r.sc).opts[r.opt]
+      const o = r.opt != null && !r.libre && SCENES.find(s => s.id === r.sc).opts[r.opt]
       if (r.res.crit) dit('Double six', 'Double six ! Tout le monde a vu ça ?'); else if (r.res.fumble) dit('Double un', 'Double un… Je suis désolé. Enfin, pas tant que ça.')
       if (r.deal) dit(WORD[v], { ok: 'Marché conclu. Tout baisse de 5 couronnes.', prix: 'Elle soupire. 2 couronnes de moins, et c’est un cadeau.', ko: 'Mauvaise idée. Elle vient d’augmenter tous ses prix de 2 couronnes.' }[v])
-      else if (!o) dit(WORD[v], au(DIRE_JET.test[v], m))
-      if (o) { dit(`${WORD[v]}, lis`, o[v] || o.ok); if (v === 'ko' && o.dmg) dit(`À ${n}`, `Tu perds ${o.dmg} Blessure${o.dmg > 1 ? 's' : ''}.`); dit('Puis', suite(r.opt, v)) }
+      else if (!o) { dit(WORD[v], au(DIRE_JET.test[v], m)); if (r.idee || r.libre) dit('Pour toi', { ok: 'Donne-leur ce qu’ils cherchaient : une information, un objet, un raccourci, un allié, ou 1 de plus au prochain jet.', prix: 'Donne-leur ce qu’ils cherchaient, et prends quelque chose : du temps, une Blessure, un objet, leur discrétion.', ko: 'Complique la situation. Évite le simple « non » : quelqu’un arrive, quelque chose casse.' }[v]) }
+      if (o) { dit(`${WORD[v]}, raconte`, o[v] || o.ok); if (v === 'ko' && o.dmg) dit(`À ${n}`, `Tu perds ${o.dmg} Blessure${o.dmg > 1 ? 's' : ''}.`); dit('Puis', suite(r.opt, v)) }
       if (v === 'ko' && r.aide?.length) dit('À qui aidait', 'Et vous, qui aidiez : 1 Blessure chacun. C’est beau, l’amitié.')
     }
     if (r.kind === 'atk') dit(r.res.crit ? 'Double six' : r.res.fumble ? 'Double un' : v === 'ok' ? 'Touché' : 'Manqué', au(DIRE_JET.atk[r.res.crit ? 'crit' : r.res.fumble ? 'fumble' : v], m), { e: e.n })
@@ -1586,29 +1616,29 @@ const maintenant = () => {
   const res = Array.isArray(S.res[sc.id]) ? S.res[sc.id] : [], der = res[res.length - 1]
   if (sc.type === 'lieux' && S.flash) dit('Fermé, lis', S.flash)
   if (sc.type === 'lieux' && S.lieu != null) { const ici = res.filter(x => sc.opts[x.k].l === S.lieu), x = ici[ici.length - 1]
-    if (x) { if (sc.opts[x.k].auto) { dit('Lis', x.txt); dit('Puis', suite(x.k, 'ok')) } dit('Relance', 'Vous restez encore un peu ici, ou vous allez ailleurs ?') }
+    if (x) { if (sc.opts[x.k].auto) { dit('Raconte', x.txt); dit('Puis', suite(x.k, 'ok')) } dit('Relance', 'Vous restez encore un peu ici, ou vous allez ailleurs ?') }
     const l = sc.lieux[S.lieu]; if (l.vers) dit('Les pistes', `${l.vers.map(v => v[1]).join('. ')}. Vous suivez quoi ?`) }
   if (sc.type === 'lieux' && S.lieu == null && Object.keys(S.res).some(k => sc.lieux.some(l => k === 'vu' + l.id || k === 'vu' + l.va))) dit('De retour', 'Vous revoilà dehors. Où allez-vous, maintenant ?')
   if (sc.type === 'approach' && der) {
-    if (sc.opts[der.k].auto) { dit('Lis', der.txt); dit('Puis', suite(der.k, 'ok')) }
+    if (sc.opts[der.k].auto) { dit('Raconte', der.txt); dit('Puis', suite(der.k, 'ok')) }
     const reste = S.heroes.filter((h, i) => !res.some(x => x.hero === i)).map(nom), libre = sc.free || res.length < sc.opts.length
-    if (libre && reste.length) dit('Relance', reste.length > 1 ? `Et pendant ce temps, ${reste.join(' et ')}, que faites-vous ?` : `Et toi, ${reste[0]}, que fais-tu ?`)
+    if (libre && reste.length) dit('Relance', reste.length > 1 ? `Pendant ce temps, ${reste.join(' et ')} ?` : `Et toi, ${reste[0]}, que fais-tu ?`)
     else dit('Tout le monde est passé', VERS[sc.id])
   }
   if (sc.type === 'chain' && der && res.length < sc.opts.length) { const e = elan(sc.id), o = sc.opts[res.length]
-    dit('Relais', `${o.t} : qui s’en charge ? ${e > 0 ? `L’élan est avec toi : ${e} de plus.` : e < 0 ? `Tu pars mal : ${-e} de moins.` : 'Tu pars de zéro, sans élan.'}`) }
+    dit('Relais', `${e > 0 ? `L’élan est avec toi : ${e} de plus.` : e < 0 ? `Tu pars mal : ${-e} de moins.` : 'Tu pars de zéro, sans élan.'}`) }
   if (sc.type === 'fight') { const f = fight(), debout = aliveH(), bas = S.heroes.filter(h => !hp(h))
-    if (f.done) dit('Victoire, lis', sc.win)
+    if (f.done) dit('Victoire, raconte', sc.win)
     else if (!debout.length) dit('Tout le monde est à terre', S.heroes.some(fate) ? 'Tout devient noir. Quelqu’un a encore un point de Destin ? C’est le moment.' : 'Tout devient noir. Puis une chaleur dans votre paume. « Pas encore », dit la reine. (Rends 5 Blessures à chacun, bouton +.)')
     else { bas.forEach(h => dit(`${nom(h)} est à terre`, fate(h) ? 'Tu peux te relever contre un point de Destin. Tu le fais ?' : 'Tu ne peux plus bouger. Les autres, il faut finir vite, ou trouver de quoi soigner.'))
       if (debout.every(i => f.acted.includes(i))) { dit('Tour des ennemis', 'À eux, maintenant. Préparez vos dés.'); const l = REPLIQUES[sc.id], p = l?.[(f.round - 1) % l.length]; if (p && f.foes[p[0]].hp > 0) dit(`Voix : ${f.foes[p[0]].n}`, p[1]) }
       else if (f.acted.length || f.round > 1) dit('Tour des héros', `${nom(S.heroes[f.who])}, à toi. Que fais-tu ?${f.combo ? ` Si tu frappes le même, c’est ${f.combo.n * 2} dégâts de plus.` : ''}`) } }
   if (sc.type === 'puzzle') { const p = pz(sc.id)
-    if (p.ok) dit('Trouvé, lis', sc.win)
+    if (p.ok) dit('Trouvé, raconte', sc.win)
     else if (sc.vis && p.vis < sc.vis.length) dit(`À ${nom(S.heroes[p.vis])}`, p.vu ? 'Retiens bien, sans rien dire. Quand c’est bon, appuie sur Espace pour cacher.' : 'À toi. Les deux autres, fermez les yeux. Appuie sur Espace pour voir.')
-    else { if (sc.kind !== 'riddle' && !S.flash && !p.hints) dit('Le clavier est à eux', sc.sol?.length === 1 ? 'Le clavier est à vous. Un seul appui, alors soyez d’accord.' : 'Le clavier est à vous. Chacun a ses touches, à sa couleur. On ne touche pas à celles des autres.'); if (S.flash) dit('Raté, lis', S.flash); if (p.hints) dit('Indice, lis', sc.hints[p.hints - 1]) } }
+    else { if (sc.kind !== 'riddle' && !S.flash && !p.hints) dit('Le clavier est à eux', sc.sol?.length === 1 ? 'Le clavier est à vous. Un seul appui, alors soyez d’accord.' : 'Le clavier est à vous, chacun ses touches, à sa couleur.'); if (S.flash) dit('Raté, lis', S.flash); if (p.hints) dit('Indice, lis', sc.hints[p.hints - 1]) } }
   if (sc.type === 'shop' && S.pick) dit('Achat', `${ITEMS[S.pick].n}. ${ITEMS[S.pick].d}. Pour qui ?`)
-  if (['vote', 'choice'].includes(sc.type) && S.res[sc.id]) { const o = sc.opts[S.res[sc.id] - 1]; dit('Lis', o.r[S.step]); if (S.step >= o.r.length - 1) dit('Puis', suite(S.res[sc.id] - 1, 'ok')) }
+  if (['vote', 'choice'].includes(sc.type) && S.res[sc.id]) { const o = sc.opts[S.res[sc.id] - 1]; if (muet()) o.r.forEach(t => dit('Raconte', t)); else dit('Raconte', o.r[S.step]); if (S.step >= steps(sc) - 1) dit('Puis', suite(S.res[sc.id] - 1, 'ok')) }
   if ((gagne(sc) || sc.type === 'lieux') && S.butin.length) dit('Butin', `Vous trouvez : ${S.butin.map(k => ITEMS[k].n).join(', ')}. Qui prend quoi ? Mettez-vous d’accord.`)
   return out
 }
@@ -1956,10 +1986,34 @@ const Decor = (() => {
 })()
 
 // Ambiance sonore fabriquée à la volée, aucun fichier audio
+// Musiques facultatives : scène ou lieu → fichier de sons/. Absentes, l'ambiance produite par le jeu reste seule
+const MUSIQUES = {
+  mystere: ['titre', 'monde', 'ville', 'marches', 'quais', 'guet', 'logis', 'apothicaire', 'kessel', 'coffre', 'registre', 'peniche'],
+  taverne: ['heros', 'auberge', 'souvenirs', 'griffon', 'boutique', 'echoppe', 'marche', 'tournee', 'epilogue'],
+  temple: ['morgue', 'anselm', 'temple', 'cercueils', 'miroir', 'reveil', 'chapelle'],
+  egouts: ['egouts', 'payeur', 'crypte', 'couloir'],
+  combat: ['squelettes', 'equipage', 'porteurs', 'cimetiere', 'scorpion', 'momies', 'boss'],
+  fuite: ['incendie', 'naufrage', 'poursuite'],
+  aube: ['fin1', 'fin1b', 'fin1c', 'fin1d', 'fin2', 'fin3', 'coeur'],
+}
+const Musique = (() => {
+  const FORT = .35, pistes = {}
+  let voulu = null, actif = false, muette = false
+  const fondu = setInterval(() => Object.entries(pistes).forEach(([k, a]) => { const but = actif && !muette && k === voulu ? FORT : 0
+    a.volume = Math.max(0, Math.min(1, a.volume + Math.sign(but - a.volume) * Math.min(.012, Math.abs(but - a.volume)))); if (!a.volume && !but && !a.paused) a.pause() }), 50)
+  const jouer = () => { if (!actif || !voulu) return; const a = pistes[voulu] ||= Object.assign(new Audio(`sons/${voulu}.mp3`), { loop: true, volume: 0, onplaying: () => Son.sansBourdon() }); if (!muette && a.paused) a.play().catch(() => {}) }
+  return {
+    go: id => { voulu = Object.keys(MUSIQUES).find(k => MUSIQUES[k].includes(id)) || voulu; jouer() },
+    start: () => { if (!actif) { actif = true; jouer() } },
+    muet: m => { muette = m; jouer() },
+    etat: () => Object.entries(pistes).map(([k, a]) => [k, a.paused, +a.volume.toFixed(2), a.error?.code || 0]), fondu,
+  }
+})()
+
 const Son = (() => {
-  let ac, master, wind, drone, on = true
+  let ac, master, wind, drone, bourdon, on = true
   const start = () => {
-    if (ac) return void ac.resume()
+    Musique.start(); if (ac) return void ac.resume()
     ac = new AudioContext(); master = ac.createGain(); master.gain.value = on ? .5 : 0; master.connect(ac.destination)
     const b = ac.createBuffer(1, ac.sampleRate * 4, ac.sampleRate), d = b.getChannelData(0); let l = 0
     for (let i = 0; i < d.length; i++) { l = (l + .02 * (Math.random() * 2 - 1)) / 1.02; d[i] = l * 3.5 }
@@ -1967,7 +2021,7 @@ const Son = (() => {
     wind = ac.createBiquadFilter(); wind.type = 'bandpass'; wind.frequency.value = 400; wind.Q.value = .8
     const wg = ac.createGain(); wg.gain.value = .3; s.connect(wind).connect(wg).connect(master); s.start()
     const lfo = ac.createOscillator(), lg = ac.createGain(); lfo.frequency.value = .09; lg.gain.value = 170; lfo.connect(lg).connect(wind.frequency); lfo.start()
-    const dg = ac.createGain(); dg.gain.value = .055; const lp = ac.createBiquadFilter(); lp.frequency.value = 330; lp.connect(dg).connect(master)
+    const dg = ac.createGain(); dg.gain.value = .055; bourdon = dg; const lp = ac.createBiquadFilter(); lp.frequency.value = 330; lp.connect(dg).connect(master)
     drone = [1, 1.005, 1.5, 2.01].map(m => { const o = ac.createOscillator(); o.type = 'sawtooth'; o.frequency.value = 55 * m; o.connect(lp); o.start(); return [o, m] })
   }
   const mood = bg => { if (!ac) return; const f = [[49, 55, 65.4], [55, 65.4, 58.3, 41.2], [46.2, 61.7, 38.9]][bg[0]][bg[1]] || 50
@@ -1985,44 +2039,56 @@ const Son = (() => {
     page: () => { tone(110, 0, 2.4, .32, 'sine', 55); tone(220, 0, 1.8, .06) },
     tick: () => tone(620, 0, .09, .1, 'triangle'),
   }
-  return { start, mood, play: n => fx[n]?.(), toggle: () => { on = !on; if (master) master.gain.setTargetAtTime(on ? .5 : 0, ac.currentTime, .1); return on } }
+  return { sansBourdon: () => bourdon?.gain.setTargetAtTime(0, ac.currentTime, 1), start, mood, play: n => fx[n]?.(), toggle: () => { on = !on; Musique.muet(!on); if (master) master.gain.setTargetAtTime(on ? .5 : 0, ac.currentTime, .1); return on } }
 })()
 
 // Illustrations facultatives : scène → [fichier de images/, réglages]. Absentes, les décors dessinés restent.
-// x, y : décalage en % ; z : zoom ; m : miroir ; l : luminosité ; seul : remplace aussi la figure en relief.
+// x, y : décalage en % ; z : zoom ; c : point de l'image à centrer (0 à 1) ; m : miroir ; l : luminosité.
+// Une règle pour tout le jeu : sur une illustration, pas de figure en relief par-dessus.
 const PEINTURES = {
-  titre: ['toits', { l: .85 }], monde: ['brume'], heros: ['taverne', { l: .45 }], morgue: ['couloir'], anselm: ['chapelle-morr', { l: .6 }],
-  ville: ['ruelle', { l: .7 }], auberge: ['taverne', { l: .75 }], souvenirs: ['taverne', { l: .4 }], echoppe: ['place', { l: .6 }], kessel: ['bibliotheque'],
-  squelettes: ['squelettes', { l: .6 }], coffre: ['bibliotheque', { l: .6 }], registre: ['bibliotheque'], incendie: ['incendie', { l: .7 }], fin1: ['brume', { l: .6 }],
+  titre: ['toits', { l: .85 }], monde: ['brume'], heros: ['taverne', { l: .45 }], morgue: ['couloir'], anselm: ['couloir', { l: 1 }],
+  ville: ['ruelle', { l: .7 }], auberge: ['taverne', { l: .75 }], souvenirs: ['taverne', { l: .4 }], echoppe: ['taverne', { l: .6, z: 2.1, c: [.27, .5] }], kessel: ['bibliotheque'],
+  squelettes: ['bibliotheque', { l: .5 }], coffre: ['bibliotheque', { l: .6 }], registre: ['bibliotheque'], incendie: ['incendie', { l: .85, z: 2.6, c: [.64, .2] }], fin1: ['incendie', { l: .5, z: 2.6, c: [.64, .2] }],
   // lieux d'Altdorf
-  griffon: ['taverne', { l: .7 }], boutique: ['place', { l: .5 }], marches: ['toits', { l: .6 }], temple: ['chapelle-morr', { l: .7 }], marche: ['place', { l: .75 }], quais: ['brume', { l: .75 }],
-  logis: ['ruelle', { l: .5 }], egouts: ['rats', { l: .65 }], apothicaire: ['bibliotheque', { l: .8 }], guet: ['garde-ville', { l: .7 }],
-  peniche: ['goule', { l: .6 }], equipage: ['goule', { l: .55 }], naufrage: ['goule', { l: .5 }], fin1b: ['brume', { l: .6 }], cercueils: ['chapelle-morr', { l: .65 }], miroir: ['chapelle-morr', { l: .5 }], porteurs: ['chapelle-morr', { l: .55 }], fin1c: ['chapelle-morr', { l: .55 }],
+  griffon: ['taverne', { l: .7 }], boutique: ['taverne', { l: .6, z: 2.1, c: [.27, .5] }], marches: ['toits', { l: .6 }], temple: ['chapelle-morr', { l: .75, m: 1 }], marche: ['place', { l: .75 }], quais: ['goule', { l: .75, z: 2.1, c: [.76, .38] }],
+  logis: ['ruelle', { l: .5 }], egouts: ['rats', { l: .65 }], apothicaire: ['bibliotheque', { l: .9, z: 2.2, c: [.77, .6] }], guet: ['garde-ville', { l: .7 }],
+  peniche: ['goule', { l: .65, m: 1 }], equipage: ['goule', { l: .5, z: 2.1, c: [.76, .38] }], naufrage: ['goule', { l: .55, z: 2.1, c: [.76, .38] }], fin1b: ['goule', { l: .8, z: 2.1, c: [.76, .38] }], cercueils: ['chapelle-morr', { l: .65, m: 1 }], miroir: ['chapelle-morr', { l: .55, m: 1 }], porteurs: ['chapelle-morr', { l: .5, m: 1 }], fin1c: ['chapelle-morr', { l: .8, m: 1 }],
   tournee: ['taverne', { l: .75 }], payeur: ['taverne', { l: .6 }], fin1d: ['taverne', { l: .55 }],
   reveil: ['cathedrale', { l: .8 }], chapelle: ['cathedrale', { l: .6 }], village: ['hameau', { l: .65 }], chevalier: ['chateau', { l: .5 }], yasmina: ['bivouac', { l: .6 }], bazar: ['bivouac', { l: .7 }],
   cimetiere: ['goule', { l: .6, m: 1 }], dame: ['dame', { l: .6, m: 1, z: 1.3, x: 8, y: 14 }], crypte: ['couloir', { l: .6 }], scorpion: ['tombeau', { l: .55 }], coeur: ['sarcophage', { l: .8 }],
   poursuite: ['corbillard', { l: .7, z: 1.5, x: 22, y: 20 }], fin2: ['champs', { l: .5 }],
-  khemri: ['khemri', { l: .68 }], settra: ['colosse', { l: .72, z: 1.3, x: 14, y: 8, seul: 1 }], verite: ['sphinx', { l: .5 }], reine: ['reine', { l: .68, m: 1, z: 1.3, x: 14, y: 12, seul: 1 }],
+  khemri: ['khemri', { l: .68 }], settra: ['colosse', { l: .72, z: 1.3, x: 14, y: 8 }], verite: ['sphinx', { l: .5 }], reine: ['reine', { l: .68, m: 1, z: 1.3, x: 14, y: 12 }],
   pyramide: ['bassin', { l: .7 }], couloir: ['salle', { l: .55 }], jarres: ['sarcophage', { l: .5 }], pesee: ['sphinx', { l: .5 }], momies: ['garde', { l: .6 }], derniere: ['portail', { l: .6 }], offre: ['portail', { l: .6 }],
   rituel: ['rituel', { l: .6 }], boss: ['chaos', { l: .6 }], epilogue: ['taverne', { l: .75 }], fin3: ['khemri', { l: .5 }],
+}
+
+// Portraits d'ennemis : [fichier, centre x, centre y, largeur vue (0 à 1), miroir]
+const VIGNETTES = {
+  'Porte-hache': ['squelettes', .317, .43, .17], 'Porte-bouclier': ['squelettes', .69, .43, .17], 'Gardien à la faux': ['squelettes', .505, .43, .17],
+  'Porteur de gauche': ['squelettes', .69, .43, .17, 1], 'Porteur de droite': ['squelettes', .317, .43, .17, 1], 'Maître de cérémonie': ['squelettes', .505, .43, .17, 1],
+  'Rameur noyé': ['goule', .25, .25, .17], 'Rameuse noyée': ['goule', .25, .25, .17, 1], 'Le capitaine': ['goule', .26, .36, .36],
 }
 
 const Peinture = (() => {
   let el, n = 0
   const vu = {} // fichier → image chargée, ou false si elle manque
-  const charger = f => new Promise(r => { if (f in vu) return r(vu[f]); const i = new Image(); i.onload = () => r(vu[f] = i); i.onerror = () => r(vu[f] = false); i.src = `images/${f}.jpg` })
+  const charger = f => new Promise(r => { if (f in vu) return r(vu[f]); const i = new Image(); i.onload = () => { r(vu[f] = i); if (scene().type === 'fight' && !MJ && Object.values(VIGNETTES).some(v => v[0] === f)) render() }; i.onerror = () => r(vu[f] = false); i.src = `images/${f}.jpg` })
   const vider = () => [...el.querySelectorAll('.toile')].forEach(t => { t.classList.remove('la'); setTimeout(() => t.remove(), 1400) })
   const go = async id => {
     const moi = ++n, [f, o = {}] = PEINTURES[id] || []
     const ok = f && await charger(f); if (moi !== n) return
-    vider(); document.body.classList.toggle('peint', !!ok); document.body.classList.add('pret'); document.body.classList.toggle('sansfig', !!(ok && o.seul)); if (!ok) return
+    vider(); document.body.classList.toggle('peint', !!ok); document.body.classList.add('pret'); if (!ok) return
+    const z = o.z || 1, [x, y] = o.c ? [(.5 - o.c[0]) * z * (o.m ? -100 : 100), (.5 - o.c[1]) * z * 100] : [o.x || 0, o.y || 0]
     const t = document.createElement('div'); t.className = 'toile'
-    t.innerHTML = `<div style="background-image:url(images/${f}.jpg);filter:brightness(${Math.min(1.15, (o.l ?? .85) * 1.3)});transform:translate(${o.x || 0}%,${o.y || 0}%) scale(${(o.m ? -1 : 1) * (o.z || 1)},${o.z || 1})"></div>`
+    t.innerHTML = `<div style="background-image:url(images/${f}.jpg);filter:brightness(${Math.min(1.15, (o.l ?? .85) * 1.3)});transform:translate(${x}%,${y}%) scale(${o.m ? -z : z},${z})"></div>`
     el.prepend(t); t.offsetWidth; t.classList.add('la')
   }
+  const vignette = (n, cls = '') => { const v = VIGNETTES[n]; if (!v || MJ || LIVRET || !vu[v[0]]) return ''
+    const [f, x, y, l, m] = v, h = l * 16 / 9, p = (c, t) => (c - t / 2) / (1 - t) * 100
+    return `<div class="vignette ${cls}"><div style="background:url(images/${f}.jpg) ${p(x, l)}% ${p(y, h)}%/${100 / l}% auto${m ? ';transform:scaleX(-1)' : ''}"></div></div>` }
   const eclat = ([r, g, b], a) => { const e = el?.querySelector('.eclat'); if (e && document.body.classList.contains('peint')) { e.style.background = `rgb(${r * 255},${g * 255},${b * 255})`; e.animate([{ opacity: a * .6 }, { opacity: 0 }], { duration: 650, easing: 'ease-out' }) } }
-  const init = e => { el = e; [...new Set(Object.values(PEINTURES).map(p => p[0]))].forEach((f, i) => setTimeout(() => charger(f), 1500 + i * 120)) }
-  return { init, go, eclat }
+  const init = e => { el = e; [...new Set([...Object.values(PEINTURES), ...Object.values(VIGNETTES)].map(p => p[0]))].forEach((f, i) => setTimeout(() => charger(f), 1500 + i * 120)) }
+  return { init, go, eclat, vignette }
 })()
 
 // Créatures en 3D, sculptées par le calcul (aucun modèle à charger). Un programme par créature, compilé à la demande.
@@ -2196,7 +2262,7 @@ const Figures = (() => {
   const ease = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x) }
   const loop = () => {
     const t = performance.now() / 1000, dt = t - last; last = t; requestAnimationFrame(loop)
-    const els = document.querySelectorAll(document.body.classList.contains('lance') ? '#jet .fig' : document.body.classList.contains('sansfig') ? '#scene .fig:not(.portrait)' : '#scene .fig')
+    const els = document.querySelectorAll(document.body.classList.contains('lance') ? '#jet .fig' : document.body.classList.contains('peint') ? '#scene .fig:not(.portrait)' : '#scene .fig')
     slow = els.length && dt > .034 ? slow + 1 : Math.max(0, slow - .5); if (slow > 45 && scale > .4) { scale *= .8; slow = 0; size() }
     gl.scissor(0, 0, cv.width, cv.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT)
     const now = Date.now()
@@ -2235,7 +2301,7 @@ SCENES.filter(s => s.type === 'lieux').forEach(s => {
   s.lieux.push({ id: 'ailleurs' + s.act, ailleurs: 1, ic: 'etoile', n: 'Ailleurs', d: 'Vous avez une autre idée ? Dites-la.', x: 91, y: 90, p: ['Personne ne vous a parlé de cet endroit. C’est vous qui l’avez voulu. Décrivez ce que vous cherchez.'], q: ['Décris-moi l’endroit. Qu’est-ce que tu vois en premier ?'], gens: [] })
   s.opts = s.lieux.flatMap((l, k) => (l.opts || []).map(o => ({ ...o, l: k }))) })
 const clone = o => JSON.parse(JSON.stringify(o))
-const fresh = () => ({ v: VERSION, i: 0, step: 0, heroes: [0, 1, 2].map(k => ({ name: '', sp: k, ca: k, lot: {}, lost: 0, up: 0, spent: 0 })), res: {}, pz: {}, fights: {}, fx: [], roll: null, pick: null, flash: '', log: [], or: 10, butin: [], prix: {}, lieu: null, reprise: 0 })
+const fresh = () => ({ v: VERSION, i: 0, step: 0, heroes: [0, 1, 2].map(k => ({ name: '', sp: k, ca: k, lot: {}, lost: 0, up: 0, spent: 0 })), res: {}, pz: {}, fights: {}, fx: [], roll: null, pick: null, flash: '', log: [], or: 10, butin: [], prix: {}, lieu: null, ici: null, texte: false, reprise: 0 })
 
 // Une sauvegarde venue d'un fichier peut être abîmée : on vérifie ce dont l'affichage dépend
 const int = (v, a, b) => Number.isInteger(v) && v >= a && v <= b
@@ -2280,7 +2346,9 @@ const note = (quoi, plus = {}) => (S.log ||= []).push({ quand: new Date().toISOS
 
 // ── Scènes
 const scene = () => SCENES[S.i]
-const steps = sc => ['choice', 'vote'].includes(sc.type) ? (S.res[scene().id] ? sc.opts[S.res[scene().id] - 1].r.length : 1) : sc.type === 'end' ? sc.p.length + 1 : sc.type === 'text' ? sc.p.length : 1
+// La narration est dite par le MJ : l'écran des joueurs montre l'image, le titre et les choix. T l'affiche quand même
+const muet = () => !S.texte && !LIVRET
+const steps = sc => muet() ? (sc.type === 'end' ? 2 : 1) : ['choice', 'vote'].includes(sc.type) ? (S.res[scene().id] ? sc.opts[S.res[scene().id] - 1].r.length : 1) : sc.type === 'end' ? sc.p.length + 1 : sc.type === 'text' ? sc.p.length : 1
 const fight = () => {
   const sc = scene()
   return S.fights[sc.id] ||= { foes: sc.foes.map((f, i) => {
@@ -2298,7 +2366,7 @@ const goto = i => {
 }
 const suivante = sc => sc.suite ? idx(sc.suite) : S.i + 1
 // Fin d'une visite : retour à la carte, ou au carrefour de pistes du lieu
-const retour = sc => { goto(idx(sc.retour)); const k = scene().lieux.findIndex(l => l.id === sc.carrefour); if (k >= 0) S.lieu = k; return 'page' }
+const retour = sc => { goto(idx(sc.retour)); const k = scene().lieux.findIndex(l => l.id === sc.carrefour); if (k >= 0) { S.lieu = k; S.ici = sc.carrefour } return 'page' }
 
 // ── Lieux : on va où on veut, et une scène ouverte depuis la carte y ramène
 const idx = id => SCENES.findIndex(s => s.id === id)
@@ -2355,8 +2423,9 @@ const closeRoll = () => {
   note(r.label, { heros: nom(h), des: [...r.dice], ...(need(r) === 2 ? { [STATS[r.stat]]: stat(h, r.stat), modificateur: r.mod, total: r.res.total, difficulte: r.diff, resultat: WORD[v], ...(r.aide?.length ? { aidants: r.aide.map(i => nom(S.heroes[i])) } : {}) } : {}) })
   if (r.kind === 'lot') h.lot[r.field] = r.res.sum
   if (r.kind === 'test' && r.opt != null) {
-    const o = SCENES.find(s => s.id === r.sc).opts[r.opt]; applyOpt(o, r.sc, r.opt, r.hero, v, r.res.gap)
+    const o = SCENES.find(s => s.id === r.sc).opts[r.opt]; applyOpt(r.libre ? { ...o, ...LIBRE } : o, r.sc, r.opt, r.hero, v, r.res.gap)
   }
+  if (r.idee) (S.res[r.idee] ||= []).push({ hero: r.hero, v, txt: LIBRE[v] })
   if (r.deal) S.prix[r.deal] = { ok: -5, prix: -2, ko: 2 }[v]
   if (r.kind === 'test' && v === 'ko') (r.aide || []).forEach(i => hurt(S.heroes[i], 1))
   if (r.kind === 'atk') { const f = fight(); if (v !== 'ok') f.combo = null; v === 'ok' ? openRoll({ kind: 'dmg', hero: r.hero, foe: r.foe, x: r.res.crit ? 2 : 1, label: r.res.crit ? 'Coup critique ! Dégâts doublés' : 'Touché ! Un dé pour les dégâts' }) : acted(f, r.hero) }
@@ -2366,6 +2435,9 @@ const closeRoll = () => {
     acted(f, r.hero); return 'hit' }
   if (r.kind === 'def') { const f = fight(); if (v !== 'ok') hurt(h, coup(h, f.foes[r.foe]) + (r.res.fumble ? 2 : 0)); nextFoe(f); return v !== 'ok' ? 'hit' : null }
 }
+// Une idée des joueurs, hors des choix affichés : même jet, et c'est le MJ qui raconte
+const LIBRE = { ok: 'Ça marche, et c’était votre idée.', prix: 'Ça marche, mais ça se paie.', ko: 'Ça ne marche pas. Mais alors pas du tout.' }
+const cleIdee = sc => 'idee-' + sc.id + (S.lieu != null ? '-' + sc.lieux[S.lieu].id : '')
 const applyOpt = (o, id, k, hero, v, gap) => {
   const h = S.heroes[hero]; (S.res[id] ||= []).push({ k, hero, v, gap, txt: o[v] || o.ok })
   if (o.dmg && (v === 'ko' || o.auto)) hurt(h, o.dmg)
@@ -2400,6 +2472,7 @@ const ACT = {
   carte: () => { const h = plan(scene().act); if (!h || !S.i) return; if (!carteJoueurs(h)) { S.flash = 'Il vous manque une carte.'; return 'tick' } S.carte = !S.carte; return 'page' },
   lieu: (k, act) => { const h = act == null ? scene() : plan(+act), l = h?.lieux?.[k]; if (!l) return; const force = act != null
     if (!ouvert(l) && !force) { S.flash = l.min && visites() < l.min ? `Il n’est que ${petit(heure())}. Quelque chose vous dit de revenir à partir de onze heures.` : l.non || 'Pas encore.'; return 'ko' }
+    S.ici = l.id
     if (l.va && !(l.revu && S.res['vu' + l.revu])) return goto(idx(l.va)); if (S.i !== idx(h.id)) goto(idx(h.id)); S.carte = false; S.lieu = +k; S.pick = null; S.flash = ''; S.res['vu' + l.id] = 1; note('Lieu', { lieu: l.n }); return 'page' },
   su: id => { S.res['su' + id] = S.res['su' + id] ? 0 : 1; return 'tick' },
   effacer: () => { const sc = scene(), p = pz(sc.id); if (p.ok) return; p.sel.pop(); return 'tick' },
@@ -2416,6 +2489,11 @@ const ACT = {
   take: i => { const sc = scene(), k = sc.type === 'chain' ? (S.res[sc.id] || []).length : S.pick, o = sc.opts[k]; if (!o) return
     if (o.auto) { S.pick = null; note(o.t, { heros: nom(S.heroes[i]), resultat: 'Sans jet' }); applyOpt(o, sc.id, k, +i, 'ok'); return o.dmg ? 'hit' : 'ok' }
     openRoll({ kind: 'test', hero: +i, stat: o.s, diff: o.d, label: o.t, sc: sc.id, opt: k, mod: (sc.type === 'chain' ? elan(sc.id) : 0) + (S.res['at' + sc.id] || 0) }) },
+  texte: () => { S.texte = !S.texte; S.step = Math.min(S.step, steps(scene()) - 1); return 'tick' },
+  idee: s => { S.pick = s ? 'x' + s : S.pick?.[0] === 'x' ? null : 'x'; return 'tick' },
+  tente: i => { const sc = scene(), s = S.pick?.[1]; if (!s || S.pick[0] !== 'x') return
+    if (sc.type === 'chain') { const k = (S.res[sc.id] || []).length, o = sc.opts[k]; if (o) openRoll({ kind: 'test', hero: +i, stat: s, diff: o.d, label: `${o.t}, à votre façon`, sc: sc.id, opt: k, libre: 1, mod: elan(sc.id) }); return }
+    openRoll({ kind: 'test', hero: +i, stat: s, diff: 8, label: 'Votre idée', idee: cleIdee(sc), mod: 0 }) },
   free: (i, s, d) => openRoll({ kind: 'test', hero: +i, stat: s, diff: +d, label: `Jet de ${STATS[s]}` }),
   die: n => { const r = S.roll; if (!r || r.res) return; r.dice.push(+n); if (r.dice.length < need(r)) return 'tick'; settle(r); r.at = Date.now(); return 'dice' },
   back: () => { const r = S.roll; if (r && !r.res) r.dice.pop() },
@@ -2559,21 +2637,28 @@ const voies = (sc, l) => { const res = Array.isArray(S.res[sc.id]) ? S.res[sc.id
       const open = S.pick === k
       return `<div class="voie ${r ? 'faite ' + r.v : ''} ${open ? 'ouverte' : ''}">${r ? '' : `<button class="voir" data-a="opt:${k}">`}<strong>${esc(o.t)}</strong><small>${o.auto ? 'Sans jet' : `${STATS[o.s]}, difficulté ${o.d}`}</small>${r ? '' : '</button>'}
       ${(sc.free ? all : r ? [r] : []).map(x => `<p class="issue"><b>${esc(nom(S.heroes[x.hero]))}.</b> ${esc(x.txt)}</p>`).join('')}
-      ${open ? `<div class="qui">${S.heroes.map((h, i) => btn('take:' + i, `${esc(nom(h))}${o.s ? ` <b>+${stat(h, o.s)}</b>` : ''}`, '', sc.free && res.some(x => x.hero === i) ? 'disabled' : '')).join('')}</div>` : ''}</div>` }).join('')}</div>` }
+      ${open ? `<div class="qui">${S.heroes.map((h, i) => btn('take:' + i, `${esc(nom(h))}${o.s ? ` <b>+${stat(h, o.s)}</b>` : ''}`, '', sc.free && res.some(x => x.hero === i) ? 'disabled' : '')).join('')}</div>` : ''}</div>` }).join('')}${sc.free ? '' : idees(sc)}</div>` }
+const choixIdee = (pris = []) => S.pick?.[0] !== 'x' ? '' : `<div class="qui">${S.pick[1] ? `${S.heroes.map((h, i) => btn('tente:' + i, `${esc(nom(h))} <b>+${stat(h, S.pick[1])}</b>`, '', pris.includes(i) ? 'disabled' : '')).join('')}` : Object.entries(STATS).map(([k, n]) => btn('idee:' + k, `Avec ${n}`)).join('')}</div>`
+const idees = sc => `<div class="voie idee ${S.pick?.[0] === 'x' ? 'ouverte' : ''}"><button class="voir" data-a="idee"><strong>Votre idée</strong><small>Tout ce qui n’est pas écrit ici</small></button>${(S.res[cleIdee(sc)] || []).map(x => `<p class="issue"><b>${esc(nom(S.heroes[x.hero]))}.</b> ${WORD[x.v]}</p>`).join('')}${choixIdee()}</div>`
 const tuile = (sc, l, k) => `<button class="lieu ${ouvert(l) ? '' : 'clos'} ${vuLieu(l) ? 'vu' : ''}" data-a="lieu:${k}">${icon(l.ic)}<strong>${esc(l.n)}</strong><span>${esc(l.d)}</span></button>`
 // Carte illustrée. Le MJ voit tout ; les joueurs, seulement s'ils ont trouvé l'objet
-const carte = (sc, mj) => `<div class="plan">${PLANS[sc.plan]}${sc.lieux.map((l, k) => { if (l.hors) return ''; const ici = scene().id === sc.id ? S.lieu === k : l.va === scene().id, cache = mj && !connu(sc, l)
-  return `<button class="pin ${ouvert(l) ? '' : 'clos'} ${vuLieu(l) ? 'vu' : ''} ${ici ? 'ici' : ''} ${cache ? 'inconnu' : ''}" style="left:${l.x}%;top:${l.y}%" data-a="lieu:${k}${mj ? ':' + sc.act : ''}" title="${esc(l.d)}">${icon(l.ic)}<b>${esc(l.n)}</b></button>` }).join('')}</div>`
+const LEGENDE = [['ici', 'Vous êtes ici'], ['mene', 'Une piste y mène'], ['', 'Pas encore vu'], ['vu', 'Déjà vu'], ['clos', 'Fermé pour l’instant']]
+const legende = (sc, mj) => `<ul class="legende">${LEGENDE.filter(([c]) => c !== 'mene' || sc.reseau).concat(mj ? [['inconnu', 'Les joueurs ne le connaissent pas']] : []).map(([c, t]) => `<li><i class="${c}"></i>${t}</li>`).join('')}</ul>`
+// Chemins en pointillé, du lieu où l'on est vers ceux où mène une piste
+const chemins = sc => { const a = sc.lieux.find(l => l.id === S.ici); if (!a?.vers || a.hors) return ''
+  return `<svg class="chemins" viewBox="0 0 100 64" preserveAspectRatio="none">${a.vers.map(([id]) => sc.lieux.find(l => l.id === id)).filter(l => !l.hors).map((l, i) => { const x = a.x, y = a.y * .64, X = l.x, Y = l.y * .64, s = i % 2 ? 1 : -1; return `<path d="M${x} ${y}Q${(x + X) / 2 + (Y - y) * .18 * s} ${(y + Y) / 2 - (X - x) * .18 * s} ${X} ${Y}"/>` }).join('')}</svg>` }
+const carte = (sc, mj) => `<div class="plan">${PLANS[sc.plan]}${chemins(sc)}${sc.lieux.map((l, k) => { if (l.hors) return ''; const ici = S.ici === l.id, cache = mj && !connu(sc, l), piste = !ici && sc.lieux.find(x => x.id === S.ici)?.vers?.some(v => v[0] === l.id)
+  return `<button class="pin ${ouvert(l) ? '' : 'clos'} ${vuLieu(l) ? 'vu' : ''} ${ici ? 'ici' : piste ? 'mene' : ''} ${cache ? 'inconnu' : ''}" style="left:${l.x}%;top:${l.y}%" data-a="lieu:${k}${mj ? ':' + sc.act : ''}" title="${esc(l.d)}">${ici ? '<em>Vous êtes ici</em>' : ''}${icon(l.ic)}<b>${esc(l.n)}</b></button>` }).join('')}</div>${legende(sc, mj)}`
 
 // Les pistes qui partent d'un lieu
-const pistes = (sc, l) => !l.vers ? '' : `<div class="pistes">${l.vers.map(([id, t]) => { const k = sc.lieux.findIndex(x => x.id === id), x = sc.lieux[k]
+const pistes = (sc, l) => !l.vers ? '' : `<h2 class="rubrique">Partir ailleurs, en suivant une piste</h2><div class="pistes">${l.vers.map(([id, t]) => { const k = sc.lieux.findIndex(x => x.id === id), x = sc.lieux[k]
   return `<button class="piste ${x.fin ? 'grave' : ''} ${ouvert(x) ? '' : 'clos'} ${vuLieu(x) ? 'vu' : ''}" data-a="lieu:${k}"><span>${esc(t)}</span><strong>${esc(x.n)}</strong></button>` }).join('')}</div>`
 
 const VIEW = {
   lieux: sc => { const l = sc.lieux[S.lieu]
-    if (l) return `<div class="large endroit">${head({ t: l.n }, sc.reseau ? heure() : sc.t)}<div class="intro">${l.p.map(t => `<p class="read">${esc(t)}</p>`).join('')}</div>${l.opts ? voies(sc, S.lieu) : ''}${partage()}${S.flash ? `<p class="rate">${esc(S.flash)}</p>` : ''}${pistes(sc, l)}</div>`
+    if (l) return `<div class="large endroit">${head({ t: l.n }, sc.reseau ? heure() : sc.t)}<div class="intro">${l.p.map(t => `<p class="read">${esc(t)}</p>`).join('')}</div>${l.opts ? `${sc.reseau ? '<h2 class="rubrique">Sur place</h2>' : ''}${voies(sc, S.lieu)}` : sc.reseau && !l.ailleurs ? '' : idees(sc)}${partage()}${S.flash ? `<p class="rate">${esc(S.flash)}</p>` : ''}${pistes(sc, l)}</div>`
     const flash = S.flash ? `<p class="rate">${esc(S.flash)}</p>` : ''
-    return carteJoueurs(sc) && !MJ ? `<div class="large parcarte"><div>${head(sc, sc.reseau ? heure() : sc.k)}<div class="intro">${sc.p.map(t => `<p class="read">${esc(t)}</p>`).join('')}</div>${flash}${partage()}</div>${carte(sc)}</div>`
+    return carteJoueurs(sc) && !MJ ? `<div class="large parcarte"><div>${head(sc, sc.reseau ? heure() : sc.k)}<div class="intro">${sc.p.map(t => `<p class="read">${esc(t)}</p>`).join('')}</div><p class="regle">Cliquez un lieu pour y aller.</p>${flash}${partage()}</div><div>${carte(sc)}</div></div>`
       : `<div class="large">${head(sc, sc.reseau ? heure() : sc.k)}<div class="intro">${sc.p.map(t => `<p class="read">${esc(t)}</p>`).join('')}</div><div class="lieux">${sc.lieux.map((l, k) => connu(sc, l) ? tuile(sc, l, k) : '').join('')}</div>${flash}${partage()}</div>` },
   shop: sc => { const d = S.prix[sc.id]
     return `<div class="large">${head(sc)}<div class="intro">${sc.p.map(t => `<p class="read">${esc(t)}</p>`).join('')}</div>
@@ -2582,7 +2667,7 @@ const VIEW = {
     <div class="comptoir">${bourse()}${d == null ? `<p>Qui marchande ?</p>${S.heroes.map((h, i) => btn('deal:' + i, `${esc(nom(h))} <b>+${stat(h, 'P')}</b>`)).join('')}` : `<p>${d < 0 ? `Marché conclu, ${-d} couronnes de moins sur tout.` : 'Vexée, elle augmente ses prix.'}</p>`}</div></div>` },
   title: sc => `<div class="titre"><p class="kick">${esc(sc.p[0])}</p><h1>${words(sc.t)}</h1>${S.reprise ? btn('reprendre', `Reprendre la partie <small>${esc(SCENES[S.reprise].t)}</small>`, 'gros reprise') : ''}<div class="portes">${ACTS.map((a, i) => btn('act:' + i, `<small>${a.n}</small><strong>${a.t}</strong><em>${a.d}</em>`)).join('')}</div></div>`,
   text: sc => `<div class="recit">${head(sc)}${paras(sc.p, S.step)}</div>`,
-  end: sc => S.step >= sc.p.length ? `<div class="large palmares">${head({ t: 'Palmarès de la soirée' }, ACTS[sc.act].n)}<div class="voies">${palmares(sc.act).map(({ h, t, d }) => `<div class="voie">${icon(career(h).ic, 'blason')}<small>${esc(nom(h))}</small><strong>${esc(t)}</strong><p>${esc(d)}</p></div>`).join('')}</div></div>` : `<div class="recit fin">${head(sc)}<div class="paume">${[0, 1, 2].map(i => `<i class="${i < sc.rays ? 'on' : i === sc.rays ? 'off' : ''}" style="--r:${i * 120}deg"></i>`).join('')}<b></b></div>${paras(sc.p, S.step)}</div>`,
+  end: sc => S.step >= steps(sc) - 1 ? `<div class="large palmares">${head({ t: 'Palmarès de la soirée' }, ACTS[sc.act].n)}<div class="voies">${palmares(sc.act).map(({ h, t, d }) => `<div class="voie">${icon(career(h).ic, 'blason')}<small>${esc(nom(h))}</small><strong>${esc(t)}</strong><p>${esc(d)}</p></div>`).join('')}</div></div>` : `<div class="recit fin">${head(sc)}<div class="paume">${[0, 1, 2].map(i => `<i class="${i < sc.rays ? 'on' : i === sc.rays ? 'off' : ''}" style="--r:${i * 120}deg"></i>`).join('')}<b></b></div>${paras(sc.p, S.step)}</div>`,
   heroes: sc => `<div class="large">${head(sc)}<div class="fiches">${S.heroes.map((h, i) => {
     const c = career(h), s = species(h), cell = (f, t, txt) => `<button data-a="lot:${i}:${f}" class="lot ${h.lot[f] ? 'fait' : ''}"><small>${t}</small><span>${h.lot[f] ? txt : 'Lancez un dé'}</span></button>`
     return `<section class="fiche">${icon(c.ic, 'blason')}<input data-n="${i}" value="${esc(h.name)}" placeholder="Nom du héros" maxlength="18" aria-label="Nom du héros ${i + 1}">
@@ -2595,7 +2680,7 @@ const VIEW = {
   chain: sc => { const res = S.res[sc.id] || [], e = elan(sc.id), fini = res.length >= sc.opts.length
     return `<div class="large">${head(sc)}<div class="intro">${sc.p.map(t => `<p class="read">${esc(t)}</p>`).join('')}</div><div class="voies relais">${sc.opts.map((o, k) => { const r = res[k], ici = k === res.length
       return `<div class="voie ${r ? 'faite ' + r.v : ici ? 'ouverte' : 'attend'}"><i class="rang">${k + 1}</i><strong>${esc(o.t)}</strong><small>${STATS[o.s]}, difficulté ${o.d}${ici && res.length && e ? `, <b class="elan ${e < 0 ? 'moins' : ''}">élan ${e > 0 ? '+' : '−'}${Math.abs(e)}</b>` : ''}</small>
-      ${r ? `<p class="issue"><b>${esc(nom(S.heroes[r.hero]))}.</b> ${esc(r.txt)}</p>` : ''}${ici ? `<div class="qui">${S.heroes.map((h, i) => btn('take:' + i, `${esc(nom(h))} <b>+${stat(h, o.s)}</b>`, '', res.some(x => x.hero === i) ? 'disabled' : '')).join('')}</div>` : ''}</div>` }).join('')}</div>${fini ? butin(sc) : MJ ? '' : '<p class="regle">Un rôle chacun. Ce que vous réussissez porte le suivant.</p>'}</div>` },
+      ${r ? `<p class="issue"><b>${esc(nom(S.heroes[r.hero]))}.</b> <span class="conte">${esc(r.txt)}</span><span class="bref">${WORD[r.v]}</span></p>` : ''}${ici ? `${S.pick?.[0] === 'x' ? '' : `<div class="qui">${S.heroes.map((h, i) => btn('take:' + i, `${esc(nom(h))} <b>+${stat(h, o.s)}</b>`, '', res.some(x => x.hero === i) ? 'disabled' : '')).join('')}</div>`}${choixIdee(res.map(x => x.hero)) || btn('idee', 'Autrement…', 'autrement')}` : ''}</div>` }).join('')}</div>${fini ? butin(sc) : MJ ? '' : '<p class="regle">Chacun agit une fois. Ce que vous réussissez porte le suivant.</p>'}</div>` },
   vote: sc => VIEW.choice(sc),
   choice: sc => S.res[scene().id] ? `<div class="recit">${head({ t: sc.opts[S.res[scene().id] - 1].t }, sc.k)}${paras(sc.opts[S.res[scene().id] - 1].r, S.step)}</div>`
     : `<div class="large">${head(sc)}<div class="intro">${sc.p.map(t => `<p class="read">${esc(t)}</p>`).join('')}</div><div class="voies">${sc.opts.map((o, k) => `<div class="voie"><button class="voir" data-a="opt:${k}"><strong>${o.t}</strong><small>${o.d}</small></button></div>`).join('')}</div></div>`,
@@ -2610,7 +2695,7 @@ const VIEW = {
     return `<div class="large ${p.ok ? 'gagne' : ''}">${head(sc)}<div class="intro">${sc.p.map(t => `<p class="read">${esc(t)}</p>`).join('')}</div>${body}
     ${p.ok || sc.kind === 'riddle' || MJ ? '' : regle(sc)}<div class="sous">${p.ok ? `<p class="read victoire">${esc(sc.win)}</p>${butin(sc)}` : `${S.flash ? `<p class="rate">${esc(S.flash)}</p>` : ''}${p.hints ? `<p class="indice">${esc(sc.hints[p.hints - 1])}</p>` : ''}`}</div></div>` },
   fight: sc => { const rep = (l => l?.[(fight().round - 1) % l.length])(REPLIQUES[sc.id]), f = fight(), h = S.heroes[f.who], c = career(h), end = aliveH().every(i => f.acted.includes(i))
-    return `<div class="large combat ${f.done ? 'gagne' : ''}">${head(sc, f.done ? 'Victoire' : `Combat, tour ${f.round}`)}<div class="ennemis">${f.foes.map((x, i) => `<button data-a="foe:${i}" class="ennemi ${x.hp <= 0 ? 'mort' : ''} ${i === f.foe && !f.done ? 'cible' : ''} ${Date.now() - (x.hitAt || 0) < 900 ? 'touche' : ''} ${sc.id === 'boss' && !i ? 'chef' : ''}">${rep?.[0] === i && x.hp > 0 && f.combo?.foe !== i && !MJ ? `<q class="bulle">${esc(rep[1])}</q>` : ''}${f.combo?.foe === i && x.hp > 0 && !f.queue ? `<b class="combo">Enchaînez ! +${f.combo.n * 2}</b>` : ''}${fig(x.ic, x.v, { hitAt: x.hitAt, mort: x.hp <= 0 })}<strong>${x.n}</strong><span class="vie"><i style="width:${x.hp / x.max * 100}%"></i></span><small>${x.hp <= 0 ? 'Vaincu' : `${x.hp} Blessure${x.hp > 1 ? 's' : ''}, défense ${x.def}${x.stun ? ', immobilisé' : ''}`}</small></button>`).join('')}</div>
+    return `<div class="large combat ${f.done ? 'gagne' : ''}">${head(sc, f.done ? 'Victoire' : `Combat, tour ${f.round}`)}<div class="ennemis">${f.foes.map((x, i) => `<button data-a="foe:${i}" class="ennemi ${x.hp <= 0 ? 'mort' : ''} ${i === f.foe && !f.done ? 'cible' : ''} ${Date.now() - (x.hitAt || 0) < 900 ? 'touche' : ''} ${sc.id === 'boss' && !i ? 'chef' : ''}">${rep?.[0] === i && x.hp > 0 && f.combo?.foe !== i && !MJ ? `<q class="bulle">${esc(rep[1])}</q>` : ''}${f.combo?.foe === i && x.hp > 0 && !f.queue ? `<b class="combo">Enchaînez ! +${f.combo.n * 2}</b>` : ''}${Peinture.vignette(x.n) || fig(x.ic, x.v, { hitAt: x.hitAt, mort: x.hp <= 0 })}<strong>${x.n}</strong><span class="vie"><i style="width:${x.hp / x.max * 100}%"></i></span><small>${x.hp <= 0 ? 'Vaincu' : `${x.hp} Blessure${x.hp > 1 ? 's' : ''}, défense ${x.def}${x.stun ? ', immobilisé' : ''}`}</small></button>`).join('')}</div>
     <div class="ordres">${f.done ? `<div><p class="read victoire">${esc(sc.win)}</p>${butin(sc)}</div>` : !aliveH().length ? '<p class="read">Vous êtes tous à terre. Le Destin peut encore vous relever.</p>'
       : end ? btn('foes', 'Les ennemis attaquent', 'gros danger') : `<p>À <b>${esc(nom(h))}</b> de jouer</p>${btn('atk', `Attaquer <small>${c.arme}, ${STATS[c.att]} +${stat(h, c.att)}</small>`, 'gros')}${btn('tal', `${c.tal} <small>${f.tal.includes(f.who) ? 'Déjà utilisé' : c.td}</small>`, 'gros autre', f.tal.includes(f.who) ? 'disabled' : '')}`}</div></div>` },
 }
@@ -2630,9 +2715,9 @@ const rollView = () => { const r = S.roll; if (!r) return ''
   const h = S.heroes[r.hero], n = need(r), old = !r.at || Date.now() - r.at > 1500
   const w = r.res && (r.res.crit ? 'Exploit !' : r.res.fumble ? 'Catastrophe !' : r.kind === 'def' ? (r.res.v === 'ok' ? 'Esquivé' : `Touché : ${coup(h, fight().foes[r.foe]) + (r.res.fumble ? 2 : 0)} Blessures`) : r.kind === 'atk' ? (r.res.v === 'ok' ? 'Touché' : 'Manqué') : WORD[r.res.v])
   const num = r.res && n === 1 && (r.kind === 'dmg' ? `${r.all ? r.res.sum + 1 : degats(r)} dégâts${enchaine(r.foe) && !r.all ? ', enchaînement !' : ''}` : r.field === 'hp' ? `${12 + r.res.sum + stat(h, 'F')} Blessures` : r.field === 'voc' ? vocation(h, r.res.sum) : r.field === 'lien' ? lien(r.hero, r.res.sum) : (r.field === 'sec' ? SECRETS : TRINKETS)[r.res.sum - 1])
-  const o = r.opt != null && r.res && SCENES.find(s => s.id === r.sc).opts[r.opt]
+  const o = r.res && (r.libre || r.idee ? LIBRE : r.opt != null && SCENES.find(s => s.id === r.sc).opts[r.opt])
   const adv = r.foe != null && !r.all && fight().foes[r.foe]
-  return `${adv && !MJ ? fig(adv.ic, adv.v, { ne: r.at ? 1 : r.ne }, `duel ${r.kind}`) : ''}<div class="jet ${adv ? 'face-a-face' : ''} ${r.res ? 'fini ' + r.res.v : ''} ${old ? 'pose' : ''} ${r.dice.length ? '' : 'neuf'}"><p class="kick">${esc(nom(h))}</p><h2>${esc(r.label)}</h2>
+  return `${adv && !MJ ? Peinture.vignette(adv.n, `duel ${r.kind}`) || fig(adv.ic, adv.v, { ne: r.at ? 1 : r.ne }, `duel ${r.kind}`) : ''}<div class="jet ${adv ? 'face-a-face' : ''} ${r.res ? 'fini ' + r.res.v : ''} ${old ? 'pose' : ''} ${r.dice.length ? '' : 'neuf'}"><p class="kick">${esc(nom(h))}</p><h2>${esc(r.label)}</h2>
   ${n === 2 ? `<p class="calcul">2 dés + ${STATS[r.stat]} <b>${stat(h, r.stat)}</b>${r.mod ? ` ${r.mod > 0 ? '+' : '−'} ${Math.abs(r.mod)}` : ''}, il faut <b>${r.diff}</b></p>` : ''}
   <div class="des">${Array.from({ length: n }, (_, i) => r.dice[i] ? `<div class="de v${r.dice[i]}" style="--k:${i}"><div class="cube">${[1, 2, 3, 4, 5, 6].map(pips).join('')}</div></div>` : '<div class="de vide"></div>').join('')}</div>
   ${r.res ? `<div class="verdict">${n === 2 ? `<p class="total">${r.res.total}</p><p class="mot">${w}</p>${o ? `<p class="read">${esc(o[r.res.v])}</p>` : ''}${r.res.crit || r.res.fumble ? `<p class="aparte">${esc((l => l[r.res.mot % l.length])(r.res.crit ? EXPLOITS : BOURDES))}</p>` : ''}` : `<p class="mot">${esc(num)}</p>`}
@@ -2643,17 +2728,17 @@ const rollView = () => { const r = S.roll; if (!r) return ''
     ${r.kind === 'def' && !r.dice.length ? `<div class="equipe">${r.pour != null ? `<p>Pour protéger ${esc(nom(S.heroes[r.pour]))} !</p>` : allies(r).filter(i => !fight().garde.includes(i)).map(i => btn('garde:' + i, `${esc(nom(S.heroes[i]))} s’interpose`)).join('')}</div>` : ''}`}</div>` }
 
 const hud = () => S.heroes.map((h, i) => { const v = hp(h), f = scene().type === 'fight' && fight()
-  return `<div class="heros h${i} ${v ? '' : 'aterre'} ${f && !f.done && f.who === i && !f.queue ? 'actif' : ''} ${f && f.acted.includes(i) ? 'joue' : ''}" ${f ? `data-a="who:${i}"` : ''}>${icon(career(h).ic)}<div><strong>${esc(nom(h))}</strong><span class="vie"><i style="width:${v / maxHp(h) * 100}%"></i></span><small>${v ? `${v} / ${maxHp(h)}` : 'À terre'} <em>${'✦'.repeat(fate(h))}</em></small></div>${h.inv?.length ? `<div class="sac">${h.inv.map((k, n) => ITEMS[k].use ? `<button data-a="use:${i}:${n}" title="${ITEMS[k].n}" aria-label="Utiliser ${ITEMS[k].n}">${icon(ITEMS[k].ic)}</button>` : icon(ITEMS[k].ic)).join('')}</div>` : ''}${!v && fate(h) ? btn('rise:' + i, 'Se relever ✦') : ''}</div>` }).join('')
+  return `<div class="heros h${i} ${v ? '' : 'aterre'} ${f && !f.done && f.who === i && !f.queue ? 'actif' : ''} ${f && f.acted.includes(i) ? 'joue' : ''}" ${f ? `data-a="who:${i}"` : ''}>${icon(career(h).ic)}<div><strong>${esc(nom(h))}</strong><span class="vie"><i style="width:${v / maxHp(h) * 100}%"></i></span><small>${v ? `${v} / ${maxHp(h)}` : 'À terre'} <em>${'✦'.repeat(fate(h))}</em></small></div>${h.inv?.length ? `<div class="sac">${h.inv.map((k, n) => ITEMS[k].use ? `<button data-a="use:${i}:${n}" title="${ITEMS[k].n}" aria-label="Utiliser ${ITEMS[k].n}">${icon(ITEMS[k].ic)}</button>` : ITEMS[k].carte ? `<button data-a="carte" title="Ouvrir la carte (C)" aria-label="Ouvrir la carte">${icon(ITEMS[k].ic)}</button>` : icon(ITEMS[k].ic)).join('')}</div>` : ''}${!v && fate(h) ? btn('rise:' + i, 'Se relever ✦') : ''}</div>` }).join('')
 
 let peinte = ''
 function render() {
   if (MJ) return renderMJ()
   const sc = scene(), changed = lastScene !== S.i
   const vue = (PEINTURES[sc.lieux?.[S.lieu]?.id] && sc.lieux[S.lieu].id) || sc.id
-  if (vue !== peinte) Peinture.go(peinte = vue)
+  if (vue !== peinte) { Peinture.go(peinte = vue); Musique.go(vue) }
   if (changed) { Decor.go(sc.bg, lastScene < 0); Son.mood(sc.bg); if (lastScene >= 0) Son.play('page') }
   if (changed) ne = Date.now()
-  const st = $('#scene'); document.body.dataset.t = S.carte ? 'carte' : sc.type; st.className = `t-${sc.type} ${changed ? 'entre' : ''} ${sc.fig ? 'avecfig' : ''}`; st.innerHTML = S.carte ? `<div class="large grandecarte">${head({ t: plan(sc.act).t }, 'Votre carte')}${carte(plan(sc.act))}</div>` : VIEW[sc.type](sc) + portrait(sc); lastScene = S.i
+  const st = $('#scene'); document.body.classList.toggle('muet', muet()); document.body.dataset.t = S.carte ? 'carte' : sc.type; st.className = `t-${sc.type} ${changed ? 'entre' : ''} ${sc.fig ? 'avecfig' : ''}`; st.innerHTML = S.carte ? `<div class="large grandecarte">${head({ t: 'Votre carte' }, 'Cliquez un lieu pour y aller. C pour ranger la carte')}${carte(plan(sc.act))}</div>` : VIEW[sc.type](sc) + portrait(sc); lastScene = S.i
   $('#jet').innerHTML = rollView(); document.body.classList.toggle('lance', !!S.roll)
   $('#heros').innerHTML = S.i > 2 && !['end'].includes(sc.type) ? hud() : ''
   Decor.dim(sc.type === 'title' ? 0 : sc.type === 'end' ? .35 : S.carte ? 1.3 : sc.bg[0] === 2 ? .35 : sc.type === 'text' ? .75 : 1)
@@ -2666,9 +2751,9 @@ const cas = l => `<dl class="mcas">${l.map(([q, t]) => `<dt>${esc(q)}</dt><dd>${
 // Le texte de l'écran est à sa place dans ce que dit le MJ ; le paragraphe affiché est surligné
 const personnages = l => l.gens?.length ? `<h3>Qui est là</h3>${cas(l.gens)}` : ''
 const oral = sc => { const ici = !LIVRET && sc.type === 'lieux' && sc.lieux[S.lieu]
-  if (ici) return `<h3>À dire</h3><div class="mecran"><small>Lis l’écran</small>${ici.p.map(t => phrase(t)).join('')}</div>${ici.q.map(t => phrase(t)).join('')}${personnages(ici)}${ici.vers ? `<h3>Où mènent les pistes</h3>${cas(ici.vers.map(([id, t]) => { const x = sc.lieux.find(y => y.id === id); return [t, x.fin ? `${x.n}. ${x.d}` : x.n] }))}` : ''}`
+  if (ici) return `<h3>À dire</h3><div class="mecran"><small>Raconte</small>${ici.p.map(t => phrase(t)).join('')}</div>${ici.q.map(t => phrase(t)).join('')}${personnages(ici)}${ici.vers ? `<h3>Où mènent les pistes</h3>${cas(ici.vers.map(([id, t]) => { const x = sc.lieux.find(y => y.id === id); return [t, x.fin ? `${x.n}. ${x.d}` : x.n] }))}` : ''}`
   const d = DIRE[sc.id], pas = ['text', 'end'].includes(sc.type)
-  return `<h3>À dire</h3>${d.avant.map(t => phrase(t)).join('')}${sc.type !== 'title' && sc.p.length ? `<div class="mecran"><small>Lis l’écran</small>${sc.p.map((t, i) => phrase(t, pas && !LIVRET ? (i === S.step ? 'dit' : i > S.step ? 'apres' : '') : '')).join('')}${sc.q ? phrase(sc.q) : ''}</div>` : ''}${d.apres.map(t => phrase(t)).join('')}${d.si ? `<h3>Si…</h3>${cas(d.si)}` : ''}${VERS[sc.id] ? `<h3>Pour enchaîner</h3>${phrase(VERS[sc.id])}` : ''}` }
+  return `<h3>À dire</h3>${d.avant.map(t => phrase(t)).join('')}${sc.type !== 'title' && sc.p.length ? `<div class="mecran"><small>Raconte</small>${sc.p.map((t, i) => phrase(t, pas && !muet() && !LIVRET ? (i === S.step ? 'dit' : i > S.step ? 'apres' : '') : '')).join('')}${sc.q ? phrase(sc.q) : ''}</div>` : ''}${d.apres.map(t => phrase(t)).join('')}${d.si ? `<h3>Si…</h3>${cas(d.si)}` : ''}${VERS[sc.id] ? `<h3>Pour enchaîner</h3>${phrase(VERS[sc.id])}` : ''}` }
 const notes = sc => { const n = sc.notes
   return `<h3>À savoir</h3><p class="mbut">${esc(n.but)}</p>${n.dire ? `<p class="mvoix"><b>Voix.</b> ${esc(n.dire)}</p>` : ''}<ul>${n.faire.map(x => `<li>${esc(x)}</li>`).join('')}</ul>${n.coince ? `<p class="mcoince"><b>Si ça coince.</b> ${esc(n.coince)}</p>` : ''}` }
 // Une destination imprévue : un endroit, quelqu'un, et un problème
@@ -2678,7 +2763,7 @@ let impro = null
 let t0 = Date.now(), vu = '', free = { h: 0, s: 'A', d: 9 }
 const carteMJ = sc => { const h = plan(sc.act); if (!h) return ''; if (impro?.act !== sc.act) impro = { act: sc.act, t: idee(sc.act) }
   const caches = h.lieux.filter(l => l.cache), a = carteJoueurs(h)
-  return `<h3>Ta carte : ${esc(h.t)}</h3><p class="petit">${a ? 'Les joueurs ont aussi la leur (touche C pour l’afficher).' : `Toi seul la vois. Les joueurs l’auront avec : ${esc(ITEMS[h.carte].n)}.`} Un clic les y emmène.</p>${carte(h, 1)}
+  return `<h3>Ta carte : ${esc(h.t)}</h3><p class="petit">${a ? 'Les joueurs ont aussi la leur (touche C pour l’afficher).' : `Toi seul la vois. Les joueurs l’auront avec : ${esc(ITEMS[h.carte].n)}.`} Clique un lieu : ils y sont.</p>${carte(h, 1)}
   <div class="moutils">${a ? btn('carte', S.carte ? 'Ranger la carte des joueurs' : 'Montrer la carte aux joueurs') : btn('offrir', 'Leur donner la carte')}${caches.map(l => btn('su:' + l.id, `${S.res['su' + l.id] ? 'Cacher' : 'Révéler'} : ${esc(l.n)}`)).join('')}</div>
   ${h.reseau ? `<h3>Lancer une fin</h3><p class="petit">${heure()}. ${visites() < 3 ? 'Pour les joueurs, elles s’ouvrent à onze heures, après trois lieux.' : 'Elles sont ouvertes, par les pistes de chaque lieu.'} Ici, c’est toi qui décides.</p><div class="fins">${h.lieux.map((l, k) => l.fin ? btn(`lieu:${k}:${h.act}`, `<b>${esc(l.n)}</b><small>${esc(l.d)}</small>`) : '').join('')}</div>` : ''}
   <h3>Ils vont ailleurs</h3><div class="mecran"><small>Une idée toute prête, si tu sèches</small>${impro.t.split('|').map((t, i) => phrase(t, i ? 'apres' : '')).join('')}</div><div class="moutils">${btn('impro', 'Autre idée')}</div>` }
@@ -2689,7 +2774,7 @@ const rideau = sc => auClavier(sc) && leve !== sc.id
 function renderMJ() {
   const sc = scene(), now = maintenant(), nx = sc.type === 'lieux' ? (S.lieu != null ? sc : null) : sc.retour ? SCENES[idx(sc.retour)] : SCENES[suivante(sc)], ed = document.activeElement?.dataset?.n; if (ed != null && ed !== '') return
   if (rideau(sc)) { $('#mj').innerHTML = `<div class="rideau"><h1>${esc(sc.t)}</h1><p>Le clavier est aux joueurs, tes notes sont cachées.</p>${btn('notes', 'Voir mes notes et la solution', 'fort')}</div>`; return }
-  $('#mj').innerHTML = `<header><div><small>${ACTS[sc.act].n}, scène ${S.i + 1} sur ${SCENES.length}</small><h1>${esc(sc.lieux?.[S.lieu]?.n || sc.t)}</h1></div><div class="mnav">${S.i ? btn('home', 'Accueil') : ''}<time></time><span>${esc(sc.notes.min)}</span>${btn('undo', 'Annuler')}${btn('prev', '←')}${btn('next', S.lieu != null || sc.retour && S.step >= steps(sc) - 1 ? 'Retour à la carte' : nx || S.step < steps(sc) - 1 || sc.type === 'lieux' ? 'Suite →' : 'Fin', 'fort')}</div></header>
+  $('#mj').innerHTML = `<header><div><small>${ACTS[sc.act].n}, scène ${S.i + 1} sur ${SCENES.length}</small><h1>${esc(sc.lieux?.[S.lieu]?.n || sc.t)}</h1></div><div class="mnav">${S.i ? btn('home', 'Accueil') : ''}<time></time><span>${esc(sc.notes.min)}</span>${btn('undo', 'Annuler')}${btn('prev', '←')}${btn('next', S.lieu != null || sc.retour && S.step >= steps(sc) - 1 ? 'Choisir un autre lieu' : nx || S.step < steps(sc) - 1 || sc.type === 'lieux' ? 'Suite →' : 'Fin', 'fort')}</div></header>
   <main><section class="mnotes">${now.length ? `<div class="mnow"><small>Maintenant</small>${now.map(([q, t]) => `<p><b>${esc(q)}</b>${esc(t)}</p>`).join('')}</div>` : ''}${oral(sc)}${sc.type === 'fight' && REPLIQUES[sc.id] ? `<h3>Répliques à jouer</h3>${REPLIQUES[sc.id].map(([i, t], k) => `<p class="mlire ${(fight().round - 1) % REPLIQUES[sc.id].length === k ? 'dit' : ''}"><b>${esc(sc.foes[i].n)}.</b> ${esc(t)}</p>`).join('')}` : ''}${notes(sc)}<h3>À tout moment, si…</h3>${cas(DIRE_PARTOUT)}${nx ? `<p class="mnext">Ensuite : <b>${esc(nx.t)}</b></p>` : ''}</section>
   <section class="mjeu">${S.roll ? rollView() : ['text', 'end', 'title'].includes(sc.type) || (sc.type === 'lieux' && S.lieu == null) ? '' : `<div class="miroir-mj">${VIEW[sc.type](sc)}</div>`}
   ${sc.type === 'puzzle' && !pz(sc.id).ok ? `<div class="moutils">${sc.kind === 'riddle' ? '' : btn('notes', 'Cacher mes notes')}${btn('hint', `Indice (${pz(sc.id).hints}/${sc.hints.length})`)}${btn('solve', 'Résoudre', 'fort')}</div>` : ''}${sc.type === 'fight' && !fight().done ? `<div class="moutils">${btn('win', 'Terminer le combat')}</div>` : ''}
@@ -2717,7 +2802,7 @@ addEventListener('keydown', e => {
   if (e.metaKey || e.ctrlKey || e.altKey || LIVRET) return
   if (!MJ) Son.start()
   const k = e.key, r = S.roll, busy = !r && ((scene().type === 'fight' && !fight().done) || (scene().type === 'puzzle' && !pz(scene().id).ok))
-  const map = { ArrowRight: 'next', PageDown: 'next', ArrowLeft: 'prev', PageUp: 'prev', Backspace: 'back', z: 'undo', Escape: 'cancel', d: 'fate', i: scene().type === 'puzzle' && 'hint', n: 'mj', f: 'full', m: 'son', l: 'lum', s: 'save', o: 'open', c: 'carte' }
+  const map = { ArrowRight: 'next', PageDown: 'next', ArrowLeft: 'prev', PageUp: 'prev', Backspace: 'back', z: 'undo', Escape: 'cancel', d: 'fate', i: scene().type === 'puzzle' && 'hint', n: 'mj', f: 'full', m: 'son', t: 'texte', l: 'lum', s: 'save', o: 'open', c: 'carte' }
   const sc = scene(), p = !r && !S.carte && sc.type === 'puzzle' && sc.kind !== 'riddle' ? pz(sc.id) : null
   if (/^[1-6]$/.test(k) && r) dispatch('die', [k])
   else if (p && !p.ok && sc.vis && p.vis < sc.vis.length) { if (k === ' ' && !e.repeat) dispatch('vis'); else if (MJ && !rideau(sc) && k === 'ArrowRight') dispatch('next') }

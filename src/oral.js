@@ -3,38 +3,37 @@
 // si : [situation, phrase] · suites : pour chaque choix de la scène, la phrase qui suit la réussite, le prix ou l'échec
 const DIRE = {
   titre: {
-    avant: ['Bienvenue. Ce soir, vous allez jouer trois personnes qui ont fait une très grosse bêtise. Elles ne s’en souviennent pas encore.',
-      'La règle est simple. Je décris, vous me dites ce que vous faites. Si c’est risqué, vous lancez deux dés, vous ajoutez votre caractéristique, et on regarde.',
-      'Il n’y a pas de mauvaise idée. Vous jouez ensemble, pas les uns contre les autres. Enfin, normalement.'],
-    apres: ['Tout le monde a un verre et deux dés ? Alors on y va.'],
-    si: [['Quelqu’un n’a jamais joué', 'Imagine un film dont tu écris ton personnage en direct. Tu dis « je fais ça », et je te dis ce qui se passe.'],
-      ['« On peut mourir ? »', 'Très bonne question. Garde-la, on y répond dans dix minutes.']] },
+    avant: ['Ce soir, vous jouez trois personnes qui ont fait une très grosse bêtise. Elles ne s’en souviennent pas encore.',
+      'Côté système, c’est léger : 2d6 plus une caractéristique, contre 7, 9 ou 11. Raté d’un ou deux points, ça passe, mais ça se paie. Et vous avez du Destin pour relancer.',
+      'Ce qui s’affiche à l’écran, ce sont des exemples. La ville est grande, et rien n’est prévu dans un ordre précis.'],
+    apres: ['Servez-vous à boire. Ça commence mal pour vous.'],
+    si: [['« C’est le vrai Warhammer ? »', 'Le monde, oui. Les règles, non : j’ai gardé le fromage et jeté les tableaux.'],
+      ['« On peut mourir ? »', 'Oui. Assez vite, même.']] },
   monde: {
-    avant: ['Je vous plante le décor. C’est court, promis.'],
+    avant: ['An 2522. L’Empire va mal, comme d’habitude.'],
     apres: ['Voilà. C’est sale, c’est dangereux, et la bière est bonne. Vous habitez là.'],
     si: [['« C’est qui, Sigmar ? »', 'Le dieu de l’Empire. Imaginez un barbare tellement doué avec un marteau qu’on a fini par lui construire des églises.'],
       ['« Il y a des elfes, des nains ? »', 'Oui, et vous pouvez en jouer un. C’est l’étape suivante.']] },
   heros: {
-    avant: ['On crée vos personnages. Choisissez d’abord un métier, celui qui vous fait envie. Ensuite un peuple.',
-      'Quatre caractéristiques : Force pour cogner, Adresse pour esquiver et se faufiler, Savoir pour comprendre, Présence pour convaincre.'],
-    apres: ['Maintenant, les dés. D’abord la Vocation : on va voir comment votre belle carrière a vraiment commencé.',
+    avant: ['Un métier, un peuple. Le reste, ce sont les dés qui décident, et ils ne vous aiment pas.'],
+    apres: ['On commence par la Vocation : ce que vous vouliez faire, et ce qui s’est vraiment passé.',
       'Chacun son tour : comment tu t’appelles, et à quoi on te reconnaît dans une taverne ?',
       'Regardez votre Lien. Vous deux, racontez-nous : comment c’est arrivé ?',
-      'Dernière règle, la plus importante. Vous pouvez aider un ami : il gagne 1 à son jet. Mais si ça rate, vous souffrez aussi.'],
+      'On peut aider un autre sur un jet : 1 de plus pour lui. Si ça rate, vous prenez aussi.'],
     si: [['La Vocation fait un 1', 'Ah. Il y a eu une petite erreur administrative. Vos anciens collègues vous saluent.'],
       ['Quelqu’un n’aime pas son nouveau métier', 'C’est l’administration impériale. Tu peux faire une réclamation. Une seule.'],
-      ['Quelqu’un n’a pas de nom', 'Tu as dix secondes. Après, tu t’appelles Bodo.'],
+      ['Quelqu’un n’a pas de nom', 'Alors tu t’appelles Bodo. Désolé, c’est signé.'],
       ['Un secret gêne un joueur', 'Relance le dé, prends-en un autre. Personne n’a rien vu.']] },
   morgue: {
     avant: ['Fermez les yeux deux secondes. Vraiment. Vous êtes morts.'],
-    apres: ['Rouvrez les yeux. Il y a une étiquette attachée à ton orteil. Qu’est-ce qui est écrit dessus ?', 'Et toi ? Et la tienne ?', 'Le jeune homme tremble. Que faites-vous ?'],
+    apres: ['Rouvrez les yeux. Il y a une étiquette attachée à ton orteil. Qu’est-ce qui est écrit dessus ?', 'Le jeune homme tremble. Il regarde vos pieds, puis la porte, puis vos pieds.'],
     si: [['Ils attaquent Anselm', '« Non ! Je suis novice ! Je ne suis même pas payé ! » Il s’est accroupi derrière un seau.'],
       ['Ils veulent partir tout de suite', 'La porte est ouverte. Il neige dehors, et vous êtes en drap. Vos vêtements sont dans le coffre, derrière lui.'],
-      ['« On est des morts-vivants ? »', '« Je… je préfère ne pas remplir ce formulaire », dit le jeune homme.']] },
+      ['« On est des morts-vivants ? »', 'Tu as froid, tu as faim et tu as mal au dos. Un mort-vivant n’a pas mal au dos. « Je n’ai pas de formulaire pour ça », dit le jeune homme.']] },
   anselm: {
-    avant: ['Vous avez trois pistes devant vous. Chacun en prend une. Mettez-vous d’accord.'],
-    apres: ['Qui se charge de quoi ? Et surtout : comment tu t’y prends ?'],
-    si: [['Un joueur propose autre chose', 'Bonne idée. Lance deux dés, on va voir. (Bouton « Jet libre ».)'],
+    avant: ['Une morgue, la nuit. Vous, un novice, et un coffre fermé.'],
+    apres: ['Il ne sait pas s’il doit vous saluer ou vous recoucher. Vous faites quoi ?'],
+    si: [['Un joueur propose autre chose', 'Vas-y. Avec quoi, Force, Adresse, Savoir, Présence ? (Carte « Votre idée ».)'],
       ['Ils sont méchants avec Anselm', '« D’accord. Très bien. Je note : le défunt est désagréable. »'],
       ['Ils demandent où aller', '« Demandez à Greta, au Griffon Borgne. C’est là que tout le monde finit. Enfin, avant de finir ici. »']],
     suites: [
@@ -43,7 +42,7 @@ const DIRE = {
       { ok: 'Une fois par minute. Touchez votre poignet. Vous aussi. Attendez. Attendez encore.', prix: 'Regardez vos mains. Les vôtres aussi, vous deux.', ko: 'Anselm murmure : « Moi non plus, je ne l’avais pas trouvé. »' }] },
   auberge: {
     avant: ['Vous poussez la porte de l’auberge. Trente personnes vous reconnaissent. Vous n’en reconnaissez aucune.'],
-    apres: ['Avant de répondre à Greta : racontez-moi chacun une chose honteuse que votre personnage a faite ici hier soir.', 'Greta attend. Qui lui parle ? Et les deux autres, que font-ils ?'],
+    apres: ['Avant de répondre à Greta : racontez-moi chacun une chose honteuse que votre personnage a faite ici hier soir.', 'Greta attend. Toute la salle aussi.'],
     si: [['Ils veulent se battre avec Greta', 'Elle retrousse une manche. Une seule. Toute la salle recule d’un pas. Tu es sûr de toi ?'],
       ['Ils promettent de payer', '« Vous disiez ça aussi hier. Vous l’avez même chanté. »'],
       ['« Elle s’appelle comment, la chèvre ? »', '« Volkmar. Comme le chef du culte de Sigmar. Et elle a meilleur caractère. »'],
@@ -58,7 +57,7 @@ const DIRE = {
     si: [['Ils partent sur une fausse piste', 'Attendez. Regardez bien vos doigts. À quel moment sont-ils tachés d’encre ?'], ['Un joueur ne dit rien', 'Et toi ? Tu fais une drôle de tête. Tu as vu quoi ?']] },
   kessel: {
     avant: ['Une grande maison, au bout d’une rue vide. Parlez moins fort, on pourrait vous entendre.'],
-    apres: ['Autour de vous : des masques, des bijoux, des momies de chats. Et quelque chose qui bouge, au fond. Qui fait quoi ?'],
+    apres: ['Autour de vous : des masques, des bijoux, des momies de chats. Et quelque chose qui bouge, au fond.'],
     si: [['Ils touchent une vitrine', 'Le verre est glacé. De l’autre côté, un chat momifié a tourné la tête. Il regardait par là, avant ?'],
       ['Ils volent quelque chose', 'C’est dans ta poche. C’est tiède. Tu préfères ne pas y penser.'],
       ['Ils parlent au baron', 'Un filet de sable coule de sa bouche. On dirait qu’il essaie de répondre.']],
@@ -67,17 +66,17 @@ const DIRE = {
       { ok: 'Il a séché de l’intérieur, en une seconde. Il n’a pas eu le temps de poser son verre.', prix: 'Tu secoues la main. Le sable revient.', ko: 'Tu fais quoi du nez ? Je note.' },
       { ok: 'Quatre sceaux, un poème gravé. Mais ce sera pour plus tard : on marche derrière vous.', prix: 'La maison entière a tremblé. Et dans le couloir, quelqu’un a répondu.', ko: 'La porte va très bien, merci pour elle.' }] },
   ville: {
-    avant: ['Voilà, vous êtes libres. Vous avez jusqu’à l’aube, et une seule question : qui vous a tués ?', 'Ici, il n’y a pas de bon ordre. Chaque endroit vous donnera des pistes, et vous suivrez celles qui vous plaisent. La fin dépend de vous.'],
-    apres: ['Alors, on commence par quoi ?'],
+    avant: ['Il est huit heures du soir, il neige, et vous êtes officiellement morts. Personne ne vous attend nulle part.', 'Quelqu’un vous a tués. Ou alors vous avez soif. La nuit est à vous.'],
+    apres: ['Vous allez où ?'],
     si: [['Ils se séparent', 'Très bien, on fait chacun son tour. Toi, tu vas où ?'], ['Ils ne savent pas quoi faire', 'Vous avez une ardoise de taverne, une adresse, et personne ne vous attend pour dîner. Qu’est-ce qui vous intrigue le plus ?'],
       ['Ils veulent aller ailleurs', 'Bien sûr que ça existe. Décris-moi la porte. (Regarde « Ils vont ailleurs », plus bas.)'], ['Ils veulent juste se poser', 'Vous trouvez un banc, sous un porche. La neige tombe. De quoi parlez-vous ?'], ['Il reste une heure de jeu', 'Au bout de la rue, un homme en noir vous salue, puis s’éloigne sans se presser. Vous le suivez ? (Bouton « Lancer une fin », plus bas.)']] },
   squelettes: {
     avant: ['Trois squelettes en armure sortent des vitrines. Ils ont l’air de très mauvaise humeur. Combat !'],
-    apres: ['Chacun joue une fois : tu choisis un ennemi, tu lances deux dés pour toucher, puis un dé pour les dégâts.', 'Une astuce : si vous frappez tous le même, chaque coup fait 2 dégâts de plus que le précédent. Parlez-vous.', 'Quand ce sera leur tour, c’est vous qui lancerez pour esquiver. Moi, je ne lance rien, je regarde.'],
+    apres: ['Deux dés pour toucher, un pour les dégâts. Vous lancez aussi vos esquives : moi, je ne lance rien.', 'Frapper à plusieurs sur le même paie : 2 dégâts de plus à chaque coup d’affilée. Et le décor est à vous.'],
     si: [['Un joueur tente une cascade', 'J’adore. Vas-y, et je te donne 1 de plus. (Bouton +1.)'], ['Ils veulent fuir', 'La porte d’entrée claque toute seule. La maison a l’air de tenir à vous.'],
       ['Ça traîne', 'Une armoire bascule, lentement, et règle le problème. (Bouton « Terminer le combat ».)']] },
   coffre: {
-    avant: ['Retour au coffre. Quatre sceaux à presser, dans le bon ordre. Le clavier est à vous, je vous lis ce qui est gravé.'],
+    avant: ['Un coffre de pierre, quatre sceaux à presser, dans le bon ordre. Le clavier est à vous, je vous lis ce qui est gravé.'],
     apres: ['Quatre phrases, quatre symboles. Mais il y en a six devant vous. Lesquels sont des pièges ?'],
     si: [['Ils bloquent', 'Prenez une phrase à la fois. La première : quel astre voit-on naître chaque matin ?'], ['Ils tapent dessus', 'Le coffre a vu passer des siècles. Tu viens de te faire mal à la main.'],
       ['Vraiment bloqués', 'Tente un jet de Savoir. Peut-être qu’un vieux cours te revient. (Jet libre, difficulté 7.)']] },
@@ -87,7 +86,7 @@ const DIRE = {
     si: [['« Pourquoi on est revenus ? »', 'Le journal n’en parle pas. Le baron non plus n’avait pas l’air de comprendre.'], ['Ils cherchent le sarcophage', 'Il est à la cave, ouvert et vide. Autour, trois verres, et des traces de pieds. Les vôtres.'], ['« C’est qui, V. ? »', 'Personne ne le sait. Mais quelqu’un marche dans le couloir.']] },
   incendie: {
     avant: ['Vous levez la tête. Il est là, dans l’encadrement de la porte. Il a l’air fatigué.'],
-    apres: ['Vous avez trente secondes. Un trouve la sortie, un tient le plafond, un saute le premier. Qui fait quoi ?', 'Celui qui réussit bien aide le suivant. Vite !'],
+    apres: ['Ça brûle, c’est fermé, et le plafond se penche vers vous. Vous faites quoi ?', 'Ce que l’un réussit porte le suivant. Vite !'],
     si: [['Ils attaquent l’homme en noir', 'Ta main traverse sa manche. Il n’y a que du sable. « Je ne suis pas venu en personne. Je ne suis pas idiot. »'], ['Ils veulent sauver des objets', 'Une seule chose. Tu prends quoi ?'], ['Ils lui demandent son nom', '« Nous avons passé une soirée entière ensemble. Je suis un peu vexé. »']],
     suites: [
       { ok: 'Une fenêtre ! Mais le plafond craque. Quelqu’un, vite !', prix: 'La fenêtre est de l’autre côté du feu. Et le plafond craque !', ko: 'Un autre voit la fenêtre, derrière les livres. Et le plafond craque !' },
@@ -95,7 +94,7 @@ const DIRE = {
       { ok: 'Vous êtes un tas, dans la neige. Un tas vivant.', prix: 'Tu as des épines à des endroits dont on ne parlera pas.', ko: 'Tu as creusé un trou à ta forme. Les autres tombent dedans.' }] },
   peniche: {
     avant: ['Le brouillard avale tout. À partir de maintenant, on chuchote. Vous aussi.'],
-    apres: ['L’homme en noir est à vingt pas. Il ne vous a pas vus. Qui fait quoi ?'],
+    apres: ['L’homme en noir est à vingt pas. Il ne vous a pas vus. Pour l’instant.'],
     si: [['Ils appellent l’homme en noir', 'Il lève un doigt, sans se retourner. « Une minute. Je compte. »'], ['Ils parlent aux rameurs', 'Le premier ouvre la bouche. Il en sort un petit poisson.'], ['Ils veulent repartir', 'Vous vous retournez. Le quai est déjà loin.']],
     suites: [
       { ok: 'Vous êtes assis entre deux noyés. Lequel de vous a le fou rire ?', prix: 'Elle flotte. Elle vous suit.', ko: 'Tu es trempé, et le noyé qui t’a repêché te tapote le dos.' },
@@ -103,11 +102,11 @@ const DIRE = {
       { ok: 'Une livraison. Royale. Et trois verres. Ça vous rappelle quelque chose ?', prix: 'Ton écriture. Tu ne te souviens pas d’avoir écrit ça.', ko: 'Tu penches la tête. Non. Ça n’aide pas.' }] },
   equipage: {
     avant: ['Les rames tombent. Les noyés se lèvent, et l’eau leur sort des manches. Combat !'],
-    apres: ['Chacun joue une fois : tu choisis un ennemi, tu lances deux dés pour toucher, puis un dé pour les dégâts.', 'Une astuce : si vous frappez tous le même, chaque coup fait 2 dégâts de plus que le précédent. Parlez-vous.', 'Quand ce sera leur tour, c’est vous qui lancerez pour esquiver. Moi, je ne lance rien, je regarde.'],
+    apres: ['Deux dés pour toucher, un pour les dégâts. Vous lancez aussi vos esquives : moi, je ne lance rien.', 'Frapper à plusieurs sur le même paie : 2 dégâts de plus à chaque coup d’affilée. Et le décor est à vous.'],
     si: [['Ils jettent un ennemi par-dessus bord', 'Il coule. Puis il remonte par l’autre côté. Il a l’habitude. (Accorde quand même le bonus +1.)'], ['Ils veulent sauter à l’eau', 'L’eau est noire, glacée, et elle bouge dans le mauvais sens.'], ['Ça traîne', 'Une vague balaie le pont. Il en manque un. (Bouton « Terminer le combat ».)']] },
   naufrage: {
     avant: ['L’homme en noir vous regarde enfin. Il a l’air fatigué.'],
-    apres: ['Vous coulez. Un bouche le trou, un tient la barre, un lance l’amarre. Qui fait quoi ? Vite !', 'Celui qui réussit bien aide le suivant.'],
+    apres: ['Un trou dans la coque, personne à la barre, et la rive qui s’éloigne. Vous faites quoi ?', 'Ce que l’un réussit porte le suivant. Vite !'],
     si: [['Ils attaquent l’homme en noir', 'Ta main traverse sa manche. Du sable. « Je ne suis pas venu en personne. Je ne suis pas idiot. »'], ['Ils veulent sauver la caisse', 'Elle pèse le poids d’un cheval. Elle coule comme un cheval.'], ['« Je ne sais pas nager »', 'C’est le moment d’apprendre.']],
     suites: [
       { ok: 'Ça tient ! Mais vous tournez sur vous-mêmes. Quelqu’un à la barre !', prix: 'Tu es assis sur le trou. Ne bouge plus. Quelqu’un à la barre !', ko: 'L’eau est aux genoux. Quelqu’un à la barre, vite !' },
@@ -119,7 +118,7 @@ const DIRE = {
     si: [['« Quoi ? Mais pourquoi ? »', 'Bonne question.'], ['« Et la péniche ? »', 'Au fond. Mais la caisse était déjà vide.'], ['Ils veulent continuer', 'Je sais. C’est exactement pour ça que je m’arrête.']] },
   cercueils: {
     avant: ['Allongez-vous, ou fermez les yeux. Le satin est doux. Quelqu’un a mis un petit coussin.', 'Chut. Il arrive.'],
-    apres: ['Il est juste au-dessus de vous. Qui fait quoi, sans bouger les lèvres ?'],
+    apres: ['Il est juste au-dessus de vous. Et vous avez le nez qui gratte.'],
     si: [['Quelqu’un rit', 'Un mort qui rit, ça s’entend. Lance deux dés, Présence, difficulté 8. (Jet libre.)'], ['Ils se lèvent', 'Cinquante personnes crient. Lui, non. Il sort un carnet.'], ['Ils écoutent le discours', '« … et Otto, qui aimait tant les oiseaux. » Personne ici ne s’appelle Otto.']],
     suites: [
       { ok: 'Le prêtre verse une larme. Tu es très beau, en mort.', prix: 'Une dame murmure : « On dirait qu’il pleure. » Oui, madame.', ko: 'L’homme en noir penche la tête. « Tiens », dit-il.' },
@@ -127,12 +126,12 @@ const DIRE = {
       { ok: 'Il ne comprend pas. Retenez ça : il ne comprend pas non plus.', prix: 'Aïe. Interdit de dire aïe.', ko: 'Tu as très envie de chanter avec lui.' }] },
   miroir: {
     avant: ['Il s’accroupit. Vous sentez son haleine. Elle ne sent rien.'],
-    apres: ['Une seule décision pour vous trois. À voix basse.'],
+    apres: ['À voix basse, sans bouger les lèvres : vous faites quoi ?'],
     si: [['Ils ne sont pas d’accord', 'Le miroir descend. Trois, deux, un…'], ['Ils ont une autre idée', 'Très bien. Fais-la. (Choisis la réponse la plus proche, il finira par appeler les porteurs.)']],
     suites: [{ ok: 'Personne n’avait pensé aux chaussettes.' }, { ok: 'Vous tenez une manche vide. Et il rit, quelque part.' }, { ok: 'Le buffet est à vous, du coup.' }] },
   porteurs: {
     avant: ['Les porteurs laissent tomber leurs capuches. Ils sont très maigres. Ils sont même très, très maigres. Combat !'],
-    apres: ['Chacun joue une fois : tu choisis un ennemi, tu lances deux dés pour toucher, puis un dé pour les dégâts.', 'Une astuce : si vous frappez tous le même, chaque coup fait 2 dégâts de plus que le précédent. Parlez-vous.', 'Quand ce sera leur tour, c’est vous qui lancerez pour esquiver. Moi, je ne lance rien, je regarde.'],
+    apres: ['Deux dés pour toucher, un pour les dégâts. Vous lancez aussi vos esquives : moi, je ne lance rien.', 'Frapper à plusieurs sur le même paie : 2 dégâts de plus à chaque coup d’affilée. Et le décor est à vous.'],
     si: [['Ils se battent avec le mobilier', 'Un couvercle de cercueil ? Le tien ? Parfait. Ajoute 1. (Bouton +1.)'], ['Ils veulent fuir', 'Les portes sont coincées par les couronnes de fleurs. Vous étiez très aimés.'], ['Ça traîne', 'Le grand lustre grince. Puis il ne grince plus. (Bouton « Terminer le combat ».)']] },
   fin1c: {
     avant: ['Il fait presque jour. Vous respirez. C’est fini.'],
@@ -140,7 +139,7 @@ const DIRE = {
     si: [['« Quoi ? Mais pourquoi ? »', 'Bonne question.'], ['« On nous enterre pour de vrai ? »', 'Le prêtre a déjà fermé son livre.'], ['Ils veulent continuer', 'Je sais. C’est exactement pour ça que je m’arrête.']] },
   tournee: {
     avant: ['Vous posez vos manteaux. Dehors, il y a un mystère. Ici, il y a de la bière. Levez vos verres.'],
-    apres: ['Une cadence, une chanson, une danse. Qui commence ? Celui qui réussit bien chauffe la salle pour le suivant.', 'Et entre deux : si c’était votre dernière soirée, vous diriez quoi aux deux autres ?'],
+    apres: ['La salle est à vous. Vous la faites chavirer comment ? Ce que l’un réussit chauffe la salle pour le suivant.', 'Et entre deux : si c’était votre dernière soirée, vous diriez quoi aux deux autres ?'],
     si: [['Ils veulent reprendre l’enquête', 'Greta hausse les épaules. « À cette heure-ci ? C’est l’enquête qui va venir à vous. »'], ['Ils invitent Greta à danser', 'Elle accepte. Vous n’avez pas dansé : vous avez été dansé.'], ['Ils chantent pour de vrai', 'Encore ! Un point de Destin pour tout le monde. (Boutons + du Destin.)']],
     suites: [
       { ok: 'Il est très sérieux, pour la main. À qui la chanson ?', prix: 'Ton coude ne plie plus que dans un sens. À qui la chanson ?', ko: 'La bassine était propre, au moins ? À qui la chanson ?' },
@@ -148,7 +147,7 @@ const DIRE = {
       { ok: 'Dernier verre. La salle se vide, doucement.', prix: 'Greta note quelque chose sur l’ardoise. La salle se vide, doucement.', ko: 'Tu regardes le plafond. Il est joli. La salle se vide, doucement.' }] },
   payeur: {
     avant: ['Plus personne. Juste vous, et lui. Il a mis un dessous de verre.'],
-    apres: ['Il vous doit bien ça. Une question chacun, ou un geste. Qui commence ?'],
+    apres: ['Votre assassin, à portée de main, et de bonne humeur. Il attend.'],
     si: [['Ils l’attaquent', 'Ton coup traverse du sable. Sa voix continue, sans se presser : « … et donc, je disais. »'], ['« Pourquoi on est revenus ? »', '« Je n’en sais rien », dit-il. Et pour la première fois, il a l’air vexé.'], ['Ils lui demandent son nom', '« Nous avons passé une soirée entière ensemble. Deux, maintenant. Je suis un peu blessé. »'], ['Ils trinquent avec lui', 'Il trinque. Il regarde chacun dans les yeux. Il est très bien élevé.']],
     suites: [
       { ok: 'Signé quoi ? Il ne répondra pas. Ce n’était pas ta question.', prix: 'Il remet ta chope sur le dessous de verre.', ko: 'Et tu es vraiment triste, maintenant.' },
@@ -164,19 +163,19 @@ const DIRE = {
     si: [['« Quoi ? Mais pourquoi ? »', 'Bonne question.'], ['« On est morts pour de vrai ? »', 'Votre cœur s’est arrêté. Encore.'], ['Ils veulent continuer', 'Je sais. C’est exactement pour ça que je m’arrête.']] },
   reveil: {
     avant: ['Avant de reprendre : qui me raconte la dernière fois ? Et vos théories, elles ont changé ?', 'Bien. Fermez les yeux. Vous connaissez la procédure.'],
-    apres: ['Rouvrez les yeux. Tout le monde vous regarde. Vous êtes en robe. Que faites-vous ?'],
+    apres: ['Rouvrez les yeux. Tout le monde vous regarde. Vous êtes en robe.'],
     si: [['Ils se rendorment', 'Un enfant te pince le bras. « Il est chaud, le saint ! »'], ['« On est où ? »', 'Au soleil, à l’accent et au fromage : en Bretonnie. À trois semaines de route de votre morgue.'], ['Ils regardent leur paume', 'Le soleil est toujours là. Mais il n’a plus que deux rayons.']] },
   chapelle: {
     avant: ['On vous a exposés. Il y a une pancarte. Et des horaires.'],
-    apres: ['Trois pistes : la foule, Anselm, et votre propre cercueil. Qui fait quoi ?'],
+    apres: ['Deux cents fidèles attendent un signe. Anselm aussi, mais pas le même.'],
     si: [['Ils avouent ne pas être des saints', '« Quelle humilité ! » La foule pleure deux fois plus fort.'], ['On leur demande un miracle', 'Un fermier te tend un navet. « Faites-en deux. »'], ['Ils veulent partir', 'La foule s’écarte avec respect. Puis elle vous suit. Partout.']],
     suites: [
       { ok: 'Dis-nous ta bénédiction. Les mots exacts, ils vont les broder.', prix: 'Ils t’ont déjà amené un âne. « Il boite, mon saint. »', ko: 'Trente vaches font la queue. Littéralement.' },
       { ok: 'Un homme en noir, encore. Il vous tue, puis il vous vend. Quel sens du commerce.', prix: '« Trente couronnes. Je les ai données au temple. Presque toutes. »', ko: '« Vous êtes vivants ! Enfin… Vous êtes debout ! »' },
       { ok: '« État neuf. » C’est plutôt flatteur. Et une crypte, juste sous vos pieds.', prix: 'Tu as un doigt qui saigne. Un peu. Très lentement.', ko: 'On entend, de l’extérieur : « IL EST RETOURNÉ SE REPOSER ! »' }] },
   village: {
-    avant: ['Vous êtes libres, et célèbres. Un village, un mystère, et toute la soirée.', 'Question du jour : pourquoi est-ce que plus rien ne meurt, ici ?'],
-    apres: ['Où est-ce que vous voulez aller ?'],
+    avant: ['Vous êtes libres, célèbres, et en robe. Devant la boucherie, une saucisse essaie de s’enfuir.', 'Ici, plus rien ne meurt. Certains trouvent ça pratique.'],
+    apres: ['Vous allez où ?'],
     si: [['Ils se séparent', 'Parfait. Toi, tu vas où ? Les autres, patience, je reviens.'], ['« C’est quoi, la Bretonnie ? »', 'Des chevaliers magnifiques, une fée dans un lac, et des paysans qui paient pour tout ça.'], ['Ils veulent aller ailleurs', 'Bien sûr. Décris-moi l’endroit. (Regarde « Ils vont ailleurs », plus bas.)'],
       ['Ils veulent souffler', 'Il y a un vieux banc, au soleil. Une dame vous apporte du cidre. Qu’est-ce que vous vous dites ?'], ['Ils soupçonnent leur marque', 'Tu la regardes. Elle bat. Une fois par minute.'], ['Il reste 50 minutes', 'Anselm accourt. « Une charrette noire vient d’arriver derrière la chapelle. »']] },
   chevalier: {
@@ -193,23 +192,23 @@ const DIRE = {
     si: [['Ils veulent discuter', '« Discuter ? Je discute depuis TROIS SEMAINES avec mon voisin de tombe ! »'], ['Ils proposent une berceuse', 'Lance deux dés, Présence, difficulté 9. Et chante. Pour de vrai. (Si c’est réussi : « Terminer le combat ».)'], ['Ils s’excusent', '« Ah. Ben ça, c’est la première fois. » Il baisse sa pelle. Un peu.']] },
   dame: {
     avant: ['L’eau du lavoir se lève toute seule. Elle a un visage, et elle a l’air agacée.', 'À partir de maintenant, interdit de parler. Pas un mot, pas un son.'],
-    apres: ['Montrez d’abord le numéro avec vos doigts, puis mimez. C’est parti. Chut.'],
+    apres: ['Le numéro avec les doigts, puis le mime. Chut.'],
     si: [['Quelqu’un parle', 'Une gifle d’eau froide. Tu perds 1 Blessure. (Bouton −.)'], ['Ils n’y arrivent pas', 'Bon. Elle autorise les bruits d’animaux.'], ['« C’est quoi, ces symboles ? »', 'Personne, ici, n’en a jamais vu de pareils. Gardez ça dans un coin.']] },
   crypte: {
-    avant: ['La clé tourne. Un escalier, et un noir complet. Presque complet.', 'Cette énigme est à vous. Venez tous les trois devant le clavier.'],
+    avant: ['La clé tourne. Un escalier, et un noir complet. Presque complet.', 'Le clavier est à vous trois.'],
     apres: ['La lumière doit traverser les trois gemmes, puis toucher la porte. Chacun ses miroirs, alors parlez-vous.'],
     si: [['Ils bloquent', 'Suivez le rayon avec le doigt, depuis la gauche. Où est-ce qu’il se perd ?'], ['Un seul joueur commande', 'Chacun ne touche qu’à ses miroirs. Tu peux demander. Poliment.']] },
   scorpion: {
     avant: ['Le reliquaire se déplie. Une patte. Deux. Huit. Et un dard. Il n’y a pas de scorpions en Bretonnie.'],
-    apres: ['Il attaque deux fois par tour. Battez-vous intelligemment : concentrez vos coups.', 'Chacun peut s’interposer une fois pour prendre un coup à la place d’un ami.'],
+    apres: ['Il attaque deux fois par tour. Et chacun de vous peut s’interposer une fois, pour prendre un coup à la place d’un autre.'],
     si: [['Un joueur veut grimper dessus', 'Tu es fou. Lance deux dés, Adresse, difficulté 9. Si ça passe, ta prochaine attaque touche.'], ['Ils veulent fuir', 'La porte s’est refermée. Il y a du sable sous le seuil.'], ['Ils souffrent trop', 'Il recule, il hésite, et il s’enfonce dans le sol. (Bouton « Terminer le combat ».)']] },
   coeur: {
     avant: ['Plus un bruit. Approchez. Doucement.'],
-    apres: ['Il y a un cœur, et il bat comme le vôtre. Mais personne ne vous dira pourquoi. Pas ce soir.'],
+    apres: ['Il y a un cœur, et il bat exactement comme le soleil dans votre paume. Mais personne ne vous dira pourquoi. Pas ce soir.'],
     si: [['Ils veulent le prendre', 'Tu tends la main. Ta paume te brûle. Et derrière toi, quelqu’un toussote.'], ['Ils attaquent l’homme en noir', 'Ton arme traverse du sable. « Toujours pas », dit-il.'], ['« C’est mon cœur ? »', 'Non. Le tien est bien là. Il bat juste… avec lui.']] },
   poursuite: {
     avant: ['Il s’enfuit avec le cœur. Et avec Anselm. Courez !'],
-    apres: ['Un trouve une monture, un trouve un raccourci, un saute sur la charrette. Qui fait quoi ? Vite !'],
+    apres: ['Elle prend de l’avance, et vous êtes à pied. En robe. Vous faites quoi ?'],
     si: [['Ils veulent tirer sur les chevaux', 'Ils n’ont plus de peau. Je ne suis pas sûr que ça les dérange.'], ['Ils appellent Volkmar', 'Bêêê ! Une forme blanche saute la haie. Elle a amené des amis.'], ['Ils remarquent le silence', 'Derrière vous, la poule sans tête s’est enfin couchée.']],
     suites: [
       { ok: 'Décris-nous ta monture. Et son regard. Qui guide, maintenant ?', prix: 'Il soupire à chaque pas. Qui guide, maintenant ?', ko: 'Les autres ont trouvé un âne. Toi, tu cours. Qui guide, maintenant ?' },
@@ -225,7 +224,7 @@ const DIRE = {
     si: [['Ils veulent récupérer la chèvre', 'Un lancier fait non de la tête. Apparemment, elle est capitaine.'], ['Ils veulent fuir', 'Dix mille squelettes font un pas. Un seul. En même temps.'], ['« Qui a sculpté nos visages ? »', 'La pierre a des milliers d’années. Elle te ressemble. Même le nez.'], ['Ils saluent la foule', 'Au troisième rang, un squelette lève la main. Son voisin la lui rabaisse.']] },
   settra: {
     avant: ['Vous êtes devant Settra, premier Roi des Rois. Il est mort depuis des millénaires, et il n’est toujours pas d’accord.'],
-    apres: ['Il attend. Parlez-lui, pour de vrai : je suis Settra. Qu’est-ce que vous me dites ?'],
+    apres: ['Je suis Settra. Qu’est-ce que vous me dites ?'],
     si: [['Un joueur dit « servir »', '« SETTRA NE SERT PAS. SETTRA RÈGNE. »'], ['Ils utilisent le conseil de Yasmina', 'Il marque un temps. « QUELQU’UN VOUS A BIEN ÉLEVÉS. » (Bouton +1, deux fois, avant le jet.)'],
       ['Ils demandent de l’aide', '« SETTRA N’AIDE PAS. SETTRA AUTORISE. »'], ['Ils plaisantent', 'Silence. Dix mille crânes se tournent vers toi. « … CONTINUEZ. »'], ['« Quelle reine ? »', '« ELLE N’A PLUS DE NOM. C’EST TOUT LE PROBLÈME. »'], ['Ils parlent de la chèvre', '« LA CAPITAINE A TOUTE NOTRE CONFIANCE. »']],
     suites: [
@@ -243,11 +242,11 @@ const DIRE = {
       ['« Tu veux quoi, une fois ton cœur repris ? »', '« Que ce soit à vous de choisir. Moi, on ne m’a jamais demandé. »'], ['« Et si on refuse ? »', '« Alors il fera jour, et vous ne le verrez pas. »']] },
   pyramide: {
     avant: ['Vous y êtes. Parlez doucement. Les murs écoutent, et certains répondent.'],
-    apres: ['Plusieurs passages devant vous. Lequel vous attire ?', 'Ce soir, ne gardez rien pour plus tard : il n’y a pas de plus tard.'],
+    apres: ['Vous allez où ? Et ne gardez rien pour plus tard : il n’y a pas de plus tard.'],
     si: [['Ils montent directement', 'La porte du sommet demande : « QUEL NOM ? » Et vous ne l’avez pas.'], ['Ils appellent Anselm', '« Je vais bien ! » Un temps. « Enfin, non ! Mais ne courez pas, ça glisse ! »'], ['Ils veulent se reposer', 'La salle des esclaves est silencieuse. On vous y laissera tranquilles un moment.'], ['Il reste une heure', 'La pyramide tremble. En haut, Krohl a commencé à réciter.']] },
   echoppe: {
     avant: ['Greta vous fait signe de la suivre. Elle regarde derrière elle, puis pousse un tonneau.'],
-    apres: ['Une seule bourse pour vous trois. Décidez ensemble : de quoi avez-vous vraiment besoin ?', 'L’un de vous peut marchander. Une seule fois. Si ça rate, elle augmente ses prix.'],
+    apres: ['Une seule bourse pour vous trois. Et on peut marchander, une fois. Si ça rate, elle augmente.'],
     si: [['Ils demandent d’où ça vient', '« Le propriétaire ? Mort. Mais pas à cause de l’objet. Pas directement. »'], ['Ils veulent voler', 'Greta ne lève même pas les yeux. « Repose. »'], ['Ils n’en finissent pas', '« Je ferme dans deux minutes. Après, c’est le balai. »']] },
   yasmina: {
     avant: ['Une roulotte, au bord du chemin. Et une odeur de thé à la menthe, qui n’a rien à faire ici.'],
@@ -256,11 +255,11 @@ const DIRE = {
       ['Ils la questionnent sur son ombre', '« Je l’ai vendue. Un bon prix. »'], ['Ils veulent un autre renseignement', '« Une réponse contre un souvenir. Racontez-m’en un vrai, de votre personnage. »'], ['« D’où tu viens ? »', '« Du sud. Vous y passerez. Tout le monde y passe. »']] },
   bazar: {
     avant: ['Elle déroule un tapis. Vous êtes sûrs qu’il était vide. Il ne l’est plus.'],
-    apres: ['Dépensez, mais réfléchissez en équipe : qui prend les coups ? Qui soigne ?', 'On peut marchander une fois. Qui s’y risque ?'],
+    apres: ['Tout est à vendre, sauf la théière. On peut marchander, une fois.'],
     si: [['Ils n’ont plus d’argent', '« Dix couronnes contre un souvenir. Un vrai. » (Bouton +5, deux fois.)'], ['Ils hésitent trop', 'Le vent se lève. Elle commence à rouler le tapis.'], ['Ils demandent si elle est morte', 'Elle regarde sa tasse. « Quelle drôle de question. »']] },
   couloir: {
-    avant: ['Le tunnel respire. À chaque souffle, des lames sortent des murs. Vous ne passerez pas seuls.'],
-    apres: ['Un bloque la pierre, un court jusqu’au levier, un calme les morts. Qui prend quoi ?', 'Toi qui bloques : combien de temps peux-tu tenir ? Et vous deux, ça vous rassure ?'],
+    avant: ['Le tunnel respire. À chaque souffle, des lames sortent des murs. Le levier est tout au bout.'],
+    apres: ['Inspire. Expire. Inspire. Vous passez comment ?'],
     si: [['Idée folle avec un objet', 'Montre-moi. Si ça tient debout, tu as 1 de plus. (Bouton +1.)'], ['Ils sacrifient le poulet', 'Le poulet traverse. Sans une égratignure. Il vous attend de l’autre côté.'], ['Ils paniquent', 'La reine murmure : « Je peux les retenir. Le temps d’un souffle. Allez. »']],
     suites: [
       { ok: 'Tes genoux tremblent, mais ça tient. Cours, toi ! Cours !', prix: 'Ton arme plie. Il reste trois secondes. Cours !', ko: 'Ça te plie en deux. Mais les autres ont vu l’ouverture. Cours !' },
@@ -272,7 +271,7 @@ const DIRE = {
     si: [['Ils veulent toutes les casser', 'Tu peux. Mais chaque mauvaise jarre vous fera mal à tous les trois.'], ['Ils bloquent', 'Essayez une hypothèse : « le nom est chez le Faucon ». Maintenant, comptez combien disent vrai.'], ['Ils interrogent une jarre', '« Je suis une jarre. Que voulez-vous que je vous dise ? »']] },
   pesee: {
     avant: ['Plus de blagues, un instant. Chacun va passer devant cette balance, seul.'],
-    apres: ['Tu as un secret, il est sur ta fiche. Trois possibilités : l’avouer, mentir, ou te taire. Que fais-tu ?', 'S’il avoue : « Dis-le-leur. Avec tes mots. »'],
+    apres: ['Tu as un secret, il est sur ta fiche. La balance le connaît déjà. Que fais-tu ?', 'S’il avoue : « Dis-le-leur. Avec tes mots. »'],
     si: [['Un joueur est mal à l’aise', 'Tu peux te taire. C’est un vrai choix, et personne ne te jugera.'], ['Le secret fait rire tout le monde', 'La balance, elle, ne rit pas. Alors, c’est vrai ?'], ['Un aveu touche un autre joueur', 'Tu viens d’apprendre ça. Tu lui réponds quoi ?']],
     suites: [
       { ok: 'Vous deux, vous venez d’entendre ça. Quelqu’un veut dire quelque chose ?' },
@@ -293,7 +292,7 @@ const DIRE = {
     suites: [{ ok: 'Il comptait là-dessus. C’était son meilleur plan. Vous venez de le vexer.' }, { ok: 'L’un de vous sait. Les deux autres se demandent. On continue ?' }, { ok: 'Regardez-vous bien. Vous allez devoir vous battre ensemble dans cinq minutes.' }] },
   rituel: {
     avant: ['Le sommet. Le ciel est vert. Et Anselm est là, vivant.'],
-    apres: ['C’est maintenant ou jamais. Trois choses à tenter avant que Krohl ne finisse sa phrase. Qui fait quoi ?'],
+    apres: ['Krohl n’a pas fini sa phrase. Vous avez ce temps-là, pas plus. Vous faites quoi ?'],
     si: [['Ils attaquent tout de suite', 'Vous pouvez. Mais chaque chose que vous réussissez ici l’affaiblit pour la suite.'], ['Ils parlent à Krohl', '« Vous croyez que je suis le méchant ? Je suis le seul ici à avoir un projet. »'], ['Ils n’ont pas le nom de la reine', 'Vous l’avez entendu, dans la jarre. Néféret. Il est temps de le crier.']],
     suites: [
       { ok: '« PARDON ! » crie Anselm, par réflexe. Krohl hurle. C’était la bonne main.', prix: 'Anselm court se cacher derrière toi. Krohl ferme son livre.', ko: '« Ça brûle, oui. J’aurais dû vous prévenir. Pardon. »' },
@@ -301,12 +300,12 @@ const DIRE = {
       { ok: 'Elle est là. Avec vous. Elle a entendu son nom.', prix: 'Quelque part dans le feu, quelqu’un se retourne.', ko: 'Le nom se perd. Mais elle, elle l’a entendu.' }] },
   boss: {
     avant: ['Krohl se retourne enfin. Vous avez signé son contrat, bu à ses frais et gâché sa soirée. Combat final !'],
-    apres: ['Dépensez tout : Destin, bombes, talents. Et parlez-vous. Qui attire les coups ? Qui frappe ?'],
+    apres: ['C’est le moment de vider vos poches : Destin, bombes, talents.'],
     si: [['Krohl passe sous la moitié', 'Derrière lui, une ombre à la couronne immense tourne la tête vers vous. Elle ne fait que regarder.'], ['Anselm est libre et quelqu’un va mal', '« J’ai appris ça sur des morts. Normalement, c’est pareil. » Tu récupères 3 Blessures. (Bouton +.)'],
       ['Tout le monde est à terre', 'Silence. Puis une main d’or se pose sur votre épaule. « Debout, ma garde. » Chacun récupère 5 Blessures. (Bouton +, une seule fois.)'], ['Ils veulent négocier', '« Trop tard. Il fallait lire les petites lignes. »'], ['Une action spectaculaire', 'Ça, ça mérite 1 de plus. (Bouton +1.)']] },
   choix: {
     avant: ['Plus un bruit. Le cœur est dans vos mains. Il bat.'],
-    apres: ['Trois possibilités. Aucune n’est la bonne. Vous avez trois minutes, parlez-en.', 'Et ton personnage, il voudrait quoi ?', 'On vote. Fermez les yeux. Qui veut le rendre ? Qui veut le garder ? Qui veut le briser ?'],
+    apres: ['Le rendre, le garder, le briser. Ou autre chose. Parlez-en.', 'Et ton personnage, il voudrait quoi ?', 'On vote. Fermez les yeux. Qui veut le rendre ? Qui veut le garder ? Qui veut le briser ?'],
     si: [['Ils demandent à la reine', '« On m’a toujours dit ce que je devais vouloir. Je ne vous ferai pas ça. »'], ['Ils ne sont pas d’accord', 'Le cœur bat dans une seule paire de mains. Qui le tient ? Alors c’est toi qui décides.'], ['Un joueur veut le garder pour lui', 'Regarde tes amis. Tu le leur dis comment ?']],
     suites: [{ ok: 'Laisse un vrai silence, puis : « Elle est partie. Et vous, vous êtes là. »' }, { ok: 'Laisse un vrai silence, puis : « Lequel de vous le porte ? »' }, { ok: 'Laisse un vrai silence, puis : « C’est fini. Vraiment fini. »' }] },
   epilogue: {
@@ -329,12 +328,13 @@ const RAPPEL = {
 // Valable partout
 const DIRE_PARTOUT = [
   ['Personne ne parle', '{x}, tu regardes autour de toi. Qu’est-ce que tu remarques en premier ?'],
-  ['Tout le monde parle en même temps', 'Stop. Une seconde. On fait le tour : toi d’abord.'],
-  ['Une idée absurde mais drôle', 'D’accord. Lance les dés.'],
-  ['Une idée impossible', 'Ça, non. Mais tu pourrais faire quelque chose de proche. Quoi ?'],
+  ['Ils s’éparpillent', 'D’accord, on coupe en trois scènes. {x}, à toi, les autres arrivent.'],
+  ['Une idée que tu n’avais pas prévue', 'Ça se tente. Avec quelle caractéristique ? (Carte « Votre idée », difficulté 8.)'],
+  ['Une idée délirante', 'Tu peux essayer. Ce sera 11.'],
   ['Une question dont tu ignores la réponse', 'Ton personnage n’en sait rien. Et toi, tu en penses quoi ?'],
-  ['Ils se disputent', 'Vous avez dix secondes. Après, le monde décide à votre place.'],
-  ['Tu es perdu', 'On fait une pause de cinq minutes. Resservez-vous.'],
+  ['Ils débattent trop longtemps', 'Pendant que vous discutez, la porte s’ouvre.'],
+  ['Ils prennent une direction imprévue', 'Très bien. Vous arrivez devant… (Regarde « Ils vont ailleurs », ou pioche un lieu sur ta carte.)'],
+  ['Il te faut une minute', 'Pause. Resservez-vous.'],
 ]
 
 // Phrases pour chaque issue de dés ; {n} : héros qui lance, {e} : ennemi, {x} : chiffre
@@ -366,11 +366,11 @@ const maintenant = () => {
     }
     const v = r.res.v, m = r.res.mot || r.res.sum || 0
     if (r.kind === 'test') {
-      const o = r.opt != null && SCENES.find(s => s.id === r.sc).opts[r.opt]
+      const o = r.opt != null && !r.libre && SCENES.find(s => s.id === r.sc).opts[r.opt]
       if (r.res.crit) dit('Double six', 'Double six ! Tout le monde a vu ça ?'); else if (r.res.fumble) dit('Double un', 'Double un… Je suis désolé. Enfin, pas tant que ça.')
       if (r.deal) dit(WORD[v], { ok: 'Marché conclu. Tout baisse de 5 couronnes.', prix: 'Elle soupire. 2 couronnes de moins, et c’est un cadeau.', ko: 'Mauvaise idée. Elle vient d’augmenter tous ses prix de 2 couronnes.' }[v])
-      else if (!o) dit(WORD[v], au(DIRE_JET.test[v], m))
-      if (o) { dit(`${WORD[v]}, lis`, o[v] || o.ok); if (v === 'ko' && o.dmg) dit(`À ${n}`, `Tu perds ${o.dmg} Blessure${o.dmg > 1 ? 's' : ''}.`); dit('Puis', suite(r.opt, v)) }
+      else if (!o) { dit(WORD[v], au(DIRE_JET.test[v], m)); if (r.idee || r.libre) dit('Pour toi', { ok: 'Donne-leur ce qu’ils cherchaient : une information, un objet, un raccourci, un allié, ou 1 de plus au prochain jet.', prix: 'Donne-leur ce qu’ils cherchaient, et prends quelque chose : du temps, une Blessure, un objet, leur discrétion.', ko: 'Complique la situation. Évite le simple « non » : quelqu’un arrive, quelque chose casse.' }[v]) }
+      if (o) { dit(`${WORD[v]}, raconte`, o[v] || o.ok); if (v === 'ko' && o.dmg) dit(`À ${n}`, `Tu perds ${o.dmg} Blessure${o.dmg > 1 ? 's' : ''}.`); dit('Puis', suite(r.opt, v)) }
       if (v === 'ko' && r.aide?.length) dit('À qui aidait', 'Et vous, qui aidiez : 1 Blessure chacun. C’est beau, l’amitié.')
     }
     if (r.kind === 'atk') dit(r.res.crit ? 'Double six' : r.res.fumble ? 'Double un' : v === 'ok' ? 'Touché' : 'Manqué', au(DIRE_JET.atk[r.res.crit ? 'crit' : r.res.fumble ? 'fumble' : v], m), { e: e.n })
@@ -385,29 +385,29 @@ const maintenant = () => {
   const res = Array.isArray(S.res[sc.id]) ? S.res[sc.id] : [], der = res[res.length - 1]
   if (sc.type === 'lieux' && S.flash) dit('Fermé, lis', S.flash)
   if (sc.type === 'lieux' && S.lieu != null) { const ici = res.filter(x => sc.opts[x.k].l === S.lieu), x = ici[ici.length - 1]
-    if (x) { if (sc.opts[x.k].auto) { dit('Lis', x.txt); dit('Puis', suite(x.k, 'ok')) } dit('Relance', 'Vous restez encore un peu ici, ou vous allez ailleurs ?') }
+    if (x) { if (sc.opts[x.k].auto) { dit('Raconte', x.txt); dit('Puis', suite(x.k, 'ok')) } dit('Relance', 'Vous restez encore un peu ici, ou vous allez ailleurs ?') }
     const l = sc.lieux[S.lieu]; if (l.vers) dit('Les pistes', `${l.vers.map(v => v[1]).join('. ')}. Vous suivez quoi ?`) }
   if (sc.type === 'lieux' && S.lieu == null && Object.keys(S.res).some(k => sc.lieux.some(l => k === 'vu' + l.id || k === 'vu' + l.va))) dit('De retour', 'Vous revoilà dehors. Où allez-vous, maintenant ?')
   if (sc.type === 'approach' && der) {
-    if (sc.opts[der.k].auto) { dit('Lis', der.txt); dit('Puis', suite(der.k, 'ok')) }
+    if (sc.opts[der.k].auto) { dit('Raconte', der.txt); dit('Puis', suite(der.k, 'ok')) }
     const reste = S.heroes.filter((h, i) => !res.some(x => x.hero === i)).map(nom), libre = sc.free || res.length < sc.opts.length
-    if (libre && reste.length) dit('Relance', reste.length > 1 ? `Et pendant ce temps, ${reste.join(' et ')}, que faites-vous ?` : `Et toi, ${reste[0]}, que fais-tu ?`)
+    if (libre && reste.length) dit('Relance', reste.length > 1 ? `Pendant ce temps, ${reste.join(' et ')} ?` : `Et toi, ${reste[0]}, que fais-tu ?`)
     else dit('Tout le monde est passé', VERS[sc.id])
   }
   if (sc.type === 'chain' && der && res.length < sc.opts.length) { const e = elan(sc.id), o = sc.opts[res.length]
-    dit('Relais', `${o.t} : qui s’en charge ? ${e > 0 ? `L’élan est avec toi : ${e} de plus.` : e < 0 ? `Tu pars mal : ${-e} de moins.` : 'Tu pars de zéro, sans élan.'}`) }
+    dit('Relais', `${e > 0 ? `L’élan est avec toi : ${e} de plus.` : e < 0 ? `Tu pars mal : ${-e} de moins.` : 'Tu pars de zéro, sans élan.'}`) }
   if (sc.type === 'fight') { const f = fight(), debout = aliveH(), bas = S.heroes.filter(h => !hp(h))
-    if (f.done) dit('Victoire, lis', sc.win)
+    if (f.done) dit('Victoire, raconte', sc.win)
     else if (!debout.length) dit('Tout le monde est à terre', S.heroes.some(fate) ? 'Tout devient noir. Quelqu’un a encore un point de Destin ? C’est le moment.' : 'Tout devient noir. Puis une chaleur dans votre paume. « Pas encore », dit la reine. (Rends 5 Blessures à chacun, bouton +.)')
     else { bas.forEach(h => dit(`${nom(h)} est à terre`, fate(h) ? 'Tu peux te relever contre un point de Destin. Tu le fais ?' : 'Tu ne peux plus bouger. Les autres, il faut finir vite, ou trouver de quoi soigner.'))
       if (debout.every(i => f.acted.includes(i))) { dit('Tour des ennemis', 'À eux, maintenant. Préparez vos dés.'); const l = REPLIQUES[sc.id], p = l?.[(f.round - 1) % l.length]; if (p && f.foes[p[0]].hp > 0) dit(`Voix : ${f.foes[p[0]].n}`, p[1]) }
       else if (f.acted.length || f.round > 1) dit('Tour des héros', `${nom(S.heroes[f.who])}, à toi. Que fais-tu ?${f.combo ? ` Si tu frappes le même, c’est ${f.combo.n * 2} dégâts de plus.` : ''}`) } }
   if (sc.type === 'puzzle') { const p = pz(sc.id)
-    if (p.ok) dit('Trouvé, lis', sc.win)
+    if (p.ok) dit('Trouvé, raconte', sc.win)
     else if (sc.vis && p.vis < sc.vis.length) dit(`À ${nom(S.heroes[p.vis])}`, p.vu ? 'Retiens bien, sans rien dire. Quand c’est bon, appuie sur Espace pour cacher.' : 'À toi. Les deux autres, fermez les yeux. Appuie sur Espace pour voir.')
-    else { if (sc.kind !== 'riddle' && !S.flash && !p.hints) dit('Le clavier est à eux', sc.sol?.length === 1 ? 'Le clavier est à vous. Un seul appui, alors soyez d’accord.' : 'Le clavier est à vous. Chacun a ses touches, à sa couleur. On ne touche pas à celles des autres.'); if (S.flash) dit('Raté, lis', S.flash); if (p.hints) dit('Indice, lis', sc.hints[p.hints - 1]) } }
+    else { if (sc.kind !== 'riddle' && !S.flash && !p.hints) dit('Le clavier est à eux', sc.sol?.length === 1 ? 'Le clavier est à vous. Un seul appui, alors soyez d’accord.' : 'Le clavier est à vous, chacun ses touches, à sa couleur.'); if (S.flash) dit('Raté, lis', S.flash); if (p.hints) dit('Indice, lis', sc.hints[p.hints - 1]) } }
   if (sc.type === 'shop' && S.pick) dit('Achat', `${ITEMS[S.pick].n}. ${ITEMS[S.pick].d}. Pour qui ?`)
-  if (['vote', 'choice'].includes(sc.type) && S.res[sc.id]) { const o = sc.opts[S.res[sc.id] - 1]; dit('Lis', o.r[S.step]); if (S.step >= o.r.length - 1) dit('Puis', suite(S.res[sc.id] - 1, 'ok')) }
+  if (['vote', 'choice'].includes(sc.type) && S.res[sc.id]) { const o = sc.opts[S.res[sc.id] - 1]; if (muet()) o.r.forEach(t => dit('Raconte', t)); else dit('Raconte', o.r[S.step]); if (S.step >= steps(sc) - 1) dit('Puis', suite(S.res[sc.id] - 1, 'ok')) }
   if ((gagne(sc) || sc.type === 'lieux') && S.butin.length) dit('Butin', `Vous trouvez : ${S.butin.map(k => ITEMS[k].n).join(', ')}. Qui prend quoi ? Mettez-vous d’accord.`)
   return out
 }

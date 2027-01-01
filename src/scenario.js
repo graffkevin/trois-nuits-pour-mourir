@@ -87,8 +87,8 @@ const SCENES = [
   { id: 'titre', act: 0, type: 'title', bg: [0, 0], t: 'Même pas morts !', p: ['Une aventure dans le Monde de Warhammer'],
     notes: { min: 'Avant de commencer', but: 'Installer la table et l’ambiance.', faire: [
       'Baisse la lumière et mets le son : le jeu produit son ambiance tout seul.',
-      'Explique la règle en une phrase : « Vous dites ce que vous faites. Si c’est risqué, vous lancez deux dés, vous ajoutez votre caractéristique, et on regarde. »',
-      'Ton métier de MJ tient en trois verbes : décrire, demander « que faites-vous ? », et dire oui le plus souvent possible.',
+      'Les choix à l’écran sont des exemples. Décris d’abord, laisse-les proposer, et ne montre du doigt que s’ils sèchent.',
+      'Une idée non prévue : carte « Votre idée ». Ils choisissent la caractéristique, et c’est toi qui racontes le résultat.',
       'Pour les sessions 2 et 3, entre par les portes en bas de l’écran titre : les personnages sont conservés.'],
       coince: 'Tu as un trou ? Fais arriver quelqu’un, de préférence en colère.' } },
 
@@ -98,9 +98,9 @@ const SCENES = [
     'La magie existe. Elle rend fou, quand elle ne tue pas avant. Ceux qui la pratiquent sans permis finissent sur un bûcher.',
     'Et sous la terre, les morts dorment. En principe.'],
     notes: { min: '3 min', but: 'Donner juste assez de décor. Ils ne connaissent pas l’univers : c’est parfait, leurs personnages non plus.', faire: [
-      'Lis lentement. Chaque appui sur → fait apparaître un paragraphe.',
+      'À l’écran, les joueurs n’ont que l’image et le titre : c’est toi qui racontes. La touche T affiche le texte si tu préfères.',
       'S’ils posent des questions : l’Empire ressemble à l’Allemagne de la Renaissance, en plus sale et avec des monstres.'],
-      coince: 'Inutile d’en dire plus. Le reste se découvre en jouant.' } },
+      coince: 'Passe vite si vous connaissez déjà l’univers.' } },
 
   { id: 'heros', act: 0, type: 'heroes', bg: [2, 0], k: 'Création des personnages', t: 'Qui étiez-vous, avant de mourir ?', p: [],
     notes: { min: '20 min', but: 'Chaque joueur choisit un peuple et un métier, puis lance cinq fois un dé.', faire: [
@@ -119,7 +119,7 @@ const SCENES = [
     'Vous êtes allongés sur de la pierre, pieds nus. Une étiquette est attachée à votre gros orteil.',
     'À côté, quelqu’un fredonne en aiguisant un outil. Vous vous redressez. Une lanterne se brise. Un jeune homme en robe noire vous fixe, blanc comme un cierge.',
     '« Vous… vous étiez morts. Tous les trois. Depuis ce matin. J’ai vérifié. »'],
-    notes: { min: '5 min', but: 'Le choc d’ouverture. Dis « Vous êtes morts » puis laisse un vrai silence.', dire: 'Le jeune homme est frère Anselm, novice de Morr, dieu des morts. Voix tremblante, très poli, il s’excuse tout le temps.', faire: [
+    notes: { min: '5 min', but: 'Le choc d’ouverture. Dis « Vous êtes morts » puis laisse un vrai silence. Ils étaient vraiment morts ce matin. Ce soir ils sont vraiment vivants : ils respirent, saignent, ont faim et froid. Une seule chose a changé, le soleil dans leur paume.', dire: 'Le jeune homme est frère Anselm, novice de Morr, dieu des morts. Voix tremblante, très poli, il s’excuse tout le temps.', faire: [
       'Demande à chacun ce que dit son étiquette de pied. Laisse-les inventer.',
       'Puis : « Que faites-vous ? » et passe à la suite.',
       'Rends Anselm attachant. Il revient dans les trois histoires, et il faut qu’on tienne à lui.'],
@@ -130,11 +130,11 @@ const SCENES = [
     opts: [
       { t: 'Rassurer Anselm', s: 'P', d: 7, ok: 'Il baisse la cuillère. « On vous a trouvés sur les marches de la maison Kessel. Sans blessure. Et vous sentiez la chèvre. »', prix: 'Il parle, mais il a déjà sonné la cloche d’alarme. Il faut faire vite.', ko: 'Il vous jette de l’eau bénite, puis le seau.', dmg: 1 },
       { t: 'Fouiller vos affaires', s: 'A', d: 7, ok: 'Une ardoise du Griffon Borgne : « 14 pintes, 1 chèvre, à régler ». Et une pièce d’or très ancienne, à l’effigie d’un roi inconnu.', prix: 'Vous trouvez l’ardoise du Griffon Borgne, et une chaussure qui n’est à personne.', ko: 'Le coffre vous tombe sur le pied. À l’intérieur, une ardoise du Griffon Borgne.', dmg: 1 },
-      { t: 'Examiner votre propre corps', s: 'S', d: 9, ok: 'Votre cœur bat une fois par minute. Votre paume porte un soleil doré à trois rayons, tatoué sous la peau.', prix: 'Un soleil doré à trois rayons est gravé dans votre paume. Il est chaud.', ko: 'Vous ne trouvez pas votre pouls. Vous préférez ne pas insister. Un soleil doré brille dans votre paume.' },
+      { t: 'Examiner votre propre corps', s: 'S', d: 9, ok: 'Tout marche. Le cœur, les poumons, même le mal de dos. Mais dans votre paume, un soleil doré à trois rayons, sous la peau. Il bat, tout seul, une fois par minute.', prix: 'Vous êtes en pleine forme. Anselm trouve ça très vexant. Dans votre paume, un soleil doré à trois rayons. Il est chaud.', ko: 'Vous vous pincez. Aïe. Vous êtes donc vivants, et vous avez un bleu. Et un soleil doré à trois rayons dans la paume.' },
     ],
-    notes: { min: '10 min', but: 'Premiers jets. Trois joueurs, trois approches : chacun en prend une.', faire: [
+    notes: { min: '10 min', but: 'Premiers jets. Les trois approches sont des exemples, leurs idées valent autant.', faire: [
       'Clique l’approche, puis le personnage. Le joueur lance ses deux dés, tu tapes les deux chiffres au clavier.',
-      'Si un joueur a une autre idée, dis oui et utilise « Jet libre » dans ton panneau.',
+      'Autre idée ? Carte « Votre idée » : difficulté 8, avec la caractéristique de leur choix.',
       'Quel que soit le résultat, ils ont de quoi partir : l’auberge et la maison Kessel. Un échec coûte quelque chose, il ne bloque jamais.'],
       coince: 'Anselm finit par dire : « Demandez à Greta, au Griffon Borgne. C’est là que tout le monde finit. Enfin, avant de finir ici. »' } },
 
@@ -153,7 +153,7 @@ const SCENES = [
       { id: 'marches', depart: 1, ic: 'oeil', n: 'La maison Kessel', d: 'On vous a trouvés morts sur ses marches.', x: 76, y: 30,
         p: ['Une grande maison noire, au bout d’une rue vide. Sur les marches, dans la neige, vos trois silhouettes. Quelqu’un a posé une bougie à côté.'],
         q: ['Mettez-vous dans vos traces. Ça fait quoi ?', 'Dedans, pas un bruit. Vous êtes sûrs de vouloir entrer maintenant ?'],
-        gens: [['Un voisin, à sa fenêtre', '« Le baron ne sort plus. Il a fait livrer du sable. Du sable ! Et il a commandé à boire pour quatre. »'], ['Un chien', 'Il vous renifle, réfléchit, puis commence à creuser un trou.']],
+        gens: [['Un voisin, à sa fenêtre', '« Le baron ne sort plus. Lundi, on lui a livré une caisse, il y avait du sable partout. Et hier, il a fait monter à boire pour cinq. »'], ['Un chien', 'Il vous renifle, réfléchit, puis commence à creuser un trou.']],
         opts: [
           { t: 'Examiner vos traces', s: 'S', d: 7, ok: 'On vous a déposés là, bien rangés, par ordre de taille. Vous n’êtes pas morts ici. Une seule paire de bottes repart, vers le fleuve.', prix: 'Vous n’êtes pas morts ici : on vous a posés. Le voisin vous a vus vous recoucher dans la neige.', ko: 'La neige est froide. C’est tout ce que vous apprenez.', puis: { ok: 'Par ordre de taille. Qui fait ça ? Quel genre de personne range des cadavres ?', prix: 'Il ferme ses volets. Très vite.', ko: 'Il y a des soirs comme ça.' } },
           { t: 'Regarder par la fenêtre', s: 'A', d: 8, atout: 'kessel', ok: 'Un homme assis, un verre à la main, parfaitement immobile. Derrière lui, une lumière bleue se promène. Si vous entrez, vous saurez où mettre les pieds.', prix: 'Vous voyez le salon, et une lumière bleue. La gouttière vous reste dans la main.', ko: 'La gouttière cède. Vous aussi.', dmg: 1, puis: { ok: 'Retenez bien la disposition : 1 de plus à tous vos jets, à l’intérieur.', prix: 'Ça vous servira à l’intérieur : 1 de plus. Et tu as une gouttière.', ko: 'Le chien recule d’un pas, pour te laisser la place dans le trou.' } }],
@@ -164,12 +164,12 @@ const SCENES = [
         gens: [['Le prêtre', '« Vous connaissiez les défunts ? Il me manque une anecdote gentille. Une seule suffirait. »'], ['Une vieille dame qui pleure', '« Je ne les connaissais pas. Je viens pour le buffet. »']],
         opts: [
           { t: 'Corriger votre éloge', s: 'P', d: 8, fate: 1, ok: 'Le prêtre note tout. L’éloge est magnifique. La salle pleure, vous aussi. Vous gagnez un point de Destin.', prix: 'L’éloge est magnifique, mais il dure deux heures. Vous gagnez un point de Destin et une crampe.', ko: 'Le prêtre vous trouve bien informé. Il recule, un marteau à la main.', puis: { ok: 'Dis-nous la phrase qu’il a gardée pour la fin.', prix: 'Quelqu’un ronfle au premier rang. C’est ta famille.', ko: 'Tu sors à reculons, en chantant un cantique.' } },
-          { t: 'Lire le registre des morts', s: 'S', d: 8, ok: 'Trois noms, les vôtres. Cause du décès : « poison, très cher ». Payé d’avance par un homme en noir.', prix: 'Vos trois noms, et la cause : « poison ». Le prêtre vous a vus lire.', ko: 'Vous lisez la mauvaise page. Une certaine Hilda est morte d’un fromage.', puis: { ok: 'Payé d’avance. Avant votre mort, donc. Ça vous inspire quoi ?', prix: 'Du poison. Mais versé par qui ?', ko: 'Pauvre Hilda. Mais ça ne vous avance pas.' } }],
-        vers: [['cercueils', 'Trois cercueils vides. À votre taille'], ['apothicaire', 'Le prêtre parle de « poison »'], ['logis', 'Votre logeuse pleure au premier rang'], ['marche', 'Suivre la vieille dame et le buffet']] },
+          { t: 'Lire le registre des morts', s: 'S', d: 8, ok: 'Trois noms, les vôtres. Cause du décès : « poison, très cher ». Obsèques payées hier matin, par un homme en noir.', prix: 'Vos trois noms, et la cause : « poison ». Le prêtre vous a vus lire.', ko: 'Vous lisez la mauvaise page. Une certaine Hilda est morte d’un fromage.', puis: { ok: 'Hier matin. Vous êtes morts cette nuit. Ça vous inspire quoi ?', prix: 'Du poison. Mais versé par qui ?', ko: 'Pauvre Hilda. Mais ça ne vous avance pas.' } }],
+        vers: [['cercueils', 'Trois cercueils vides. À votre taille'], ['apothicaire', 'Le prêtre parle de « poison »'], ['logis', 'Une couronne de fleurs, signée « votre logeuse »'], ['marche', 'Le buffet arrive du marché de nuit']] },
       { id: 'marche', ic: 'rat', n: 'Le marché de nuit', d: 'Soupes, lames et rumeurs, sous les lanternes.', x: 42, y: 42,
         p: ['Cent lanternes, mille odeurs. On vend des saucisses, des amulettes, et des saucisses-amulettes.'],
         q: ['Prenez votre temps. Qu’est-ce que chacun de vous a envie de faire, ici ?'],
-        gens: [['Un marchand d’amulettes', '« Celle-ci protège de la mort ! » Il vous regarde mieux. « Vous l’avez déjà achetée ? »'], ['Une enfant', '« Maman, les monsieurs-dames, ils font pas de buée quand ils parlent. »']],
+        gens: [['Un marchand d’amulettes', '« Celle-ci protège de la mort ! » Il vous regarde mieux. « Vous l’avez déjà achetée ? »'], ['Une enfant', '« Maman, c’est les gens de l’affiche. Ceux qui sont morts. »']],
         opts: [
           { t: 'Acheter un plan de la ville', s: 'P', d: 7, it: ['plan'], ok: 'Un cartographe borgne vous cède son seul plan juste. « Les autres, je les ai dessinés de l’œil qui manque. »', prix: 'Vous avez le plan. Le cartographe a votre écharpe.', ko: 'Il vous vend un plan. C’est celui d’une autre ville.', puis: { ok: 'Regardez l’écran : vous voyez enfin toute la ville, même ce qu’on ne montre pas aux visiteurs.', prix: 'Tu as froid, mais tu sais où tu as froid.', ko: 'Elle est très jolie, cette ville. Quelqu’un d’autre vend des plans ? Les quais, peut-être.' } },
           { t: 'Jouer aux dés avec les bateliers', s: 'P', d: 8, or: 15, ok: 'Vous gagnez 15 couronnes et trois ennemis.', prix: 'Vous gagnez 15 couronnes. On vous demande très poliment de ne jamais revenir.', ko: 'Vous perdez vos lacets.', puis: { ok: 'Tu as triché ? Sois honnête, ils ne t’entendent pas.', prix: 'Ils ont souri en le disant. C’était le plus inquiétant.', ko: 'Tu marches un peu moins vite, maintenant.' } },
@@ -183,9 +183,9 @@ const SCENES = [
           { t: 'Faire parler le batelier', s: 'P', d: 8, it: ['plan'], ok: 'Il parle d’une caisse venue du sud, très loin au sud. Et il vous donne son plan de la ville, pour que vous partiez.', prix: 'Il donne son plan de la ville, et garde votre ceinture.', ko: 'Il vous montre la rivière. De très près.', dmg: 1, puis: { ok: 'Du sable, une caisse, le sud. Et cet homme en noir qui paie tout.', prix: 'Tu tiens ton pantalon d’une main. Mais tu as un plan.', ko: 'L’eau est à deux degrés. Pas l’accueil.' } },
           { t: 'Repêcher un tonneau', s: 'F', d: 8, it: ['gnole'], ok: 'De l’eau-de-vie naine. Le fleuve a bon goût, pour une fois.', prix: 'Le tonneau est plein. Un poisson à l’intérieur a l’air très heureux.', ko: 'C’est le tonneau qui vous a repêché.', dmg: 1, puis: { ok: 'Les deux autres, vous l’avez aidé, ou vous avez commenté ?', prix: 'On garde le poisson ?', ko: 'Tu ressors avec une algue en moustache. Ça te va bien.' } }],
         vers: [['peniche', 'Monter sur une péniche noire, sans lanterne'], ['egouts', 'La traînée de sable entre sous terre'], ['marches', 'Des traces de bottes montent vers une grande maison'], ['griffon', 'La passeuse a soif, et elle est bavarde']] },
-      { id: 'logis', depart: 1, ic: 'homme', n: 'Chez vous', d: 'Une chambre, au-dessus d’un tanneur.', x: 14, y: 40,
+      { id: 'logis', depart: 1, ic: 'homme', n: 'Chez vous', d: 'La chambre que vous louez à trois, au-dessus d’un tanneur.', x: 14, y: 40,
         p: ['Votre logeuse ouvre, pousse un cri, puis se reprend. « Morts ou pas, le loyer, c’est le premier du mois. » Derrière elle, quelqu’un a déjà mis vos pantoufles.'],
-        q: ['À quoi ressemble ta chambre ? Quel objet veux-tu absolument récupérer ?'],
+        q: ['Une seule chambre pour trois. Qui dort où ? Et quel objet voulez-vous absolument récupérer ?'],
         gens: [['La logeuse', '« J’ai pleuré. Dix bonnes minutes. Après, j’ai passé l’annonce. »'], ['Le nouveau locataire', '« C’est douillet. Par contre, il y a un poulet. »']],
         opts: [
           { t: 'Récupérer vos économies', s: 'A', d: 7, or: 10, ok: 'Sous la troisième latte, 10 couronnes. Et un mot que vous n’avez pas écrit : « Merci pour hier soir. V. »', prix: '10 couronnes, et un mot signé « V. ». Le locataire garde les pantoufles.', ko: 'Le locataire dort sur la latte. Il a le sommeil léger et le poing lourd.', dmg: 1, puis: { ok: '« V. » Vous connaissez quelqu’un dont le nom commence par V ?', prix: '« V. » Ça ne te dit rien. Les pantoufles, elles, te manquent.', ko: 'Tu t’excuses. Dans ta propre chambre.' } },
@@ -204,8 +204,8 @@ const SCENES = [
         q: ['Qu’est-ce que tu touches, alors que c’est écrit « Ne pas toucher » ?'],
         gens: [['L’apothicaire', '« Satisfait ou remboursé. Personne n’est jamais revenu. » Un temps. « Jusqu’ici. »'], ['Le bocal', 'Il cligne. Une fois pour oui, deux fois pour non. Il s’ennuie beaucoup.']],
         opts: [
-          { t: 'Demander qui a acheté du poison', s: 'P', d: 8, ok: '« Trois doses. Un homme maigre, tout en noir. Il a demandé si ça faisait mal. J’ai trouvé ça délicat. » La livraison : maison Kessel.', prix: '« Un homme en noir, livré maison Kessel. » Il vous facture le renseignement, et le poison, qui n’était pas réglé. Vous refusez.', ko: '« Secret professionnel. » Il montre un squelette dans un coin. « Mon dernier associé était bavard. »', puis: { ok: 'Un assassin qui s’inquiète pour vous. C’est presque gentil.', prix: 'Il veut que vous payiez votre propre poison. Réaction ?', ko: 'Le squelette a l’air d’accord.' } },
-          { t: 'Faire examiner votre sang', s: 'S', d: 8, it: ['gnole'], ok: 'Votre sang est doré, et sec comme du sable. « Vous êtes morts. Mais quelqu’un n’est pas d’accord. » Il vous offre une bouteille, pour se remettre.', prix: 'Du sable doré coule de votre doigt. L’apothicaire boit, puis vous laisse la bouteille.', ko: 'Il pique. Rien ne sort. Il pique encore. Il commence à y prendre goût.', dmg: 1, puis: { ok: 'Quelqu’un n’est pas d’accord. Qui ? Vous n’en savez rien. Moi non plus.', prix: 'Vous avez tous regardé vos mains. C’est normal.', ko: 'Tu reprends ton bras. Poliment, mais fermement.' } }],
+          { t: 'Demander qui a acheté du poison', s: 'P', d: 8, ok: '« Trois doses. Un homme maigre, tout en noir. Il a demandé si ça faisait mal. J’ai trouvé ça délicat. » La livraison : maison Kessel.', prix: '« Un homme en noir, livré maison Kessel. » Il vous facture le renseignement, et une dose de poison, que l’homme en noir a oublié de régler. Vous refusez.', ko: '« Secret professionnel. » Il montre un squelette dans un coin. « Mon dernier associé était bavard. »', puis: { ok: 'Un assassin qui s’inquiète pour vous. C’est presque gentil.', prix: 'Il veut que vous payiez votre propre poison. Réaction ?', ko: 'Le squelette a l’air d’accord.' } },
+          { t: 'Vous faire ausculter', s: 'S', d: 8, it: ['gnole'], ok: 'Il sent votre haleine, et recule. « Mon poison. Une dose entière. Vous étiez morts, c’est garanti. Et là, vous êtes en pleine santé. Ce n’est pas un remède, ça. C’est quelqu’un. » Il vous offre une bouteille, pour se remettre.', prix: '« Vous étiez morts. Et vous ne l’êtes plus. Je ne vends rien qui fasse ça. » Il boit, puis vous laisse la bouteille.', ko: 'Il vous fait une prise de sang. Puis une autre. Il commence à y prendre goût.', dmg: 1, puis: { ok: 'Quelqu’un vous a fait revenir. Qui ? Vous n’en savez rien. Moi non plus.', prix: 'Vous étiez morts. Pour de bon. Dis-moi ce que ça te fait.', ko: 'Tu reprends ton bras. Poliment, mais fermement.' } }],
         vers: [['marches', 'L’adresse de livraison : maison Kessel'], ['quais', 'Le poison est arrivé par bateau'], ['temple', 'Il livre aussi des cierges. Pour ce soir. Pour vous'], ['marche', 'Le bocal regarde fixement vers le marché']] },
       { id: 'guet', ic: 'cuirasse', n: 'La caserne du guet', d: 'Des gardes, des cellules, et votre dossier.', x: 44, y: 85,
         p: ['Au mur, vos trois portraits, très ressemblants. En dessous : « RECHERCHÉS. VOL DE CHÈVRE. » Un sergent lève les yeux de son bouillon.'],
@@ -226,7 +226,11 @@ const SCENES = [
       'Demande où ils vont et clique la piste. Tu peux aussi les envoyer n’importe où depuis ta carte.',
       'Chaque nouveau lieu fait avancer l’heure. À partir de onze heures (trois lieux visités), les quatre fins s’ouvrent. C’est eux qui choisissent laquelle, souvent sans le savoir.',
       'Les fins : entrer chez Kessel (ou par la cave), monter sur la péniche, s’allonger dans les cercueils, rester boire. Les boutons « Lancer une fin », plus bas, marchent à tout moment.',
-      'L’enquête : qui les a tués, et pourquoi ? Presque chaque lieu donne un bout de réponse. Personne ne sait pourquoi ils sont revenus : toi non plus, tu ne sais pas.',
+      'L’enquête : qui les a tués, et pourquoi ? Presque chaque lieu donne un bout de réponse. Personne en ville ne sait pourquoi ils sont revenus.',
+      'LA VÉRITÉ, pour toi seul. Hier, dix heures du soir : l’homme en noir leur paie à boire au Griffon et leur fait signer un contrat. Minuit : ils volent la chèvre et partent en chantant. Deux heures : dans la cave de Kessel, ils sortent quelque chose d’un petit sarcophage, puis il leur sert à boire dans une coupe en or. Quatre heures : ils meurent, il les pose sur les marches. Il empoisonne aussi le baron. Au matin : le guet, puis la morgue. Ce soir : ils se relèvent.',
+      'Ce qu’ils peuvent trouver ce soir, toujours à trois endroits au moins : c’était du poison (temple, apothicaire, journal). Un homme en noir a tout payé (Greta, guet, apothicaire, temple). Tout passe par la maison Kessel (Anselm, quais, apothicaire, guet). Il part en Bretonnie (dans chaque fin).',
+      'Ce qu’ils ne trouveront pas : ce qu’il y avait dans le sarcophage, et qui les a relevés. C’est pour les deux autres soirées. S’ils demandent : « Bonne question. »',
+      'L’homme en noir a fini son travail et prépare son départ. Il passe chez Kessel effacer ses traces, aux quais charger la caisse, au temple vérifier les corps, au Griffon boire un dernier verre. C’est pour ça qu’on peut le croiser à chaque fin.',
       'Ils inventent un lieu ? Dis oui. « Ils vont ailleurs », plus bas, te donne quelqu’un et un problème.',
       'Compte une heure pour la fin, palmarès compris. S’il est tard, choisis la plus proche de là où ils sont.'],
       coince: 'Un homme en noir passe au bout de la rue. Il salue poliment, et tourne au coin. Il allait vers la fin la plus proche.' } },
@@ -287,11 +291,11 @@ const SCENES = [
 
   { id: 'squelettes', butin: { or: 15, it: ['bronze'] }, act: 0, type: 'fight', bg: [2, 1], k: 'Combat', t: 'Les gardes de la vitrine', p: [],
     foes: [
-      { n: 'Porte-lance', ic: 'crane', hp: 7, def: 7, dmg: 2, atk: 1 },
-      { n: 'Archer sans yeux', ic: 'crane', hp: 6, def: 8, dmg: 2, atk: 1 },
-      { n: 'Capitaine de bronze', ic: 'crane', v: 1, hp: 10, def: 8, dmg: 3, atk: 1 },
+      { n: 'Porte-hache', ic: 'crane', hp: 7, def: 7, dmg: 2, atk: 1 },
+      { n: 'Porte-bouclier', ic: 'crane', hp: 6, def: 8, dmg: 2, atk: 1 },
+      { n: 'Gardien à la faux', ic: 'crane', v: 1, hp: 10, def: 8, dmg: 3, atk: 1 },
     ], win: 'Le dernier crâne roule jusqu’à vos pieds, claque des mâchoires, et s’éteint. Le bronze retombe en silence.',
-    notes: { min: '15 min', but: 'Premier combat, il sert de tutoriel.', faire: [
+    notes: { min: '15 min', but: 'Premier combat. Léger, pour prendre le rythme.', faire: [
       'Chaque héros agit une fois : clique un ennemi, puis « Attaquer ». Deux dés pour toucher, un dé pour les dégâts.',
       'Puis c’est le tour des ennemis : le joueur visé lance deux dés pour esquiver. Toi, tu ne lances jamais rien.',
       'Les ennemis râlent dans des bulles, une par tour. Lis-les avec une voix idiote, en restant très sérieux.',
@@ -302,7 +306,7 @@ const SCENES = [
   { id: 'coffre', butin: { or: 20, it: ['gnole'] }, act: 0, type: 'puzzle', kind: 'seq', bg: [2, 1], k: 'Énigme', t: 'Le coffre aux quatre sceaux', p: [
     '« Le roi naît avec l’astre. Il grandit sous l’aile qui voit de haut. Il meurt de la bête sans pattes. Mais celui qui pousse le jour devant lui le ramène. »'],
     cards: [{ ic: 'serpent' }, { ic: 'ankh' }, { ic: 'soleil' }, { ic: 'scarabee' }, { ic: 'oeil' }, { ic: 'faucon' }], sol: [2, 5, 0, 3],
-    win: 'Les quatre sceaux pivotent. Dans le coffre : le journal du baron, trois verres sales, et un creux en forme de cœur.',
+    win: 'Les quatre sceaux pivotent. Dans le coffre : le journal du baron, une coupe en or encore collante, et un creux en forme de cœur.',
     hints: ['Quatre symboles sur six. Une phrase, un symbole.', 'L’aile appartient à un oiseau. L’œil est un piège.', 'Un insecte du désert roule une boule devant lui, comme le soleil.'],
     notes: { min: '10 min', but: 'Énigme de symboles, à résoudre à voix haute.', faire: [
       'Solution : soleil, faucon, serpent, scarabée.',
@@ -313,9 +317,9 @@ const SCENES = [
   { id: 'registre', act: 0, type: 'text', bg: [2, 0], k: 'Le journal du baron', t: 'Trois volontaires', p: [
     '« Lundi. Livré : un sarcophage, d’une taille ridicule. Il est froid. Monsieur V. veut qu’on l’ouvre. J’ai dit non. Il a souri. »',
     '« Mardi. Monsieur V. a trouvé trois volontaires au Griffon Borgne. Il dit qu’ils ne coûteront rien. Après. »',
-    '« Mercredi. C’est fait. Ils ont bu. Ils sont morts. J’ai très soif. Il y a du sable dans mon verre. »',
-    'La dernière ligne tremble. « L’un des trois vient de bouger. »'],
-    notes: { min: '5 min', but: 'Ils savent maintenant qui les a tués, mais pas pourquoi ils sont revenus. Laisse-les sur cette question.', faire: [
+    '« Mercredi. C’est fait. Ils ont bu dans la coupe. Ils sont morts. Monsieur V. part pour la Bretonnie. Il m’a servi un verre, pour fêter ça. Il y a du sable au fond. »',
+    'La dernière ligne tremble. « Lui n’a pas bu. »'],
+    notes: { min: '5 min', but: 'Ils savent maintenant qui les a tués, mais pas pourquoi ils sont revenus. Laisse-les sur cette question. Le baron a été tué par le même homme, le même soir.', faire: [
       'Fais lire le journal par un joueur.',
       'S’ils cherchent le sarcophage : il est au sous-sol, vide. Le creux dans le coffre a la forme d’un cœur.',
       'Monsieur V. est Valdemar Krohl. Ils n’apprendront son nom que plus tard. Ne le donne pas.'],
@@ -327,7 +331,7 @@ const SCENES = [
     opts: [
       { t: 'Trouver une sortie', s: 'S', d: 8, ok: 'La fumée file vers la bibliothèque. Derrière les livres, une fenêtre.', prix: 'Une fenêtre, derrière la bibliothèque. Il faut juste traverser les flammes.', ko: 'Vous ouvrez un placard. Il brûlait aussi.', dmg: 1 },
       { t: 'Tenir le plafond', s: 'F', d: 8, ok: 'Une poutre tombe. Vous l’attrapez au vol. « Passez ! »', prix: 'Vous tenez la poutre. Vos sourcils, non.', ko: 'La poutre vous accompagne jusqu’au sol.', dmg: 3 },
-      { t: 'Sauter le premier', s: 'A', d: 8, ok: 'Vous crevez la vitre et atterrissez dans la neige. Les autres vous atterrissent dessus.', prix: 'Un rosier amortit la chute. Un grand rosier.', ko: 'Deux étages, et pas de neige à cet endroit.', dmg: 2 },
+      { t: 'Sauter le premier', s: 'A', d: 8, ok: 'Vous crevez la vitre et atterrissez dans la neige. Les autres vous atterrissent dessus.', prix: 'Un rosier amortit la chute. Un grand rosier.', ko: 'Vous étiez à l’étage. Vous l’aviez oublié.', dmg: 2 },
     ],
     notes: { min: '8 min', but: 'Une fuite en relais, rapide. Chacun prend un rôle.', dire: 'L’homme en noir est poli, las, agacé. Il ne menace jamais. Il ne donne pas son nom.', faire: [
       'Parle vite, compte à voix haute, ne les laisse pas réfléchir trop longtemps.',
@@ -336,7 +340,7 @@ const SCENES = [
 
   { id: 'fin1', act: 0, type: 'end', suite: 'reveil', issue: 1, bg: [0, 0], k: 'L’aube, fin 1 sur 4', t: 'Vous êtes morts. Encore.', p: [
     'La maison Kessel s’effondre en étincelles. Vous êtes dans la neige, noirs de suie, et vivants.',
-    'Frère Anselm arrive en courant, écarlate, trois paires de chaussures dans les bras. « Vous les aviez… oubliées. »',
+    'Frère Anselm arrive en courant, écarlate, trois étiquettes à la main. « Vous les aviez… oubliées. »',
     'Le soleil se lève. Dans votre paume, l’un des trois rayons s’éteint. Vos genoux plient, tous les trois, en même temps.',
     'La dernière chose que vous entendez, c’est Anselm. « Oh non. Pas encore. »'], rays: 2,
     notes: { min: '5 min', but: 'Couper net, sans rien expliquer.', faire: [
@@ -352,7 +356,7 @@ const SCENES = [
     opts: [
       { t: 'Se glisser à bord', s: 'A', d: 8, ok: 'Trois ombres de plus. Personne ne compte les ombres.', prix: 'Vous êtes à bord. Votre botte, non.', ko: 'Plouf. On vous repêche à la gaffe, sans un mot.', dmg: 1 },
       { t: 'Se faire passer pour l’équipage', s: 'P', d: 8, ok: 'Vous prenez une rame et vous arrêtez de respirer. Vous êtes terriblement convaincants.', prix: 'On vous croit. On vous donne aussi la pire rame.', ko: 'Vous dites bonjour. Les vrais ne disent jamais bonjour.' },
-      { t: 'Lire l’étiquette de la caisse', s: 'S', d: 8, ok: '« Contenu : royal. Fragile. Prochaine livraison : Saint-Mouron, Bretonnie. » Et trois verres sales, dans la paille.', prix: '« Prochaine livraison : Bretonnie. » Le reste est taché. C’est votre écriture.', ko: '« HAUT. BAS. » Quelqu’un a barré les deux.' },
+      { t: 'Lire l’étiquette de la caisse', s: 'S', d: 8, ok: '« Contenu : royal. Fragile. Prochaine livraison : Saint-Mouron, Bretonnie. » Et une coupe en or, encore collante, dans la paille.', prix: '« Prochaine livraison : Bretonnie. » Le reste est taché de bière. La vôtre, sûrement.', ko: '« HAUT. BAS. » Quelqu’un a barré les deux.' },
     ],
     notes: { min: '10 min', but: 'Une scène d’infiltration, lente et froide. Ils approchent enfin l’homme en noir.', dire: 'L’homme en noir est poli, las, agacé. Il ne donne pas son nom.', faire: [
       'Chuchote. Fais craquer le bois. Laisse-les se faire des signes.',
@@ -365,7 +369,7 @@ const SCENES = [
       { n: 'Rameuse noyée', ic: 'goule', hp: 7, def: 7, dmg: 2, atk: 1 },
       { n: 'Le capitaine', ic: 'goule', hp: 10, def: 8, dmg: 3, atk: 1 },
     ], win: 'Le capitaine salue, se couche sur le pont, et redevient ce qu’il était : un noyé, très soulagé.',
-    notes: { min: '15 min', but: 'Premier combat, il sert de tutoriel.', faire: [
+    notes: { min: '15 min', but: 'Premier combat. Léger, pour prendre le rythme.', faire: [
       'Chaque héros agit une fois : clique un ennemi, puis « Attaquer ». Deux dés pour toucher, un dé pour les dégâts.',
       'Puis c’est le tour des ennemis : le joueur visé lance deux dés pour esquiver. Toi, tu ne lances jamais rien.',
       'Le pont est glissant : accorde 1 de plus à qui s’en sert, bouton +1.',
@@ -387,7 +391,7 @@ const SCENES = [
 
   { id: 'fin1b', act: 0, type: 'end', suite: 'reveil', issue: 2, bg: [0, 0], k: 'L’aube, fin 2 sur 4', t: 'Au bord du fleuve', p: [
     'La péniche s’enfonce sans un bruit, comme si elle s’excusait. Vous êtes sur la berge, trempés, et vivants.',
-    'Une barque arrive, en zigzag. Frère Anselm rame très mal. Entre ses pieds, trois paires de chaussures. « Vous les aviez… oubliées. »',
+    'Une barque arrive, en zigzag. Frère Anselm rame très mal. Entre ses dents, trois étiquettes. « Vous les aviez… oubliées. »',
     'Le soleil se lève sur l’eau. Dans votre paume, l’un des trois rayons s’éteint. Vos genoux plient, tous les trois, en même temps.',
     'La dernière chose que vous entendez, c’est Anselm. « Oh non. Pas encore. »'], rays: 2,
     notes: { min: '5 min', but: 'Couper net, sans rien expliquer.', faire: ['Ils demanderont pourquoi. Réponds seulement : « Bonne question. »',
@@ -412,7 +416,7 @@ const SCENES = [
   { id: 'miroir', act: 0, type: 'choice', bg: [2, 0], k: 'Un petit miroir', t: 'Il se penche sur vous', p: [
     'Il sort un petit miroir de poche et l’approche de vos lèvres, un par un. Il attend la buée.'],
     opts: [
-      { t: 'Ne rien faire', d: 'Vous ne respirez presque plus, de toute façon.', fate: 1, r: ['Le miroir reste net. Il le regarde longtemps. Puis il vous regarde, vous.', '« Morts », dit-il. « Et pourtant, vous avez changé de chaussettes. » Il claque des doigts. Chacun gagne un point de Destin, pour son sang-froid.'] },
+      { t: 'Ne rien faire', d: 'Retenir votre souffle. Le plus longtemps possible.', fate: 1, r: ['Vous ne respirez plus. Le miroir reste net. Il compte à voix basse : vingt, trente, quarante. Vous devenez violets. Il vous regarde, vous.', '« Morts », dit-il. « Et pourtant, vous avez changé de chemise. » Il claque des doigts. Chacun gagne un point de Destin, pour son sang-froid.'] },
       { t: 'Lui attraper le poignet', d: 'Tous les trois, en même temps.', r: ['Trois mains se ferment sur sa manche. Dans la salle, quelqu’un s’évanouit sur le buffet.', 'Sa manche se vide. Du sable coule entre vos doigts. Sa voix vient d’ailleurs : « Bien. Alors on va refermer. »'] },
       { t: 'Crier « BOUH »', d: 'C’est votre enterrement, après tout.', r: ['Il ne sursaute pas. Il soupire. Derrière lui, quarante personnes quittent le temple par les fenêtres.', '« Très drôle. » Il range son miroir. « Vous autres. Terminez la cérémonie. »'] },
     ],
@@ -426,7 +430,7 @@ const SCENES = [
       { n: 'Porteur de droite', ic: 'crane', hp: 7, def: 7, dmg: 2, atk: 1 },
       { n: 'Maître de cérémonie', ic: 'crane', v: 1, hp: 10, def: 8, dmg: 3, atk: 1 },
     ], win: 'Le maître de cérémonie tombe en morceaux, dans l’ordre, avec beaucoup de dignité.',
-    notes: { min: '15 min', but: 'Premier combat, il sert de tutoriel.', faire: [
+    notes: { min: '15 min', but: 'Premier combat. Léger, pour prendre le rythme.', faire: [
       'Chaque héros agit une fois : clique un ennemi, puis « Attaquer ». Deux dés pour toucher, un dé pour les dégâts.',
       'Puis c’est le tour des ennemis : le joueur visé lance deux dés pour esquiver. Toi, tu ne lances jamais rien.',
       'Tout sert d’arme : couronnes de fleurs, cierges, couvercle de cercueil.',
@@ -435,7 +439,7 @@ const SCENES = [
 
   { id: 'fin1c', act: 0, type: 'end', suite: 'reveil', issue: 3, bg: [2, 0], k: 'L’aube, fin 3 sur 4', t: 'Ponctuels, pour une fois', p: [
     'Le temple est vide, à part le prêtre. Il n’a pas cessé de lire. « Ils étaient… comment dire… remuants. »',
-    'Frère Anselm arrive en courant, trois paires de chaussures dans les bras. « Vous les aviez… oubliées. »',
+    'Frère Anselm arrive en courant, trois étiquettes à la main. « Vous les aviez… oubliées. »',
     'Le soleil traverse les vitraux. Dans votre paume, l’un des trois rayons s’éteint. Vos genoux plient, tous les trois, en même temps. Vous retombez dans vos cercueils.',
     'La dernière chose que vous entendez, c’est Anselm. « Oh non. Pas encore. » Et le prêtre, soulagé : « Amen. »'], rays: 2,
     notes: { min: '5 min', but: 'Couper net, sans rien expliquer.', faire: ['Ils demanderont pourquoi. Réponds seulement : « Bonne question. »',
@@ -458,7 +462,7 @@ const SCENES = [
 
   { id: 'payeur', act: 0, type: 'approach', bg: [0, 0], k: 'Quatre heures du matin', t: 'L’homme qui paie tout', p: [
     'La salle est vide. Un homme maigre, tout en noir, s’assoit à votre table et pose quatre bières. « Morts ce matin, debout ce soir. Vous êtes épuisants. »',
-    '« Posez vos questions. Une chacun. Après, je suis attendu. »'],
+    '« Posez vos questions. Une chacun. Après, j’ai une voiture pour la Bretonnie. »'],
     opts: [
       { t: 'Demander : pourquoi nous ?', s: 'P', d: 8, ok: '« Parce que vous avez signé sans lire. Vous n’imaginez pas comme c’est devenu rare. »', prix: '« Parce que vous étiez là. » Il a l’air sincère. C’est pire.', ko: '« C’est une question très triste », dit-il, et il passe à la suivante.' },
       { t: 'Goûter son verre', s: 'S', d: 9, ok: 'Amande, et métal. Le goût d’hier soir. Il avait échangé les verres. Vous les échangez encore. Il sourit : « Bien. »', prix: 'Le goût d’hier soir. Vous n’avez bu qu’une gorgée. Il a noté laquelle.', ko: 'C’est de la bière. Juste de la bière. C’est presque décevant.' },
@@ -471,7 +475,7 @@ const SCENES = [
 
   { id: 'fin1d', act: 0, type: 'end', suite: 'reveil', issue: 4, bg: [0, 0], k: 'L’aube, fin 4 sur 4', t: 'La maison offre', p: [
     'Il ne reste que du sable sur sa chaise. Greta empile les tabourets en fredonnant votre chanson.',
-    'La porte s’ouvre. Frère Anselm, essoufflé, trois paires de chaussures dans les bras. « Vous les aviez… oubliées. »',
+    'La porte s’ouvre. Frère Anselm, essoufflé, trois étiquettes à la main. « Vous les aviez… oubliées. »',
     'Le soleil entre par la fenêtre. Dans votre paume, l’un des trois rayons s’éteint. Vos trois têtes se posent sur la table, en même temps.',
     'Greta croit que vous dormez. Elle vous met une couverture. La dernière chose que vous entendez, c’est Anselm. « Oh non. Pas encore. »'], rays: 2,
     notes: { min: '5 min', but: 'Couper net, sans rien expliquer. Celle-ci se lit tout bas.', faire: ['Ils demanderont pourquoi. Réponds seulement : « Bonne question. »',
@@ -548,7 +552,7 @@ const SCENES = [
     '« Quinze duels perdus ce mois-ci », dit la tête. « QUINZE ! Et toujours vivant. C’est d’un ennui. »'],
     opts: [
       { t: 'Compatir', s: 'P', d: 8, fate: 1, ok: '« Enfin quelqu’un qui comprend. » La tête pleure. Le corps lui tend un mouchoir, et rate. Vous gagnez un point de Destin.', prix: 'Il vous raconte les quinze duels. Avec les gestes. Vous gagnez un point de Destin.', ko: 'Vous avez dit « garder la tête froide ». Long silence.' },
-      { t: 'Examiner la coupure', s: 'S', d: 8, ok: 'Pas une goutte de sang, et le même froid que dans votre poitrine. Ce qui le retient vient d’en bas. De la chapelle.', prix: 'Même froid que dans votre poitrine. Vous avez éternué dedans. Il l’a senti.', ko: 'Vous reculez la tête pour mieux voir. Le corps vous gifle.', dmg: 1 },
+      { t: 'Examiner la coupure', s: 'S', d: 8, ok: 'Pas une goutte de sang, et le même froid que dans votre paume. Ce qui le retient vient d’en bas. De la chapelle.', prix: 'Même froid que dans votre paume. Vous avez éternué dedans. Il l’a senti.', ko: 'Vous reculez la tête pour mieux voir. Le corps vous gifle.', dmg: 1 },
       { t: 'Lui offrir un beau duel', s: 'F', d: 9, or: 20, ok: 'Vous gagnez en trois passes. Il rayonne. « MERVEILLEUX ! Seize ! » Il vous lance une bourse de 20 couronnes.', prix: 'Vous gagnez, et 20 couronnes. Il veut recommencer demain. Et après-demain.', ko: 'Il gagne. Il en est encore plus triste que vous.', dmg: 3 },
     ],
     notes: { min: '10 min', but: 'Le personnage le plus drôle de la soirée. La tête parle, le corps fait autre chose.', dire: 'Une voix de grand seigneur, très théâtrale. La tête se plaint, le corps s’excuse par gestes.', faire: [
@@ -934,7 +938,7 @@ const EXPLOITS = [
 const REPLIQUES = {
   equipage: [[2, 'Blub. (Il a l’air de donner un ordre.)'], [0, 'Trente ans que je rame. Je ne sais toujours pas où on va.'], [1, 'J’ai de l’eau dans les oreilles. Depuis mardi.'], [2, 'Pas de passagers sans billet !']],
   porteurs: [[2, 'Un peu de tenue. C’est un enterrement.'], [0, 'À gauche, toujours à gauche. J’ai le dos ruiné.'], [1, 'Moi, je remplace. D’habitude, je suis dans un mur.'], [2, 'La famille est priée de se recoucher !']],
-  squelettes: [[2, 'Quatre mille ans de garde, et c’est tombé sur mon jour de repos.'], [0, 'On devait surveiller des vases. Des VASES.'], [1, 'Je vise mieux d’habitude. J’avais des yeux.'], [2, 'Je le mettrai dans mon rapport !']],
+  squelettes: [[2, 'Quatre mille ans de garde, et c’est tombé sur mon jour de repos.'], [0, 'On devait surveiller des vases. Des VASES.'], [1, 'Ce bouclier a quatre mille ans. Moi aussi. Un seul de nous deux se plaint.'], [2, 'Je le mettrai dans mon rapport !']],
   scorpion: [[1, 'Bzzz. (La nuée a l’air de rire.)'], [0, 'KLAK. (C’est du scorpion. Ce n’est pas un compliment.)'], [0, 'KLAK KLAK. (Il insiste.)']],
   cimetiere: [[0, 'Trois semaines que j’essaie de dormir. TROIS SEMAINES.'], [1, 'Et l’autre, à côté, qui ronfle alors qu’il ne respire pas.'], [2, 'Je les enterre le matin, ils ressortent le soir. J’en ai assez.'], [1, 'De mon vivant, j’étais plus calme. Demandez à mon mari. Là, à gauche.']],
   momies: [[0, 'Pardon. Vraiment. Ce n’est pas personnel.'], [1, 'Le chantier devait durer six mois. SIX MOIS.'], [0, 'Et on n’a jamais été payés.'], [1, 'Attention à la marche. On n’a pas eu le budget.']],

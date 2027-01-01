@@ -254,10 +254,34 @@ const Decor = (() => {
 })()
 
 // Ambiance sonore fabriquée à la volée, aucun fichier audio
+// Musiques facultatives : scène ou lieu → fichier de sons/. Absentes, l'ambiance produite par le jeu reste seule
+const MUSIQUES = {
+  mystere: ['titre', 'monde', 'ville', 'marches', 'quais', 'guet', 'logis', 'apothicaire', 'kessel', 'coffre', 'registre', 'peniche'],
+  taverne: ['heros', 'auberge', 'souvenirs', 'griffon', 'boutique', 'echoppe', 'marche', 'tournee', 'epilogue'],
+  temple: ['morgue', 'anselm', 'temple', 'cercueils', 'miroir', 'reveil', 'chapelle'],
+  egouts: ['egouts', 'payeur', 'crypte', 'couloir'],
+  combat: ['squelettes', 'equipage', 'porteurs', 'cimetiere', 'scorpion', 'momies', 'boss'],
+  fuite: ['incendie', 'naufrage', 'poursuite'],
+  aube: ['fin1', 'fin1b', 'fin1c', 'fin1d', 'fin2', 'fin3', 'coeur'],
+}
+const Musique = (() => {
+  const FORT = .35, pistes = {}
+  let voulu = null, actif = false, muette = false
+  const fondu = setInterval(() => Object.entries(pistes).forEach(([k, a]) => { const but = actif && !muette && k === voulu ? FORT : 0
+    a.volume = Math.max(0, Math.min(1, a.volume + Math.sign(but - a.volume) * Math.min(.012, Math.abs(but - a.volume)))); if (!a.volume && !but && !a.paused) a.pause() }), 50)
+  const jouer = () => { if (!actif || !voulu) return; const a = pistes[voulu] ||= Object.assign(new Audio(`sons/${voulu}.mp3`), { loop: true, volume: 0, onplaying: () => Son.sansBourdon() }); if (!muette && a.paused) a.play().catch(() => {}) }
+  return {
+    go: id => { voulu = Object.keys(MUSIQUES).find(k => MUSIQUES[k].includes(id)) || voulu; jouer() },
+    start: () => { if (!actif) { actif = true; jouer() } },
+    muet: m => { muette = m; jouer() },
+    etat: () => Object.entries(pistes).map(([k, a]) => [k, a.paused, +a.volume.toFixed(2), a.error?.code || 0]), fondu,
+  }
+})()
+
 const Son = (() => {
-  let ac, master, wind, drone, on = true
+  let ac, master, wind, drone, bourdon, on = true
   const start = () => {
-    if (ac) return void ac.resume()
+    Musique.start(); if (ac) return void ac.resume()
     ac = new AudioContext(); master = ac.createGain(); master.gain.value = on ? .5 : 0; master.connect(ac.destination)
     const b = ac.createBuffer(1, ac.sampleRate * 4, ac.sampleRate), d = b.getChannelData(0); let l = 0
     for (let i = 0; i < d.length; i++) { l = (l + .02 * (Math.random() * 2 - 1)) / 1.02; d[i] = l * 3.5 }
@@ -265,7 +289,7 @@ const Son = (() => {
     wind = ac.createBiquadFilter(); wind.type = 'bandpass'; wind.frequency.value = 400; wind.Q.value = .8
     const wg = ac.createGain(); wg.gain.value = .3; s.connect(wind).connect(wg).connect(master); s.start()
     const lfo = ac.createOscillator(), lg = ac.createGain(); lfo.frequency.value = .09; lg.gain.value = 170; lfo.connect(lg).connect(wind.frequency); lfo.start()
-    const dg = ac.createGain(); dg.gain.value = .055; const lp = ac.createBiquadFilter(); lp.frequency.value = 330; lp.connect(dg).connect(master)
+    const dg = ac.createGain(); dg.gain.value = .055; bourdon = dg; const lp = ac.createBiquadFilter(); lp.frequency.value = 330; lp.connect(dg).connect(master)
     drone = [1, 1.005, 1.5, 2.01].map(m => { const o = ac.createOscillator(); o.type = 'sawtooth'; o.frequency.value = 55 * m; o.connect(lp); o.start(); return [o, m] })
   }
   const mood = bg => { if (!ac) return; const f = [[49, 55, 65.4], [55, 65.4, 58.3, 41.2], [46.2, 61.7, 38.9]][bg[0]][bg[1]] || 50
@@ -283,5 +307,5 @@ const Son = (() => {
     page: () => { tone(110, 0, 2.4, .32, 'sine', 55); tone(220, 0, 1.8, .06) },
     tick: () => tone(620, 0, .09, .1, 'triangle'),
   }
-  return { start, mood, play: n => fx[n]?.(), toggle: () => { on = !on; if (master) master.gain.setTargetAtTime(on ? .5 : 0, ac.currentTime, .1); return on } }
+  return { sansBourdon: () => bourdon?.gain.setTargetAtTime(0, ac.currentTime, 1), start, mood, play: n => fx[n]?.(), toggle: () => { on = !on; Musique.muet(!on); if (master) master.gain.setTargetAtTime(on ? .5 : 0, ac.currentTime, .1); return on } }
 })()

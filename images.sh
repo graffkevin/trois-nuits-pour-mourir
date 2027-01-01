@@ -1,6 +1,6 @@
 #!/bin/sh
 # Télécharge les illustrations Warhammer (captures officielles des boutiques Steam, © Games Workshop et leurs éditeurs).
-# Usage privé seulement : elles restent dans images/, hors du dépôt. Sans elles, le jeu affiche ses propres décors.
+# Usage privé seulement : ce dépôt doit rester privé. Sans elles, le jeu affiche ses propres décors.
 cd "$(dirname "$0")" && mkdir -p images
 while read -r nom url; do [ -s "images/$nom.jpg" ] || curl -sSf -o "images/$nom.jpg" "$url" && echo "$nom"; done <<'FIN'
 toits https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/828790/ss_bc33e3f2c066403d0f9d9fdd88d56ca083f00b1c.1920x1080.jpg

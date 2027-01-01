@@ -1,7 +1,7 @@
 # Même pas morts !
 
 Support de jeu de rôle à projeter, pour un MJ et trois joueurs, en trois sessions de deux heures, dans l'univers de Warhammer Fantasy.
-Projet amical non officiel : textes et dessins originaux.
+Projet amical non officiel, pour un usage privé. Textes et décors dessinés originaux ; les illustrations de `images/` appartiennent à Games Workshop et aux éditeurs des jeux : ce dépôt doit rester privé.
 
 **Jouer** : ouvrir `trois-nuits-pour-mourir.html` dans Chrome (fonctionne hors ligne), puis `N` pour les notes du MJ.
 **Livret imprimable du MJ** : ouvrir le même fichier avec `#livret` à la fin de l'adresse.
@@ -12,13 +12,18 @@ Projet amical non officiel : textes et dessins originaux.
 | 1 à 6 | Saisir un dé |
 | N | Fenêtre du MJ |
 | F, M, L | Plein écran, son, décor plus lumineux |
+| T | Afficher ou cacher le texte à raconter sur l'écran |
 | I | Indice d'une énigme |
 | D | Relancer avec un point de Destin |
 | C | Carte des joueurs, s'ils ont trouvé l'objet |
 | S / O | Enregistrer / charger la partie (JSON) |
 | Z | Annuler la dernière action |
 
-**Illustrations** : `./images.sh` télécharge des captures officielles des jeux Warhammer dans `images/` (usage privé, hors du dépôt). Garder ce dossier à côté de la page. Sans lui, le jeu affiche ses propres décors. Pour changer une image, remplacer le fichier du même nom ; la liste par scène est dans `src/peintures.js`.
+**Illustrations** : captures officielles des jeux Warhammer, dans `images/` (`./images.sh` les retélécharge). Sans ce dossier, le jeu affiche ses propres décors. Pour changer une image, remplacer le fichier du même nom ; la liste par scène est dans `src/peintures.js`.
+
+**Jouer sur un autre ordinateur** : cloner le dépôt, ou copier ensemble `trois-nuits-pour-mourir.html`, `images/` et `sons/`. Le fichier HTML seul marche, mais sans illustrations ni musique. La partie en cours est dans le navigateur : `S` l'enregistre dans un fichier, `O` la charge sur l'autre ordinateur.
+
+**L'écran montre, le MJ raconte** : les joueurs ne voient que l'image, le titre, les choix, la carte et les énigmes. Tout ce qui se raconte est dans la fenêtre du MJ. `T` affiche quand même le texte à l'écran.
 
 **Trois histoires** : une enquête à Altdorf, un village de Bretonnie où plus rien ne meurt, puis le désert, où tout se relie. Dans chacune, les joueurs explorent les lieux librement, dans l'ordre qu'ils veulent. À Altdorf, chaque lieu ouvre des pistes vers d'autres (`vers`, dans `src/scenario.js`), l'heure avance à chaque nouveau lieu, et la soirée a quatre fins.
 
