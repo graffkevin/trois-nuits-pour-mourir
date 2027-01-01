@@ -1,6 +1,6 @@
 #!/bin/sh
 # Télécharge les illustrations Warhammer (captures officielles des boutiques Steam, © Games Workshop et leurs éditeurs).
-# Deux images sont des rendus maison, gardés dans le dépôt : morgue, morgue-vide.
+# Images maison, gardées dans le dépôt : morgue, morgue-vide, temple, taverne-pleine (les deux dernières reprennent des morceaux des captures).
 # Usage privé seulement : ce dépôt doit rester privé. Sans elles, le jeu affiche ses propres décors.
 cd "$(dirname "$0")" && mkdir -p images
 while read -r nom url; do [ -s "images/$nom.jpg" ] || curl -sSf -o "images/$nom.jpg" "$url" && echo "$nom"; done <<'FIN'
