@@ -230,3 +230,7 @@ body:not(.peint) .avecfig .voie.idee{max-width:none}
 /* Menu des commandes, replié par défaut */
 #aide{display:block;z-index:30}#aide summary{list-style:none;cursor:pointer;width:max-content;margin-left:auto;font-size:1.6rem;padding:.4rem 1.3rem;background:rgba(12,9,16,.9);border:1px solid var(--ligne);border-radius:.4rem}#aide summary::-webkit-details-marker{display:none}#aide summary::before{content:'☰  '}#aide[open]{opacity:1}#aide[open] summary{border-color:var(--or);color:var(--or)}#aide[open] summary::before{content:'✕  '}
 #aide nav{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;width:36rem;margin-top:.6rem;padding:1rem;background:rgba(12,9,16,.95);border:1px solid var(--ligne);border-radius:.5rem;animation:monte .2s both}#aide nav button{font-size:1.6rem;padding:.6rem 1rem;text-align:left}
+
+/* Ce qui se lit à voix haute : encadré, en grand. Le reste est pour le MJ */
+.mj .alire{border:1px solid var(--or);border-radius:8px;background:#221a10;padding:12px 18px 16px;margin-bottom:16px}.mj .alire h3{margin-top:0}.mj .alire .mlire{font-size:20px;line-height:1.45;margin-top:11px}
+.indic{font-style:italic;color:var(--or);font-size:16px;margin-top:10px}.mj .rideau .alire{max-width:720px;margin:18px auto;text-align:left;overflow:auto}.livret .alire{border-left:2px solid #7d1712;padding-left:14px}.livret .indic{color:#7d1712}

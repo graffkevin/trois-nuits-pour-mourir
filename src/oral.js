@@ -114,7 +114,7 @@ const DIRE = {
       { ok: 'Vous remontez la corde, un par un. Derrière vous, plus de péniche.', prix: 'Ça tire. Ça brûle. Mais vous sortez.', ko: 'Un tonneau passe. Vous vous accrochez à trois. Il est très patient.' }] },
   fin1b: {
     avant: ['Il fait presque jour. Vous claquez des dents. C’est fini.'],
-    apres: ['Laisse un vrai silence, puis : « On s’arrête là. »', 'Et maintenant, la remise des prix.', 'Il y avait quatre fins. Vous avez trouvé celle du fleuve. Alors, pourquoi êtes-vous revenus, à votre avis ?'],
+    apres: ['(Laisse un vrai silence.)', 'On s’arrête là.', 'Et maintenant, la remise des prix.', 'Il y avait quatre fins. Vous avez trouvé celle du fleuve. Alors, pourquoi êtes-vous revenus, à votre avis ?'],
     si: [['« Quoi ? Mais pourquoi ? »', 'Bonne question.'], ['« Et la péniche ? »', 'Au fond. Mais la caisse était déjà vide.'], ['Ils veulent continuer', 'Je sais. C’est exactement pour ça que je m’arrête.']] },
   cercueils: {
     avant: ['Allongez-vous, ou fermez les yeux. Le satin est doux. Quelqu’un a mis un petit coussin.', 'Chut. Il arrive.'],
@@ -135,7 +135,7 @@ const DIRE = {
     si: [['Ils se battent avec le mobilier', 'Un couvercle de cercueil ? Le tien ? Parfait. Ajoute 1. (Bouton +1.)'], ['Ils veulent fuir', 'Les portes sont coincées par les couronnes de fleurs. Vous étiez très aimés.'], ['Ça traîne', 'Le grand lustre grince. Puis il ne grince plus. (Bouton « Terminer le combat ».)']] },
   fin1c: {
     avant: ['Il fait presque jour. Vous respirez. C’est fini.'],
-    apres: ['Laisse un vrai silence, puis : « On s’arrête là. »', 'Et maintenant, la remise des prix.', 'Il y avait quatre fins. Vous avez trouvé celle des obsèques. Alors, pourquoi êtes-vous revenus, à votre avis ?'],
+    apres: ['(Laisse un vrai silence.)', 'On s’arrête là.', 'Et maintenant, la remise des prix.', 'Il y avait quatre fins. Vous avez trouvé celle des obsèques. Alors, pourquoi êtes-vous revenus, à votre avis ?'],
     si: [['« Quoi ? Mais pourquoi ? »', 'Bonne question.'], ['« On nous enterre pour de vrai ? »', 'Le prêtre a déjà fermé son livre.'], ['Ils veulent continuer', 'Je sais. C’est exactement pour ça que je m’arrête.']] },
   tournee: {
     avant: ['Vous posez vos manteaux. Dehors, il y a un mystère. Ici, il y a de la bière. Levez vos verres.'],
@@ -155,11 +155,11 @@ const DIRE = {
       { ok: 'État neuf. Vous le prenez comment ?', prix: 'Une pièce de cuivre. Il pense que tu l’as méritée.', ko: 'Ta main ressort. Il y a du sable jusqu’au coude.' }] },
   fin1d: {
     avant: ['Il fait presque jour. Le feu est presque éteint. Vous êtes bien.'],
-    apres: ['Laisse un vrai silence, puis, tout bas : « On s’arrête là. »', 'Et maintenant, la remise des prix.', 'Il y avait quatre fins. Vous avez trouvé celle de la taverne. Alors, pourquoi êtes-vous revenus, à votre avis ?'],
+    apres: ['(Laisse un vrai silence. Puis, tout bas.)', 'On s’arrête là.', 'Et maintenant, la remise des prix.', 'Il y avait quatre fins. Vous avez trouvé celle de la taverne. Alors, pourquoi êtes-vous revenus, à votre avis ?'],
     si: [['« Quoi ? Mais pourquoi ? »', 'Bonne question.'], ['« C’était la bière ? »', 'Non. Greta serait très vexée.'], ['Ils veulent continuer', 'Je sais. C’est exactement pour ça que je m’arrête.']] },
   fin1: {
     avant: ['Il fait presque jour. Vous respirez. C’est fini.'],
-    apres: ['Laisse un vrai silence, puis : « On s’arrête là. »', 'Et maintenant, la remise des prix.', 'Il y avait quatre fins. Vous avez trouvé celle du feu. Alors, pourquoi êtes-vous revenus, à votre avis ?'],
+    apres: ['(Laisse un vrai silence.)', 'On s’arrête là.', 'Et maintenant, la remise des prix.', 'Il y avait quatre fins. Vous avez trouvé celle du feu. Alors, pourquoi êtes-vous revenus, à votre avis ?'],
     si: [['« Quoi ? Mais pourquoi ? »', 'Bonne question.'], ['« On est morts pour de vrai ? »', 'Votre cœur s’est arrêté. Encore.'], ['Ils veulent continuer', 'Je sais. C’est exactement pour ça que je m’arrête.']] },
   reveil: {
     avant: ['Avant de reprendre : qui me raconte la dernière fois ? Et vos théories, elles ont changé ?', 'Bien. Fermez les yeux. Vous connaissez la procédure.'],
