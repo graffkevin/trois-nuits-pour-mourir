@@ -8,14 +8,15 @@ Projet amical non officiel, pour un usage privé. Textes et décors dessinés or
 
 | Touche | Effet |
 | --- | --- |
-| → ou espace / ← | Suite / retour |
-| 1 à 6 | Saisir un dé |
+| → ou espace / ← | Suite / retour. En arrivant quelque part, l'image seule s'affiche : raconte, puis Suite montre les choix |
+| 1 à 6 | Saisir un dé (retour arrière pour corriger) |
 | N | Fenêtre du MJ |
 | F, M, L | Plein écran, son, décor plus lumineux |
 | T | Afficher ou cacher le texte à raconter sur l'écran |
 | I | Indice d'une énigme |
 | D | Relancer avec un point de Destin |
 | C | Carte des joueurs, s'ils ont trouvé l'objet |
+| E | Carnet d'enquête : les indices trouvés |
 | S / O | Enregistrer / charger la partie (JSON) |
 | Z | Annuler la dernière action |
 
@@ -43,4 +44,4 @@ En combat, frapper le même ennemi d'affilée ajoute 2 dégâts par coup, et cha
 
 **À l'oral** : la fenêtre du MJ donne les phrases à dire à chaque scène, et celle du moment selon les dés, le combat ou l'énigme.
 
-**Modifier l'histoire** : `src/scenario.js` (contenu) et `src/oral.js` (phrases du MJ), puis `./build.sh`.
+**Modifier l'histoire** : `src/scenario.js` (contenu), `src/recits.js` (ce que tu racontes en arrivant), `src/oral.js` (autres phrases du MJ), `src/indices.js` (carnet), puis `./build.sh`.

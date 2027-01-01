@@ -201,7 +201,7 @@ body:not(.peint) .avecfig .voie.idee{max-width:none}
 .pin.vu .ic,.legende .vu{background:radial-gradient(circle at 35% 30%,#7d8f78,#4d6350 62%,#33453a);color:#e6efd9}.pin.clos .ic,.legende .clos{background:#a39682;color:#5b5046}.pin.clos b{opacity:.65}
 .pin.ici .ic,.legende .ici{background:radial-gradient(circle at 35% 30%,#e0523a,#a11a12 62%,#6a0f0a);color:#fff0cf}.pin.ici .ic{outline:none;width:7.6cqw;height:7.6cqw}.pin.ici{z-index:3}.pin em{font:700 1.9cqw/1 var(--texte);background:#a11a12;color:#fff0cf;padding:.45cqw .9cqw;border-radius:.4cqw;white-space:nowrap;animation:saute 1.4s ease-in-out infinite}@keyframes saute{50%{transform:translateY(-.6cqw)}}
 .pin.ici{transform:translate(-50%,-7cqw)}.pin.ici:hover{transform:translate(-50%,-7cqw) scale(1.05)}
-.pin.mene .ic{animation:appel 1.6s ease-in-out infinite}.legende .mene{box-shadow:0 0 0 .3rem #a3180f}@keyframes appel{0%,100%{box-shadow:0 0 0 .25cqw #a3180f}50%{box-shadow:0 0 0 .9cqw rgba(163,24,15,.45)}}
+.pin.mene .ic{animation:appelpin 1.6s ease-in-out infinite}.legende .mene{box-shadow:0 0 0 .3rem #a3180f}@keyframes appelpin{0%,100%{box-shadow:0 0 0 .25cqw #a3180f}50%{box-shadow:0 0 0 .9cqw rgba(163,24,15,.45)}}
 .legende{list-style:none;padding:0;margin:1.4rem 0 0;display:flex;flex-wrap:wrap;gap:.6rem 2rem;justify-content:center;font-size:1.8rem;text-shadow:0 0 5px #000}.legende li{display:flex;align-items:center;gap:.7rem}.legende i{width:1.8rem;height:1.8rem;border-radius:50%;flex:none}.legende .inconnu{background:none;border:2px dashed #e0a070}
 .mj .legende{font-size:14px;gap:4px 14px;justify-content:start;margin:10px 0}.mj .legende i{width:14px;height:14px}.mj .rubrique{font-size:16px;margin:12px 0 6px}.mj .idee .voir{display:block}
 .grandecarte .plan{width:min(80rem,88vh)}.parcarte .legende{font-size:1.6rem}
@@ -234,3 +234,12 @@ body:not(.peint) .avecfig .voie.idee{max-width:none}
 /* Ce qui se lit à voix haute : encadré, en grand. Le reste est pour le MJ */
 .mj .alire{border:1px solid var(--or);border-radius:8px;background:#221a10;padding:12px 18px 16px;margin-bottom:16px}.mj .alire h3{margin-top:0}.mj .alire .mlire{font-size:20px;line-height:1.45;margin-top:11px}
 .indic{font-style:italic;color:var(--or);font-size:16px;margin-top:10px}.mj .rideau .alire{max-width:720px;margin:18px auto;text-align:left;overflow:auto}.livret .alire{border-left:2px solid #7d1712;padding-left:14px}.livret .indic{color:#7d1712}
+
+/* Lever de rideau : l'image en grand, le titre, et le MJ qui raconte */
+#peinture{transition:filter 1.2s}.tableau #peinture{filter:brightness(1.35)}.peint.tableau #peinture .voile{opacity:.45}.tableau #heros{display:none}
+.tableau #scene{align-content:end;padding-bottom:7rem}.tableau #scene>*>:not(.kick,h1),.tableau #scene>.portrait{display:none}.tableau #scene h1{font-size:8.5rem;text-shadow:0 .3rem 2.5rem #000,0 0 .6rem #000}.tableau #scene>*{text-align:left;justify-self:start;justify-items:start}
+/* Carnet d'enquête */
+.feuilles{display:grid;grid-template-columns:1fr 1fr;gap:2.2rem 4rem;margin-top:2.5rem;text-align:left}.feuilles h2{font-size:2.6rem;color:var(--or);margin-bottom:.8rem}.feuilles p{font-size:2.2rem;line-height:1.35;margin-top:.8rem;padding-left:1.4rem;border-left:.25rem solid var(--or)}.feuilles .rien{opacity:.5;border-color:transparent}
+.mj .su{padding-left:18px;margin:8px 0}.mj .su li{margin-bottom:5px}.mj .reste{opacity:.75}.mj .su em{color:var(--or)}
+.mj .pave button{padding:0}.mj .pave{flex-wrap:wrap;justify-content:center}.mjeu .jet{grid-template-columns:minmax(0,1fr);max-width:100%}.mjeu .jet .suite{flex-wrap:wrap}
+.lum #peinture,.lum.tableau #peinture{filter:brightness(1.6)}.discret{opacity:.6;font-size:1.6rem}.mj .discret{font-size:14px}

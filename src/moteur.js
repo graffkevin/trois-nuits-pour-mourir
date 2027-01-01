@@ -6,6 +6,7 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
 // Typographie : l'espace avant « ? ! : ; » et dans les guillemets ne doit jamais couper la ligne
 const fine = o => typeof o === 'string' ? o.replace(/ ([?!:;»])/g, '\u00a0$1').replace(/« /g, '«\u00a0') : Array.isArray(o) ? o.map(fine) : o && typeof o === 'object' ? Object.fromEntries(Object.entries(o).map(([k, v]) => [k, fine(v)])) : o
 SCENES.forEach((s, i) => { SCENES[i] = fine(s) })
+Object.keys(RECIT).forEach(k => { RECIT[k] = fine(RECIT[k]) })
 // Les actions d'un lieu rejoignent celles de la scène, `l` garde le lieu. « Ailleurs » accueille les idées des joueurs
 SCENES.filter(s => s.type === 'lieux').forEach(s => {
   s.lieux.push({ id: 'ailleurs' + s.act, ailleurs: 1, ic: 'etoile', n: 'Ailleurs', d: 'Vous avez une autre idée ? Dites-la.', x: 91, y: 90, p: ['Personne ne vous a parlé de cet endroit. C’est vous qui l’avez voulu. Décrivez ce que vous cherchez.'], q: ['Décris-moi l’endroit. Qu’est-ce que tu vois en premier ?'], gens: [] })
@@ -69,7 +70,7 @@ const fight = () => {
 const recolte = sc => { if (!sc.butin || S.res['or' + sc.id]) return; S.res['or' + sc.id] = 1; S.or += sc.butin.or; S.butin.push(...sc.butin.it); note('Butin', { couronnes: sc.butin.or, objets: sc.butin.it.map(k => ITEMS[k].n) }) }
 const gagne = sc => sc.type === 'fight' ? S.fights[sc.id]?.done : sc.type === 'puzzle' ? S.pz[sc.id]?.ok : sc.type === 'chain' && (S.res[sc.id] || []).length >= sc.opts.length
 const goto = i => {
-  S.i = Math.max(0, Math.min(SCENES.length - 1, i)); S.step = 0; S.roll = null; S.pick = null; S.flash = ''; S.lieu = null; S.carte = false; S.res['vu' + scene().id] = 1
+  S.i = Math.max(0, Math.min(SCENES.length - 1, i)); S.step = 0; S.roll = null; S.pick = null; S.flash = ''; S.lieu = null; S.carte = false; S.carnet = false; S.res['vu' + scene().id] = 1
   const sc = scene(); if (sc.rest && !S.res['rest' + sc.id]) { S.res['rest' + sc.id] = 1; S.heroes.forEach(h => { h.lost = 0 }) }
   if (sc.type === 'fight') fight()
   if (sc.issue) S.res.fin = sc.issue
@@ -154,10 +155,24 @@ const applyOpt = (o, id, k, hero, v, gap) => {
   const h = S.heroes[hero]; (S.res[id] ||= []).push({ k, hero, v, gap, txt: o[v] || o.ok })
   if (o.dmg && (v === 'ko' || o.auto)) hurt(h, o.dmg)
   if (o.fate && v !== 'ko') h.up += o.fate
-  if (v !== 'ko') { S.or += o.or || 0; S.butin.push(...(o.it || []).filter(k => !ITEMS[k].carte || !possede(k))); (o.su || []).forEach(l => { S.res['su' + l] = 1 })
+  if (v !== 'ko') { S.or += o.or || 0; S.butin.push(...(o.it || []).filter(k => !ITEMS[k].carte || !possede(k))); (o.su || []).forEach(l => { if (S.res['su' + l] !== -1) S.res['su' + l] = 1 })
     if (o.soin) hurt(h, -o.soin); if (o.atout) S.res['at' + o.atout] = Math.min(2, (S.res['at' + o.atout] || 0) + 1) }
   if (o.fx && v !== 'ko') S.fx.push(o.fx)
 }
+
+// ── Carnet d'enquête : calculé à partir de la partie, donc juste après une annulation ou un chargement
+const appris = x => x.par.some(p => { if (typeof p === 'string') { const [k, id] = p.split(':'); return k === 'vu' ? !!S.res['vu' + id] : !!S.pz[id]?.ok }
+  const [id, t, mode] = p, sc = SCENES[idx(id)], k = sc.opts.findIndex(o => o.t === fine(t)), res = Array.isArray(S.res[id]) ? S.res[id] : []
+  return res.some(y => y.k === k && (mode === 'tout' || (mode === 'ok' ? y.v === 'ok' : y.v !== 'ko'))) })
+const indices = () => INDICES.filter(appris)
+const carnet = () => { const su = indices(), qs = [...new Set(INDICES.map(x => x.q))]
+  return `<div class="large carnet">${head({ t: 'Ce que vous savez' }, 'Votre carnet. E pour le ranger')}<div class="feuilles">${qs.map(q => { const l = su.filter(x => x.q === q)
+    return `<section><h2>${esc(q)}</h2>${l.map(x => `<p>${esc(x.t)}</p>`).join('') || '<p class="rien">Rien, pour l’instant.</p>'}</section>` }).join('')}</div></div>` }
+
+// ── Lever de rideau : en arrivant, les joueurs ne voient que l'image et le titre, le temps que le MJ raconte. « Suite » montre les choix
+const cleScene = () => 'leve' + scene().id + (S.lieu ?? '')
+const tableau = () => { const sc = scene(); return muet() && !S.carte && !S.carnet && ['approach', 'chain', 'choice', 'vote', 'shop', 'fight', 'lieux'].includes(sc.type) && !S.res[cleScene()] && !(sc.type !== 'lieux' && S.res[sc.id]) }
+const LEVE = ['opt', 'take', 'idee', 'tente', 'atk', 'tal', 'foes', 'foe', 'who', 'item', 'deal', 'win']
 
 // ── Énigmes
 const pz = id => S.pz[id] ||= { sel: [], vis: 0, vu: false, hints: 0, ok: false, m: null }
@@ -172,23 +187,28 @@ const beam = sc => {
   pts.push([x, y]); return { pts, gems, win: false }
 }
 
+// Jet abandonné : une attaque ennemie annulée revient en tête de file, sinon le combat se bloque
+const lache = () => { if (S.roll?.kind === 'def' && !S.roll.res) fight().queue?.unshift(S.roll.foe); S.roll = null }
+
 // ── Actions : tout clic, ici ou chez le MJ, passe par là
 const ACT = {
   next: () => { if (S.roll) return S.roll.res ? ACT.close() : null
     if (S.pick != null) { S.pick = null; return }
-    if (S.carte) { S.carte = false; return 'page' }
-    const sc = scene(); if (sc.type === 'lieux') { if (S.lieu != null) { S.lieu = null; S.flash = ''; return 'page' } S.flash = 'Choisissez un lieu.'; return 'tick' }
+    if (S.carte || S.carnet) { S.carte = S.carnet = false; return 'page' }
+    if (tableau()) { S.res[cleScene()] = 1; return 'page' }
+    const sc = scene(); if (sc.type === 'lieux') { if (S.lieu != null) { S.lieu = null; S.flash = ''; return 'page' } toast('Choisissez un lieu'); return 'tick' }
     if (S.step < steps(sc) - 1) { S.step++; return 'tick' } if (sc.retour) return retour(sc); if (S.i < SCENES.length - 1) goto(suivante(sc)) },
   home: () => { const i = S.i; if (i) { goto(0); S.reprise = i } },
   reprendre: () => { if (S.reprise) goto(S.reprise) },
-  carte: () => { const h = plan(scene().act); if (!h || !S.i) return; if (!carteJoueurs(h)) { S.flash = 'Il vous manque une carte.'; return 'tick' } S.carte = !S.carte; return 'page' },
-  lieu: (k, act) => { const h = act == null ? scene() : plan(+act), l = h?.lieux?.[k]; if (!l) return; const force = act != null
+  carte: () => { const h = plan(scene().act); if (!h || !S.i) return; if (!carteJoueurs(h)) { toast('Il vous manque une carte'); return 'tick' } S.carnet = false; S.carte = !S.carte; return 'page' },
+  carnet: () => { if (!S.i || S.roll) return; S.carte = false; S.carnet = !S.carnet; return 'page' },
+  lieu: (k, act) => { const h = act != null ? plan(+act) : scene().lieux ? scene() : S.carte ? plan(scene().act) : null, l = h?.lieux?.[k]; if (!l) return; const force = act != null
     if (!ouvert(l) && !force) { S.flash = l.min && visites() < l.min ? `Il n’est que ${petit(heure())}. Quelque chose vous dit de revenir à partir de onze heures.` : l.non || 'Pas encore.'; return 'ko' }
     S.ici = l.id
-    if (l.va && !(l.revu && S.res['vu' + l.revu])) return goto(idx(l.va)); if (S.i !== idx(h.id)) goto(idx(h.id)); S.carte = false; S.lieu = +k; S.pick = null; S.flash = ''; S.res['vu' + l.id] = 1; note('Lieu', { lieu: l.n }); return 'page' },
+    if (l.va && !(l.revu && S.res['vu' + l.revu])) return goto(idx(l.va)); if (S.i !== idx(h.id)) goto(idx(h.id)); S.carte = S.carnet = false; S.lieu = +k; S.pick = null; S.roll = null; S.flash = ''; S.res['vu' + l.id] = 1; note('Lieu', { lieu: l.n }); return 'page' },
   su: id => { const h = SCENES.find(s => s.lieux?.some(l => l.id === id)), l = h.lieux.find(l => l.id === id); S.res['su' + id] = connu(h, l) ? -1 : 1; return 'tick' },
   effacer: () => { const sc = scene(), p = pz(sc.id); if (p.ok) return; p.sel.pop(); return 'tick' },
-  prev: () => { if (S.roll) { S.roll = null; return } if (S.carte) { S.carte = false; return } if (S.lieu != null) { S.lieu = null; return } if (S.step > 0) S.step--; else if (depuis(scene())) goto(idx(depuis(scene()).id)); else { goto(S.i - 1); S.step = steps(scene()) - 1 } },
+  prev: () => { if (S.roll) { lache(); return } if (S.carte || S.carnet) { S.carte = S.carnet = false; return } if (S.lieu != null) { S.lieu = null; return } if (S.step > 0) S.step--; else if (depuis(scene()) && !(scene().id === 'coffre' && S.res.vukessel)) goto(idx(depuis(scene()).id)); else if (SCENES.some(x => x.issue && x.issue === S.res.fin && x.suite === scene().id)) goto(SCENES.findIndex(x => x.issue === S.res.fin && x.suite === scene().id)); else { goto(S.i - 1); S.step = steps(scene()) - 1 } },
   go: i => goto(+i),
   act: n => goto(SCENES.findIndex(s => s.act === +n && (+n || s.id === 'monde'))),
   load: s => { s = migrer(s); if (!valid(s)) return 'ko'; S = { ...fresh(), ...clone(s), roll: null, pick: null }; lastScene = -1; return 'page' },
@@ -197,18 +217,18 @@ const ACT = {
   sp: (i, d) => { const h = S.heroes[i]; h.sp = (h.sp + +d + SPECIES.length) % SPECIES.length; return 'tick' },
   ca: (i, d) => { const h = S.heroes[i]; h.ca = (CAREERS.indexOf(career(h)) + +d + CAREERS.length) % CAREERS.length; delete h.lot.voc; return 'tick' },
   lot: (i, f) => openRoll({ kind: 'lot', hero: +i, field: f, label: { voc: 'Vocation', hp: 'Blessures', sec: 'Secret', obj: 'Objet', lien: 'Lien avec le voisin' }[f] }),
-  opt: k => { const o = scene().opts[k]; if (scene().type === 'choice' || scene().type === 'vote') { if (S.res[scene().id]) return; if (o.dmg) S.heroes.forEach(h => hurt(h, o.dmg)); if (o.fate) S.heroes.forEach(h => { h.up += o.fate }); if (o.fx) S.fx.push(o.fx); S.res[scene().id] = +k + 1; S.step = 0; note(`Choix du groupe : ${o.t}`); return 'page' } S.pick = S.pick === +k ? null : +k; return 'tick' },
-  take: i => { const sc = scene(), k = sc.type === 'chain' ? (S.res[sc.id] || []).length : S.pick, o = sc.opts[k]; if (!o) return
+  opt: k => { S.carte = S.carnet = false; const o = scene().opts[k]; if (scene().type === 'choice' || scene().type === 'vote') { if (S.res[scene().id]) return; if (o.dmg) S.heroes.forEach(h => hurt(h, o.dmg)); if (o.fate) S.heroes.forEach(h => { h.up += o.fate }); if (o.fx) S.fx.push(o.fx); S.res[scene().id] = +k + 1; S.step = 0; note(`Choix du groupe : ${o.t}`); return 'page' } S.pick = S.pick === +k ? null : +k; return 'tick' },
+  take: i => { S.carte = S.carnet = false; const sc = scene(), k = sc.type === 'chain' ? (S.res[sc.id] || []).length : S.pick, o = sc.opts[k]; if (!o) return
     if (o.auto) { S.pick = null; note(o.t, { heros: nom(S.heroes[i]), resultat: 'Sans jet' }); applyOpt(o, sc.id, k, +i, 'ok'); return o.dmg ? 'hit' : 'ok' }
     openRoll({ kind: 'test', hero: +i, stat: o.s, diff: o.d, label: o.t, sc: sc.id, opt: k, mod: (sc.type === 'chain' ? elan(sc.id) : 0) + (S.res['at' + sc.id] || 0) }) },
   texte: () => { S.texte = !S.texte; S.step = Math.min(S.step, steps(scene()) - 1); return 'tick' },
-  idee: s => { S.pick = s ? 'x' + s : S.pick?.[0] === 'x' ? null : 'x'; return 'tick' },
+  idee: s => { S.carte = S.carnet = false; S.pick = s ? 'x' + s : S.pick?.[0] === 'x' ? null : 'x'; return 'tick' },
   tente: i => { const sc = scene(), s = S.pick?.[1]; if (!s || S.pick[0] !== 'x') return
     if (sc.type === 'chain') { const k = (S.res[sc.id] || []).length, o = sc.opts[k]; if (o) openRoll({ kind: 'test', hero: +i, stat: s, diff: o.d, label: `${o.t}, à votre façon`, sc: sc.id, opt: k, libre: 1, mod: elan(sc.id) }); return }
     openRoll({ kind: 'test', hero: +i, stat: s, diff: 8, label: 'Votre idée', idee: cleIdee(sc), mod: 0 }) },
-  free: (i, s, d) => openRoll({ kind: 'test', hero: +i, stat: s, diff: +d, label: `Jet de ${STATS[s]}` }),
+  free: (i, s, d) => S.roll ? 'ko' : openRoll({ kind: 'test', hero: +i, stat: s, diff: +d, label: `Jet de ${STATS[s]}` }),
   die: n => { const r = S.roll; if (!r || r.res) return; r.dice.push(+n); if (r.dice.length < need(r)) return 'tick'; settle(r); r.at = Date.now(); return 'dice' },
-  back: () => { const r = S.roll; if (r && !r.res) r.dice.pop() },
+  back: () => { const r = S.roll; if (r) { r.res = null; r.dice.pop() } },
   mod: d => { if (S.roll && !S.roll.res) S.roll.mod = Math.max(-4, Math.min(4, S.roll.mod + +d)) },
   aide: i => { const r = S.roll; i = +i; if (!r || r.res || r.kind !== 'test' || i === r.hero) return; r.aide ||= []
     if (r.aide.includes(i)) { r.aide = r.aide.filter(x => x !== i); r.mod-- } else { r.aide.push(i); r.mod++ } return 'tick' },
@@ -219,19 +239,20 @@ const ACT = {
   achat: i => { const k = S.pick, sc = scene(), p = prix(sc, k); if (sc.type !== 'shop' || p == null || S.or < p) return; S.or -= p; (S.heroes[i].inv ||= []).push(k); S.pick = null
     note(`Achat : ${ITEMS[k].n}`, { heros: nom(S.heroes[i]), couronnes: p }); return 'ok' },
   deal: i => { const sc = scene(); if (S.prix[sc.id] != null) return; openRoll({ kind: 'test', hero: +i, stat: 'P', diff: 9, label: 'Marchander', deal: sc.id }) },
-  prend: (n, i) => { const k = S.butin[n]; if (!k) return; S.butin.splice(n, 1); (S.heroes[i].inv ||= []).push(k); note(`Prend : ${ITEMS[k].n}`, { heros: nom(S.heroes[i]) }); return 'ok' },
+  prend: (n, i, cle) => { const k = S.butin[n]; if (!k || cle && cle !== k) return; S.butin.splice(n, 1); (S.heroes[i].inv ||= []).push(k); note(`Prend : ${ITEMS[k].n}`, { heros: nom(S.heroes[i]) }); return 'ok' },
   donne: (i, n) => { const [k] = S.heroes[i].inv.splice(n, 1); if (k) S.heroes[(+i + 1) % 3].inv = [...(S.heroes[(+i + 1) % 3].inv || []), k] },
   or: d => { S.or = Math.max(0, S.or + +d); return 'tick' },
   use: (i, n) => { const h = S.heroes[i], k = h.inv?.[n], o = ITEMS[k]; if (!o?.use || S.roll) return
     const f = scene().type === 'fight' ? fight() : null
-    if (o.use === 'bombe') { if (!f || f.done || f.queue) return; aliveF(f).forEach(x => damage(f, x, o.v)); if (!aliveF(f).length) f.done = true; if (f.foes[f.foe].hp <= 0) f.foe = aliveF(f)[0] ?? 0 }
+    if (o.use === 'bombe' && f) { if (f.done || f.queue) return; aliveF(f).forEach(x => damage(f, x, o.v)); if (!aliveF(f).length) f.done = true; if (f.foes[f.foe].hp <= 0) f.foe = aliveF(f)[0] ?? 0 }
+    if (o.use === 'bombe' && !f) { toast('La bombe se garde pour un combat'); return } if (o.use === 'soin' && S.heroes.every(h => !h.lost)) { toast('Personne n’est blessé'); return }
     if (o.use === 'soin') hurt([...S.heroes].sort((a, b) => b.lost - a.lost)[0], -o.v)
     if (o.use === 'destin') h.up++
     h.inv.splice(n, 1); note(`Utilise : ${o.n}`, { heros: nom(h) }); return o.use === 'bombe' ? 'hit' : 'crit' },
   close: () => closeRoll(),
   offrir: () => { const k = plan(scene().act)?.carte; if (!k || carteJoueurs(plan(scene().act))) return; S.butin = S.butin.filter(x => x !== k); (S.heroes[0].inv ||= []).push(k); return 'ok' },
-  cancel: () => { S.roll = null; S.pick = null },
-  fate: () => { const r = S.roll, h = r && S.heroes[r.hero]; if (!r?.res || need(r) < 2 || !fate(h)) return; h.spent++; r.dice = []; r.res = null; return 'crit' },
+  cancel: () => { lache(); S.pick = null },
+  fate: () => { const r = S.roll, h = r && S.heroes[r.hero]; if (!r?.res || need(r) < 2 || r.res.v === 'ok' || !fate(h)) return; h.spent++; r.dice = []; r.res = null; return 'crit' },
   hp: (i, d) => { hurt(S.heroes[i], -d); return +d < 0 ? 'hit' : 'ok' },
   fp: (i, d) => { const h = S.heroes[i]; if (+d > 0) h.up++; else if (fate(h)) h.spent++ },
   rise: i => { const h = S.heroes[i]; if (hp(h) || !fate(h)) return; h.spent++; h.lost = maxHp(h) - 6; return 'crit' },
@@ -246,8 +267,8 @@ const ACT = {
     if (c.k === 'stun') f.foes[f.foe].stun = 1
     if (c.k === 'heal') hurt([...S.heroes].sort((a, b) => b.lost - a.lost)[0], -6)
     acted(f, f.who); return 'crit' },
-  foes: () => { const f = fight(); if (f.done || f.queue) return
-    f.queue = f.foes.flatMap((x, i) => x.hp > 0 && !x.stun ? Array(x.atk).fill(i) : []); nextFoe(f); return 'ko' },
+  foes: () => { const f = fight(); if (f.done || S.roll) return
+    if (!f.queue) f.queue = f.foes.flatMap((x, i) => x.hp > 0 && !x.stun ? Array(x.atk).fill(i) : []); nextFoe(f); return 'ko' },
   win: () => { const f = fight(); f.foes.forEach(x => { x.hp = 0 }); f.done = true; f.queue = null; S.roll = null; return 'crit' },
   card: k => { const sc = scene(), p = pz(sc.id); if (p.ok) return; S.flash = ''; k = +k
     if (p.sel.includes(k)) { p.sel = p.sel.filter(x => x !== k); return 'tick' }
@@ -280,18 +301,22 @@ function dispatch(name, args = [], src) {
   if (name === 'save') return save()
   if (name === 'open') return $('#fichier').click()
   if (name === 'onglet') { onglet = +args[0]; return renderMJ() }
-  if (name === 'notes') { leve = leve ? '' : scene().id; return renderMJ() }
+  if (name === 'notes') { leve = leve === scene().id ? '' : scene().id; return renderMJ() }
   if (name === 'impro') { impro = null; return renderMJ() }
+  if (MJ && name === 'free') onglet = 0
   if (MJ) { window.opener?.postMessage({ tn: 'act', name, args }, '*'); return }
   if (name === 'full') return void (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen())
   if (name === 'mj') { mjWin = window.open(location.href.split('#')[0] + '#mj', 'tn-mj', 'width=1250,height=820'); return }
   if (name === 'son') { Son.start(); document.body.classList.toggle('mute', !Son.toggle()); return }
   if (name === 'lum') { document.body.classList.toggle('lum'); return }
-  if (name === 'undo') { if (undo.length) S = undo.pop() }
+  if (name === 'undo') { if (undo.length) { const n = S.heroes.map(h => h.name), vide = S.i === 0 && !n.some(Boolean); S = undo.pop(); if (!vide) S.heroes.forEach((h, i) => { h.name = n[i] }) } }
   else {
-    const before = clone(S), pv = S.heroes.map(hp), avant = S.i, had = S.roll && !S.roll.res, sfx = ACT[name]?.(...args)
+    const before = clone(S), pv = S.heroes.map(hp), avant = S.i, had = S.roll && !S.roll.res, su = indices().length, ici = cleScene(); if (LEVE.includes(name)) S.res[ici] = 1
+    const sfx = ACT[name]?.(...args)
+    if (scene().type === 'fight' && !hp(S.heroes[fight().who])) fight().who = aliveH().find(i => !fight().acted.includes(i)) ?? fight().who
     if (S.i === before.i && gagne(scene())) recolte(scene())
     if (!SILENT.includes(name) || name === 'close') { undo.push(before); if (undo.length > 40) undo.shift() }
+    if (S.i && scene().type !== 'end' && !['load', 'undo', 'reprendre'].includes(name) && indices().length > su) toast('Un indice de plus dans votre carnet (E)')
     if (sfx) Son.play(sfx); if (sfx === 'hit') jolt(); if (sfx === 'crit' && !S.roll) Decor.choc([1, .7, .25], .35)
     impacts = { pv, avant, t: Date.now() }
     if (had && S.roll?.res) reveal(S.roll)
@@ -330,7 +355,7 @@ const portrait = sc => sc.fig ? fig(sc.fig[0], sc.fig[1], { portrait: 1 }, 'port
 const prix = (sc, k) => { const l = sc.stock?.find(x => x[0] === k); return l ? Math.max(1, l[1] + (S.prix[sc.id] || 0)) : null }
 const bourse = () => `<div class="bourse">${icon('bourse')}<b>${S.or}</b> couronnes</div>`
 const trouvailles = () => S.butin.map((k, n) => { const o = ITEMS[k]
-  return `<div class="tresor">${icon(o.ic)}<div><strong>${o.n}</strong><small>${o.d}. Qui le prend ?</small></div>${S.heroes.map((h, i) => btn(`prend:${n}:${i}`, esc(nom(h)))).join('')}</div>` }).join('')
+  return `<div class="tresor">${icon(o.ic)}<div><strong>${o.n}</strong><small>${o.d}. Qui le prend ?</small></div>${S.heroes.map((h, i) => btn(`prend:${n}:${i}:${k}`, esc(nom(h)))).join('')}</div>` }).join('')
 const partage = () => S.butin.length ? `<div class="butin">${trouvailles()}</div>` : ''
 const butin = sc => !gagne(sc) || !sc.butin ? '' : `<div class="butin">${sc.butin.or ? `<p class="gain">+${sc.butin.or} couronnes dans la bourse commune</p>` : ''}${trouvailles()}</div>`
 
@@ -349,7 +374,7 @@ const voies = (sc, l) => { const res = Array.isArray(S.res[sc.id]) ? S.res[sc.id
       const r = sc.free ? null : res.find(x => x.k === k), all = res.filter(x => x.k === k)
       const open = S.pick === k
       return `<div class="voie ${r ? 'faite ' + r.v : ''} ${open ? 'ouverte' : ''}">${r ? '' : `<button class="voir" data-a="opt:${k}">`}<strong>${esc(o.t)}</strong><small>${o.auto ? 'Sans jet' : `${STATS[o.s]}, difficulté ${o.d}`}</small>${r ? '' : '</button>'}
-      ${(sc.free ? all : r ? [r] : []).map(x => `<p class="issue"><b>${esc(nom(S.heroes[x.hero]))}.</b> ${esc(x.txt)}</p>`).join('')}
+      ${(sc.free ? all : r ? [r] : []).map(x => `<p class="issue"><b>${esc(nom(S.heroes[x.hero]))}.</b> <span class="conte">${esc(x.txt)}</span><span class="bref">${WORD[x.v]}</span></p>`).join('')}
       ${open ? `<div class="qui">${S.heroes.map((h, i) => btn('take:' + i, `${esc(nom(h))}${o.s ? ` <b>+${stat(h, o.s)}</b>` : ''}`, '', sc.free && res.some(x => x.hero === i) ? 'disabled' : '')).join('')}</div>` : ''}</div>` }).join('')}${sc.free ? '' : idees(sc)}</div>` }
 const choixIdee = (pris = []) => S.pick?.[0] !== 'x' ? '' : `<div class="qui">${S.pick[1] ? `${S.heroes.map((h, i) => btn('tente:' + i, `${esc(nom(h))} <b>+${stat(h, S.pick[1])}</b>`, '', pris.includes(i) ? 'disabled' : '')).join('')}` : Object.entries(STATS).map(([k, n]) => btn('idee:' + k, `Avec ${n}`)).join('')}</div>`
 const idees = sc => `<div class="voie idee ${S.pick?.[0] === 'x' ? 'ouverte' : ''}"><button class="voir" data-a="idee"><strong>Votre idée</strong><small>Tout ce qui n’est pas écrit ici</small></button>${(S.res[cleIdee(sc)] || []).map(x => `<p class="issue"><b>${esc(nom(S.heroes[x.hero]))}.</b> ${WORD[x.v]}</p>`).join('')}${choixIdee()}</div>`
@@ -409,7 +434,7 @@ const VIEW = {
     ${p.ok || sc.kind === 'riddle' || MJ ? '' : regle(sc)}<div class="sous">${p.ok ? `<p class="read victoire">${esc(sc.win)}</p>${butin(sc)}` : `${S.flash ? `<p class="rate">${esc(S.flash)}</p>` : ''}${p.hints ? `<p class="indice">${esc(sc.hints[p.hints - 1])}</p>` : ''}`}</div></div>` },
   fight: sc => { const rep = (l => l?.[(fight().round - 1) % l.length])(REPLIQUES[sc.id]), f = fight(), h = S.heroes[f.who], c = career(h), end = aliveH().every(i => f.acted.includes(i))
     return `<div class="large combat ${f.done ? 'gagne' : ''}">${head(sc, f.done ? 'Victoire' : `Combat, tour ${f.round}`)}<div class="ennemis">${f.foes.map((x, i) => `<button data-a="foe:${i}" class="ennemi ${x.hp <= 0 ? 'mort' : ''} ${i === f.foe && !f.done ? 'cible' : ''} ${Date.now() - (x.hitAt || 0) < 900 ? 'touche' : ''} ${sc.id === 'boss' && !i ? 'chef' : ''}">${rep?.[0] === i && x.hp > 0 && f.combo?.foe !== i && !MJ ? `<q class="bulle">${esc(rep[1])}</q>` : ''}${f.combo?.foe === i && x.hp > 0 && !f.queue ? `<b class="combo">Enchaînez ! +${f.combo.n * 2}</b>` : ''}${Peinture.vignette(x.n) || fig(x.ic, x.v, { hitAt: x.hitAt, mort: x.hp <= 0 })}<strong>${x.n}</strong><span class="vie"><i style="width:${x.hp / x.max * 100}%"></i></span><small>${x.hp <= 0 ? 'Vaincu' : `${x.hp} Blessure${x.hp > 1 ? 's' : ''}, défense ${x.def}${x.stun ? ', immobilisé' : ''}`}</small></button>`).join('')}</div>
-    <div class="ordres">${f.done ? `<div><p class="read victoire">${esc(sc.win)}</p>${butin(sc)}</div>` : !aliveH().length ? '<p class="read">Vous êtes tous à terre. Le Destin peut encore vous relever.</p>'
+    <div class="ordres">${f.done ? `<div><p class="read victoire">${esc(sc.win)}</p>${butin(sc)}</div>` : !aliveH().length ? '<p class="regle">Vous êtes tous à terre. Le Destin peut encore vous relever.</p>'
       : end ? btn('foes', 'Les ennemis attaquent', 'gros danger') : `<p>À <b>${esc(nom(h))}</b> de jouer</p>${btn('atk', `Attaquer <small>${c.arme}, ${STATS[c.att]} +${stat(h, c.att)}</small>`, 'gros')}${btn('tal', `${c.tal} <small>${f.tal.includes(f.who) ? 'Déjà utilisé' : c.td}</small>`, 'gros autre', f.tal.includes(f.who) ? 'disabled' : '')}`}</div></div>` },
 }
 const touche = k => `<kbd class="j${k % 3}">${k + 1}</kbd>`
@@ -434,7 +459,7 @@ const rollView = () => { const r = S.roll; if (!r) return ''
   ${n === 2 ? `<p class="calcul">2 dés + ${STATS[r.stat]} <b>${stat(h, r.stat)}</b>${r.mod ? ` ${r.mod > 0 ? '+' : '−'} ${Math.abs(r.mod)}` : ''}, il faut <b>${r.diff}</b></p>` : ''}
   <div class="des">${Array.from({ length: n }, (_, i) => r.dice[i] ? `<div class="de v${r.dice[i]}" style="--k:${i}"><div class="cube">${[1, 2, 3, 4, 5, 6].map(pips).join('')}</div></div>` : '<div class="de vide"></div>').join('')}</div>
   ${r.res ? `<div class="verdict">${n === 2 ? `<p class="total">${r.res.total}</p><p class="mot">${w}</p>${o ? `<p class="read">${esc(o[r.res.v])}</p>` : ''}${r.res.crit || r.res.fumble ? `<p class="aparte">${esc((l => l[r.res.mot % l.length])(r.res.crit ? EXPLOITS : BOURDES))}</p>` : ''}` : `<p class="mot">${esc(num)}</p>`}
-    <div class="suite">${btn('close', 'Continuer', 'gros')}${n === 2 && r.res.v !== 'ok' && fate(h) ? btn('fate', `Destin : relancer <small>${fate(h)} restant${fate(h) > 1 ? 's' : ''}</small>`, 'gros autre') : ''}</div></div>`
+    <div class="suite">${btn('close', 'Continuer', 'gros')}${btn('back', 'Corriger le dé', 'discret')}${n === 2 && r.res.v !== 'ok' && fate(h) ? btn('fate', `Destin : relancer <small>${fate(h)} restant${fate(h) > 1 ? 's' : ''}</small>`, 'gros autre') : ''}</div></div>`
     : `<p class="consigne">${n === 2 ? 'Lancez vos deux dés, puis saisissez-les' : 'Lancez un dé, puis saisissez-le'}</p><div class="pave">${[1, 2, 3, 4, 5, 6].map(k => btn('die:' + k, pips(k), '', `aria-label="${k}"`)).join('')}</div>
     <div class="suite">${n === 2 ? btn('mod:-1', '−1') + btn('mod:1', '+1') : ''}${btn('back', 'Effacer')}${btn('cancel', 'Annuler')}</div>
     ${r.kind === 'test' ? `<div class="equipe"><p>Qui aide, et comment ? Un échec coûte 1 Blessure aux aidants.</p>${allies(r).map(i => btn('aide:' + i, `${esc(nom(S.heroes[i]))} aide <b>+1</b>`, r.aide?.includes(i) ? 'sel' : '')).join('')}</div>` : ''}
@@ -451,7 +476,9 @@ function render() {
   if (vue !== peinte) { Peinture.go(peinte = vue); Musique.go(vue) }
   if (changed) { Decor.go(sc.bg, lastScene < 0); Son.mood(sc.bg); if (lastScene >= 0) Son.play('page') }
   if (changed) ne = Date.now()
-  const st = $('#scene'); document.body.classList.toggle('muet', muet()); document.body.dataset.t = S.carte ? 'carte' : sc.type; st.className = `t-${sc.type} ${changed ? 'entre' : ''} ${sc.fig ? 'avecfig' : ''}`; st.innerHTML = S.carte ? `<div class="large grandecarte">${head({ t: 'Votre carte' }, 'Cliquez un lieu pour y aller. C pour ranger la carte')}${carte(plan(sc.act))}</div>` : VIEW[sc.type](sc) + portrait(sc); lastScene = S.i
+  const foc = document.activeElement?.dataset?.n, cur = foc ? document.activeElement.selectionStart : 0
+  const st = $('#scene'); document.body.classList.toggle('muet', muet()); document.body.classList.toggle('tableau', tableau() || muet() && sc.type === 'text' && !S.carte && !S.carnet); document.body.dataset.t = S.carte || S.carnet ? 'carte' : sc.type; st.className = `t-${sc.type} ${changed ? 'entre' : ''} ${sc.fig ? 'avecfig' : ''}`; st.innerHTML = S.carnet ? carnet() : S.carte ? `<div class="large grandecarte">${head({ t: 'Votre carte' }, 'Cliquez un lieu pour y aller. C pour ranger la carte')}${carte(plan(sc.act))}${S.flash ? `<p class="rate">${esc(S.flash)}</p>` : ''}</div>` : VIEW[sc.type](sc) + portrait(sc); lastScene = S.i
+  if (foc) { const c = st.querySelector(`[data-n="${foc}"]`); if (c) { c.focus(); c.setSelectionRange(cur, cur) } }
   $('#jet').innerHTML = rollView(); document.body.classList.toggle('lance', !!S.roll)
   $('#heros').innerHTML = S.i > 2 && !['end'].includes(sc.type) ? hud() : ''
   Decor.dim(sc.type === 'title' ? 0 : sc.type === 'end' ? .35 : S.carte ? 1.3 : sc.bg[0] === 2 ? .35 : sc.type === 'text' ? .75 : 1)
@@ -479,13 +506,15 @@ const notes = sc => { const n = sc.notes
 const hasard = l => l[Math.floor(Math.random() * l.length)]
 const idee = act => { const x = IMPRO[act]; return `Vous arrivez devant ${hasard(x.lieux)}. À l’intérieur : ${hasard(x.gens)}.|Ce personnage ${hasard(IMPRO_VEUT)}, ${hasard(IMPRO_MAIS)}` }
 let impro = null
+const enquete = () => { const su = indices(), reste = INDICES.filter(x => !su.includes(x))
+  return `<h3>Leur enquête : ${su.length} indices sur ${INDICES.length}</h3><div class="moutils">${btn('carnet', S.carnet ? 'Ranger leur carnet' : 'Leur montrer leur carnet')}</div><ul class="su">${su.map(x => `<li>${esc(x.t)}</li>`).join('')}</ul>${reste.length ? `<p class="petit">Encore à trouver, et où :</p><ul class="su reste">${reste.map(x => `<li>${esc(x.t)} <em>${esc(x.ou)}.</em></li>`).join('')}</ul>` : ''}` }
 let t0 = Date.now(), vu = '', free = { h: 0, s: 'A', d: 9 }
 const carteMJ = sc => { const h = plan(sc.act); if (!h) return ''; if (impro?.act !== sc.act) impro = { act: sc.act, t: idee(sc.act) }
   const caches = h.lieux.filter(l => l.cache), a = carteJoueurs(h)
   return `<h3>Ta carte : ${esc(h.t)}</h3><p class="petit">${a ? 'Les joueurs ont aussi la leur (touche C pour l’afficher).' : `Toi seul la vois. Les joueurs l’auront avec : ${esc(ITEMS[h.carte].n)}.`} Clique un lieu : ils y sont.</p>${carte(h, 1)}
   <div class="moutils">${a ? btn('carte', S.carte ? 'Ranger la carte des joueurs' : 'Montrer la carte aux joueurs') : btn('offrir', 'Leur donner la carte')}${caches.map(l => btn('su:' + l.id, `${connu(h, l) ? 'Cacher' : 'Révéler'} : ${esc(l.n)}`)).join('')}</div>
   ${h.reseau ? `<h3>Lancer une fin</h3><p class="petit">${heure()}. ${visites() < 3 ? 'Pour les joueurs, elles s’ouvrent à onze heures, après trois lieux.' : 'Elles sont ouvertes, par les pistes de chaque lieu.'} Ici, c’est toi qui décides.</p><div class="fins">${h.lieux.map((l, k) => l.fin ? btn(`lieu:${k}:${h.act}`, `<b>${esc(l.n)}</b><small>${esc(l.d)}</small>`) : '').join('')}</div>` : ''}
-  <h3>Ils vont ailleurs</h3><div class="mecran"><small>Une idée toute prête, si tu sèches</small>${impro.t.split('|').map((t, i) => phrase(t, i ? 'apres' : '')).join('')}</div><div class="moutils">${btn('impro', 'Autre idée')}</div>` }
+  ${sc.act === 0 ? enquete() : ''}<h3>Ils vont ailleurs</h3><div class="mecran"><small>Une idée toute prête, si tu sèches</small>${impro.t.split('|').map((t, i) => phrase(t, i ? 'apres' : '')).join('')}</div><div class="moutils">${btn('impro', 'Autre idée')}</div>` }
 // Pendant une énigme, les joueurs sont au clavier : les solutions restent derrière un rideau
 let leve = ''
 const auClavier = sc => sc.type === 'puzzle' && sc.kind !== 'riddle' && !pz(sc.id).ok && !S.roll
@@ -499,10 +528,10 @@ function renderMJ() {
   pos.forEach(([c, y]) => { const e = document.querySelector(`#mj [data-col="${c}"]`); if (e) e.scrollTop = haut[c] ?? y })
 }
 function dessineMJ() {
-  const sc = scene(), now = maintenant(), nx = sc.type === 'lieux' ? (S.lieu != null ? sc : null) : sc.retour ? SCENES[idx(sc.retour)] : SCENES[suivante(sc)], ed = document.activeElement?.dataset?.n; if (ed != null && ed !== '') return
+  const sc = scene(), now = maintenant(), nx = sc.type === 'lieux' ? (S.lieu != null ? sc : null) : sc.retour ? SCENES[idx(sc.retour)] : SCENES[suivante(sc)], ed = document.activeElement?.dataset?.n; if (ed != null && ed !== '' && sc.type === 'heroes' && $('#mj header h1')?.textContent === sc.t) return
   const vide = !S.roll && (['text', 'end', 'title'].includes(sc.type) || sc.type === 'lieux' && S.lieu == null)
   if (rideau(sc)) { $('#mj').innerHTML = `<div class="rideau"><h1>${esc(sc.t)}</h1><p>Le clavier est aux joueurs, la solution est cachée.</p>${lire(recit(sc))}${btn('notes', 'Voir mes notes et la solution', 'fort')}</div>`; return }
-  $('#mj').innerHTML = `<header><div><small>${ACTS[sc.act].n}, scène ${S.i + 1} sur ${SCENES.length}</small><h1>${esc(sc.lieux?.[S.lieu]?.n || sc.t)}</h1></div><div class="mnav">${S.i ? btn('home', 'Accueil') : ''}<time></time><span>${esc(sc.notes.min)}</span>${btn('undo', 'Annuler')}${btn('prev', '←')}${btn('next', S.lieu != null || sc.retour && S.step >= steps(sc) - 1 ? 'Choisir un autre lieu' : nx || S.step < steps(sc) - 1 || sc.type === 'lieux' ? 'Suite →' : 'Fin', 'fort')}</div></header>
+  $('#mj').innerHTML = `<header><div><small>${ACTS[sc.act].n}, scène ${S.i + 1} sur ${SCENES.length}</small><h1>${esc(sc.lieux?.[S.lieu]?.n || sc.t)}</h1></div><div class="mnav">${S.i ? btn('home', 'Accueil') : ''}<time></time><span>${esc(sc.notes.min)}</span>${btn('undo', 'Annuler')}${btn('prev', '←')}${btn('next', tableau() ? 'Montrer les choix →' : S.lieu != null || sc.retour && S.step >= steps(sc) - 1 ? 'Choisir un autre lieu' : nx || S.step < steps(sc) - 1 || sc.type === 'lieux' ? 'Suite →' : 'Fin', 'fort')}</div></header>
   <nav class="onglets">${['À dire, et la carte', 'Héros, notes et réglages'].map((t, i) => btn('onglet:' + i, t, i === onglet ? 'sel' : '')).join('')}<span>${S.heroes.map(h => `${esc(nom(h))} <b>${hp(h)}/${maxHp(h)}</b>`).join(' · ')} · <b>${S.or}</b> couronnes</span></nav>
   ${onglet ? '' : `<main class="narration"><section class="mnotes" data-col="narr">${now.length ? `<div class="mnow"><small>Maintenant</small>${now.map(([q, t]) => `<p><b>${esc(q)}</b>${esc(t)}</p>`).join('')}</div>` : ''}${oral(sc)}${sc.type === 'fight' && REPLIQUES[sc.id] ? `<h3>Répliques à jouer</h3>${REPLIQUES[sc.id].map(([i, t], k) => `<p class="mlire ${(fight().round - 1) % REPLIQUES[sc.id].length === k ? 'dit' : ''}"><b>${esc(sc.foes[i].n)}.</b> ${esc(t)}</p>`).join('')}` : ''}${vide || sc.type === 'lieux' ? '' : notes(sc)}${nx ? `<p class="mnext">Ensuite : <b>${esc(nx.t)}</b></p>` : ''}</section>
   <section class="mjeu" data-col="jeu">${S.roll ? rollView() : vide ? `<div class="mnotes">${notes(sc)}</div>` : `<div class="miroir-mj">${VIEW[sc.type](sc)}</div>`}
@@ -518,7 +547,7 @@ const clock = () => { const t = $('#mj time'); if (t) { const m = Math.floor((Da
 
 // ── Entrées
 // Le menu se replie dès qu'on clique ailleurs, et ne garde pas le clavier
-$('#aide').addEventListener('toggle', () => $('#aide summary').blur())
+$('#aide').addEventListener('toggle', () => { $('#aide summary').blur(); const b = $('#aide [data-a="reset"]'); b.classList.remove('sur'); b.textContent = 'Nouvelle partie' })
 addEventListener('click', e => {
   if (!e.target.closest('#aide')) $('#aide').open = false
   const b = e.target.closest('[data-a]'); if (!MJ) Son.start(); if (!b || b.disabled) return
@@ -526,6 +555,7 @@ addEventListener('click', e => {
   const [n, ...a] = b.dataset.a.split(':'); b.blur?.(); dispatch(n, a)
 })
 addEventListener('input', e => { const n = e.target.dataset?.n; if (n != null) dispatch('name', [n, e.target.value], 'local') })
+if (MJ) addEventListener('focusout', e => { if (e.target.dataset?.n) setTimeout(renderMJ) })
 addEventListener('change', e => { if (e.target.id === 'fichier') { const f = e.target.files[0]; e.target.value = ''; if (f) load(f); return }
   if (e.target.id === 'saut') { const v = e.target.value; e.target.blur(); dispatch('go', [v]) }
   const f = e.target.dataset?.f; if (f) { free[f] = e.target.value; e.target.blur(); renderMJ() } })
@@ -533,9 +563,9 @@ addEventListener('keydown', e => {
   if (e.target.matches('input,select')) { if (e.key === 'Enter') e.target.blur(); return }
   if (e.metaKey || e.ctrlKey || e.altKey || LIVRET) return
   if (!MJ) Son.start()
-  const k = e.key, r = S.roll, busy = !r && ((scene().type === 'fight' && !fight().done) || (scene().type === 'puzzle' && !pz(scene().id).ok))
-  const map = { ArrowRight: 'next', PageDown: 'next', ArrowLeft: 'prev', PageUp: 'prev', Backspace: 'back', z: 'undo', Escape: 'cancel', d: 'fate', i: scene().type === 'puzzle' && 'hint', n: 'mj', f: 'full', m: 'son', t: 'texte', l: 'lum', s: 'save', o: 'open', c: 'carte' }
-  const sc = scene(), p = !r && !S.carte && sc.type === 'puzzle' && sc.kind !== 'riddle' ? pz(sc.id) : null
+  const k = /^Digit[1-6]$/.test(e.code) ? e.code[5] : e.key.length === 1 ? e.key.toLowerCase() : e.key, r = S.roll, busy = !r && !S.carte && !S.carnet && !tableau() && ((scene().type === 'fight' && !fight().done) || (scene().type === 'puzzle' && !pz(scene().id).ok))
+  const map = { ArrowRight: 'next', PageDown: 'next', ArrowLeft: 'prev', PageUp: 'prev', Backspace: 'back', z: 'undo', Escape: 'cancel', d: 'fate', i: scene().type === 'puzzle' && 'hint', n: 'mj', f: 'full', m: 'son', t: 'texte', l: 'lum', s: 'save', o: 'open', c: 'carte', e: 'carnet' }
+  const sc = scene(), p = !r && !S.carte && !S.carnet && sc.type === 'puzzle' && sc.kind !== 'riddle' ? pz(sc.id) : null
   if (/^[1-6]$/.test(k) && r) dispatch('die', [k])
   else if (p && !p.ok && sc.vis && p.vis < sc.vis.length) { if (k === ' ' && !e.repeat) dispatch('vis'); else if (MJ && !rideau(sc) && k === 'ArrowRight') dispatch('next') }
   else if (p && !p.ok && /^[1-6]$/.test(k)) { if (!e.repeat && +k <= (sc.cards || sc.mirrors).length) dispatch(sc.cards ? 'card' : 'mir', [k - 1]) }

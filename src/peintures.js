@@ -1,15 +1,15 @@
 // Illustrations facultatives : scène → [fichier de images/, réglages]. Absentes, les décors dessinés restent.
-// x, y : décalage en % ; z : zoom ; c : point de l'image à centrer (0 à 1) ; m : miroir ; l : luminosité.
+// x, y : décalage en % ; z : zoom ; c : point de l'image à centrer (0 à 1) ; m : miroir ; l : luminosité ; f : filtre en plus.
 // Une règle pour tout le jeu : sur une illustration, pas de figure en relief par-dessus.
 const PEINTURES = {
   titre: ['toits', { l: .85 }], monde: ['brume'], heros: ['taverne', { l: .45 }], morgue: ['couloir'], anselm: ['couloir', { l: 1 }],
-  ville: ['ruelle', { l: .7 }], auberge: ['taverne', { l: .75 }], souvenirs: ['taverne', { l: .4 }], echoppe: ['taverne', { l: .6, z: 2.1, c: [.27, .5] }], kessel: ['bibliotheque'],
+  ville: ['ruelle', { l: .7 }], auberge: ['taverne', { l: .75, z: 1.6, c: [.44, .36] }], souvenirs: ['taverne', { l: .4 }], echoppe: ['taverne', { l: .6, z: 2.1, c: [.27, .5] }], kessel: ['bibliotheque'],
   squelettes: ['bibliotheque', { l: .5 }], coffre: ['bibliotheque', { l: .6 }], registre: ['bibliotheque'], incendie: ['incendie', { l: .85, z: 2.6, c: [.64, .2] }], fin1: ['incendie', { l: .5, z: 2.6, c: [.64, .2] }],
   // lieux d'Altdorf
-  griffon: ['taverne', { l: .7 }], boutique: ['taverne', { l: .6, z: 2.1, c: [.27, .5] }], marches: ['toits', { l: .6, z: 1.9, c: [.27, .6] }], temple: ['chapelle-morr', { l: .75, m: 1, z: 1.8, c: [.72, .45] }], marche: ['place', { l: .75 }], quais: ['goule', { l: .75, z: 2.1, c: [.76, .38] }],
-  logis: ['ruelle', { l: .5 }], egouts: ['couloir', { l: .75, z: 1.8, c: [.3, .55] }], apothicaire: ['bibliotheque', { l: .9, z: 2.2, c: [.77, .6] }], guet: ['garde-ville', { l: .7, z: 2.2, c: [.3, .5] }],
+  griffon: ['taverne', { l: .7, z: 1.6, c: [.44, .36] }], boutique: ['taverne', { l: .6, z: 2.1, c: [.27, .5] }], marches: ['toits', { l: .6, z: 1.9, c: [.27, .6] }], temple: ['chapelle-morr', { l: .75, m: 1, z: 1.8, c: [.72, .45] }], marche: ['place', { l: .75 }], quais: ['goule', { l: .75, z: 2.1, c: [.76, .38] }],
+  logis: ['ruelle', { l: .5 }], egouts: ['couloir', { l: .8, z: 1.7, c: [.5, .48], m: 1, f: 'sepia(1) hue-rotate(65deg) saturate(1.8)' }], apothicaire: ['bibliotheque', { l: .9, z: 2.2, c: [.77, .6] }], guet: ['garde-ville', { l: .7, z: 2.2, c: [.3, .5] }],
   peniche: ['goule', { l: .65, z: 2.1, c: [.76, .38] }], equipage: ['goule', { l: .5, z: 2.1, c: [.76, .38] }], naufrage: ['goule', { l: .55, z: 2.1, c: [.76, .38] }], fin1b: ['goule', { l: .8, z: 2.1, c: [.76, .38] }], cercueils: ['chapelle-morr', { l: .65, m: 1, z: 1.8, c: [.72, .45] }], miroir: ['chapelle-morr', { l: .55, m: 1, z: 1.8, c: [.72, .45] }], porteurs: ['chapelle-morr', { l: .5, m: 1, z: 1.8, c: [.72, .45] }], fin1c: ['chapelle-morr', { l: .8, m: 1, z: 1.8, c: [.72, .45] }],
-  tournee: ['taverne', { l: .75 }], payeur: ['taverne', { l: .6 }], fin1d: ['taverne', { l: .55 }],
+  tournee: ['taverne', { l: .75, z: 1.6, c: [.44, .36] }], payeur: ['taverne', { l: .6, z: 1.6, c: [.44, .36] }], fin1d: ['taverne', { l: .55, z: 1.6, c: [.44, .36] }],
   reveil: ['cathedrale', { l: .8 }], chapelle: ['cathedrale', { l: .6 }], village: ['hameau', { l: .65 }], chevalier: ['chateau', { l: .5 }], yasmina: ['bivouac', { l: .6 }], bazar: ['bivouac', { l: .7 }],
   cimetiere: ['goule', { l: .6, m: 1 }], dame: ['dame', { l: .6, m: 1, z: 1.3, x: 8, y: 14 }], crypte: ['couloir', { l: .6 }], scorpion: ['tombeau', { l: .55 }], coeur: ['sarcophage', { l: .8 }],
   poursuite: ['corbillard', { l: .7, z: 1.5, x: 22, y: 20 }], fin2: ['champs', { l: .5 }],
@@ -36,7 +36,7 @@ const Peinture = (() => {
     vider(); document.body.classList.toggle('peint', !!ok); document.body.classList.add('pret'); if (!ok) return
     const z = o.z || 1, [x, y] = o.c ? [(.5 - o.c[0]) * z * (o.m ? -100 : 100), (.5 - o.c[1]) * z * 100] : [o.x || 0, o.y || 0]
     const t = document.createElement('div'); t.className = 'toile'
-    t.innerHTML = `<div style="background-image:url(images/${f}.jpg);filter:brightness(${Math.min(1.15, (o.l ?? .85) * 1.3)});transform:translate(${x}%,${y}%) scale(${o.m ? -z : z},${z})"></div>`
+    t.innerHTML = `<div style="background-image:url(images/${f}.jpg);filter:brightness(${Math.min(1.15, (o.l ?? .85) * 1.3)}) ${o.f || ''};transform:translate(${x}%,${y}%) scale(${o.m ? -z : z},${z})"></div>`
     el.prepend(t); t.offsetWidth; t.classList.add('la')
   }
   const vignette = (n, cls = '') => { const v = VIGNETTES[n]; if (!v || MJ || LIVRET || !vu[v[0]]) return ''

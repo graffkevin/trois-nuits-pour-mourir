@@ -98,7 +98,8 @@ const SCENES = [
     'La magie existe. Elle rend fou, quand elle ne tue pas avant. Ceux qui la pratiquent sans permis finissent sur un bûcher.',
     'Et sous la terre, les morts dorment. En principe.'],
     notes: { min: '3 min', but: 'Donner juste assez de décor. Ils ne connaissent pas l’univers : c’est parfait, leurs personnages non plus.', faire: [
-      'À l’écran, les joueurs n’ont que l’image et le titre : c’est toi qui racontes. La touche T affiche le texte si tu préfères.',
+      'À l’écran, les joueurs n’ont que l’image et le titre : tu racontes, puis « Montrer les choix » quand tu as fini. La touche T affiche le texte si tu préfères.',
+      'Leur carnet (touche E) retient les indices tout seul. Montre-le quand ils sont perdus.',
       'S’ils posent des questions : l’Empire ressemble à l’Allemagne de la Renaissance, en plus sale et avec des monstres.'],
       coince: 'Passe vite si vous connaissez déjà l’univers.' } },
 
