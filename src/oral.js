@@ -67,10 +67,10 @@ const DIRE = {
       { ok: 'Il a séché de l’intérieur, en une seconde. Il n’a pas eu le temps de poser son verre.', prix: 'Tu secoues la main. Le sable revient.', ko: 'Tu fais quoi du nez ? Je note.' },
       { ok: 'Quatre sceaux, un poème gravé. Mais ce sera pour plus tard : on marche derrière vous.', prix: 'La maison entière a tremblé. Et dans le couloir, quelqu’un a répondu.', ko: 'La porte va très bien, merci pour elle.' }] },
   ville: {
-    avant: ['Voilà, vous êtes libres. Vous avez la soirée, et une seule question : qui vous a tués ?', 'Ici, il n’y a pas de bon ordre. Vous allez où vous voulez, ensemble ou chacun de votre côté.'],
+    avant: ['Voilà, vous êtes libres. Vous avez jusqu’à l’aube, et une seule question : qui vous a tués ?', 'Ici, il n’y a pas de bon ordre. Chaque endroit vous donnera des pistes, et vous suivrez celles qui vous plaisent. La fin dépend de vous.'],
     apres: ['Alors, on commence par quoi ?'],
     si: [['Ils se séparent', 'Très bien, on fait chacun son tour. Toi, tu vas où ?'], ['Ils ne savent pas quoi faire', 'Vous avez une ardoise de taverne, une adresse, et personne ne vous attend pour dîner. Qu’est-ce qui vous intrigue le plus ?'],
-      ['Ils veulent aller ailleurs', 'Bien sûr que ça existe. Décris-moi la porte. (Regarde « Ils vont ailleurs », plus bas.)'], ['Ils veulent juste se poser', 'Vous trouvez un banc, sous un porche. La neige tombe. De quoi parlez-vous ?'], ['Il reste 50 minutes', 'Les cloches sonnent onze heures. Là-haut, une lumière bleue vient de s’allumer dans la maison Kessel.']] },
+      ['Ils veulent aller ailleurs', 'Bien sûr que ça existe. Décris-moi la porte. (Regarde « Ils vont ailleurs », plus bas.)'], ['Ils veulent juste se poser', 'Vous trouvez un banc, sous un porche. La neige tombe. De quoi parlez-vous ?'], ['Il reste une heure de jeu', 'Au bout de la rue, un homme en noir vous salue, puis s’éloigne sans se presser. Vous le suivez ? (Bouton « Lancer une fin », plus bas.)']] },
   squelettes: {
     avant: ['Trois squelettes en armure sortent des vitrines. Ils ont l’air de très mauvaise humeur. Combat !'],
     apres: ['Chacun joue une fois : tu choisis un ennemi, tu lances deux dés pour toucher, puis un dé pour les dégâts.', 'Une astuce : si vous frappez tous le même, chaque coup fait 2 dégâts de plus que le précédent. Parlez-vous.', 'Quand ce sera leur tour, c’est vous qui lancerez pour esquiver. Moi, je ne lance rien, je regarde.'],
@@ -93,9 +93,74 @@ const DIRE = {
       { ok: 'Une fenêtre ! Mais le plafond craque. Quelqu’un, vite !', prix: 'La fenêtre est de l’autre côté du feu. Et le plafond craque !', ko: 'Un autre voit la fenêtre, derrière les livres. Et le plafond craque !' },
       { ok: 'Tu tiens. Tes bras tremblent. Il faut que quelqu’un saute, maintenant.', prix: 'Ça sent le poil brûlé. Sautez !', ko: 'Tu es par terre, la poutre aussi. La voie est libre. Sautez !' },
       { ok: 'Vous êtes un tas, dans la neige. Un tas vivant.', prix: 'Tu as des épines à des endroits dont on ne parlera pas.', ko: 'Tu as creusé un trou à ta forme. Les autres tombent dedans.' }] },
+  peniche: {
+    avant: ['Le brouillard avale tout. À partir de maintenant, on chuchote. Vous aussi.'],
+    apres: ['L’homme en noir est à vingt pas. Il ne vous a pas vus. Qui fait quoi ?'],
+    si: [['Ils appellent l’homme en noir', 'Il lève un doigt, sans se retourner. « Une minute. Je compte. »'], ['Ils parlent aux rameurs', 'Le premier ouvre la bouche. Il en sort un petit poisson.'], ['Ils veulent repartir', 'Vous vous retournez. Le quai est déjà loin.']],
+    suites: [
+      { ok: 'Vous êtes assis entre deux noyés. Lequel de vous a le fou rire ?', prix: 'Elle flotte. Elle vous suit.', ko: 'Tu es trempé, et le noyé qui t’a repêché te tapote le dos.' },
+      { ok: 'Le rameur d’à côté te fait un signe de tête. Un collègue.', prix: 'Elle est fendue. Elle a aussi une moule.', ko: 'Tous les visages se tournent vers toi. Lentement.' },
+      { ok: 'Une livraison. Royale. Et trois verres. Ça vous rappelle quelque chose ?', prix: 'Ton écriture. Tu ne te souviens pas d’avoir écrit ça.', ko: 'Tu penches la tête. Non. Ça n’aide pas.' }] },
+  equipage: {
+    avant: ['Les rames tombent. Les noyés se lèvent, et l’eau leur sort des manches. Combat !'],
+    apres: ['Chacun joue une fois : tu choisis un ennemi, tu lances deux dés pour toucher, puis un dé pour les dégâts.', 'Une astuce : si vous frappez tous le même, chaque coup fait 2 dégâts de plus que le précédent. Parlez-vous.', 'Quand ce sera leur tour, c’est vous qui lancerez pour esquiver. Moi, je ne lance rien, je regarde.'],
+    si: [['Ils jettent un ennemi par-dessus bord', 'Il coule. Puis il remonte par l’autre côté. Il a l’habitude. (Accorde quand même le bonus +1.)'], ['Ils veulent sauter à l’eau', 'L’eau est noire, glacée, et elle bouge dans le mauvais sens.'], ['Ça traîne', 'Une vague balaie le pont. Il en manque un. (Bouton « Terminer le combat ».)']] },
+  naufrage: {
+    avant: ['L’homme en noir vous regarde enfin. Il a l’air fatigué.'],
+    apres: ['Vous coulez. Un bouche le trou, un tient la barre, un lance l’amarre. Qui fait quoi ? Vite !', 'Celui qui réussit bien aide le suivant.'],
+    si: [['Ils attaquent l’homme en noir', 'Ta main traverse sa manche. Du sable. « Je ne suis pas venu en personne. Je ne suis pas idiot. »'], ['Ils veulent sauver la caisse', 'Elle pèse le poids d’un cheval. Elle coule comme un cheval.'], ['« Je ne sais pas nager »', 'C’est le moment d’apprendre.']],
+    suites: [
+      { ok: 'Ça tient ! Mais vous tournez sur vous-mêmes. Quelqu’un à la barre !', prix: 'Tu es assis sur le trou. Ne bouge plus. Quelqu’un à la barre !', ko: 'L’eau est aux genoux. Quelqu’un à la barre, vite !' },
+      { ok: 'Le chien se rapproche. L’amarre, maintenant !', prix: 'BAM. Vous avez trouvé la rive. L’amarre, maintenant !', ko: 'Quelqu’un crie « Par là ! » depuis le quai. L’amarre, maintenant !' },
+      { ok: 'Vous remontez la corde, un par un. Derrière vous, plus de péniche.', prix: 'Ça tire. Ça brûle. Mais vous sortez.', ko: 'Un tonneau passe. Vous vous accrochez à trois. Il est très patient.' }] },
+  fin1b: {
+    avant: ['Il fait presque jour. Vous claquez des dents. C’est fini.'],
+    apres: ['Laisse un vrai silence, puis : « On s’arrête là. »', 'Et maintenant, la remise des prix.', 'Il y avait quatre fins. Vous avez trouvé celle du fleuve. Alors, pourquoi êtes-vous revenus, à votre avis ?'],
+    si: [['« Quoi ? Mais pourquoi ? »', 'Bonne question.'], ['« Et la péniche ? »', 'Au fond. Mais la caisse était déjà vide.'], ['Ils veulent continuer', 'Je sais. C’est exactement pour ça que je m’arrête.']] },
+  cercueils: {
+    avant: ['Allongez-vous, ou fermez les yeux. Le satin est doux. Quelqu’un a mis un petit coussin.', 'Chut. Il arrive.'],
+    apres: ['Il est juste au-dessus de vous. Qui fait quoi, sans bouger les lèvres ?'],
+    si: [['Quelqu’un rit', 'Un mort qui rit, ça s’entend. Lance deux dés, Présence, difficulté 8. (Jet libre.)'], ['Ils se lèvent', 'Cinquante personnes crient. Lui, non. Il sort un carnet.'], ['Ils écoutent le discours', '« … et Otto, qui aimait tant les oiseaux. » Personne ici ne s’appelle Otto.']],
+    suites: [
+      { ok: 'Le prêtre verse une larme. Tu es très beau, en mort.', prix: 'Une dame murmure : « On dirait qu’il pleure. » Oui, madame.', ko: 'L’homme en noir penche la tête. « Tiens », dit-il.' },
+      { ok: 'Trois corps, à livrer. Il parle de vous. Comme d’un meuble.', prix: 'Il ne dit rien. Il sourit, un tout petit peu.', ko: 'Vous vous tenez la main. C’est long.' },
+      { ok: 'Il ne comprend pas. Retenez ça : il ne comprend pas non plus.', prix: 'Aïe. Interdit de dire aïe.', ko: 'Tu as très envie de chanter avec lui.' }] },
+  miroir: {
+    avant: ['Il s’accroupit. Vous sentez son haleine. Elle ne sent rien.'],
+    apres: ['Une seule décision pour vous trois. À voix basse.'],
+    si: [['Ils ne sont pas d’accord', 'Le miroir descend. Trois, deux, un…'], ['Ils ont une autre idée', 'Très bien. Fais-la. (Choisis la réponse la plus proche, il finira par appeler les porteurs.)']],
+    suites: [{ ok: 'Personne n’avait pensé aux chaussettes.' }, { ok: 'Vous tenez une manche vide. Et il rit, quelque part.' }, { ok: 'Le buffet est à vous, du coup.' }] },
+  porteurs: {
+    avant: ['Les porteurs laissent tomber leurs capuches. Ils sont très maigres. Ils sont même très, très maigres. Combat !'],
+    apres: ['Chacun joue une fois : tu choisis un ennemi, tu lances deux dés pour toucher, puis un dé pour les dégâts.', 'Une astuce : si vous frappez tous le même, chaque coup fait 2 dégâts de plus que le précédent. Parlez-vous.', 'Quand ce sera leur tour, c’est vous qui lancerez pour esquiver. Moi, je ne lance rien, je regarde.'],
+    si: [['Ils se battent avec le mobilier', 'Un couvercle de cercueil ? Le tien ? Parfait. Ajoute 1. (Bouton +1.)'], ['Ils veulent fuir', 'Les portes sont coincées par les couronnes de fleurs. Vous étiez très aimés.'], ['Ça traîne', 'Le grand lustre grince. Puis il ne grince plus. (Bouton « Terminer le combat ».)']] },
+  fin1c: {
+    avant: ['Il fait presque jour. Vous respirez. C’est fini.'],
+    apres: ['Laisse un vrai silence, puis : « On s’arrête là. »', 'Et maintenant, la remise des prix.', 'Il y avait quatre fins. Vous avez trouvé celle des obsèques. Alors, pourquoi êtes-vous revenus, à votre avis ?'],
+    si: [['« Quoi ? Mais pourquoi ? »', 'Bonne question.'], ['« On nous enterre pour de vrai ? »', 'Le prêtre a déjà fermé son livre.'], ['Ils veulent continuer', 'Je sais. C’est exactement pour ça que je m’arrête.']] },
+  tournee: {
+    avant: ['Vous posez vos manteaux. Dehors, il y a un mystère. Ici, il y a de la bière. Levez vos verres.'],
+    apres: ['Une cadence, une chanson, une danse. Qui commence ? Celui qui réussit bien chauffe la salle pour le suivant.', 'Et entre deux : si c’était votre dernière soirée, vous diriez quoi aux deux autres ?'],
+    si: [['Ils veulent reprendre l’enquête', 'Greta hausse les épaules. « À cette heure-ci ? C’est l’enquête qui va venir à vous. »'], ['Ils invitent Greta à danser', 'Elle accepte. Vous n’avez pas dansé : vous avez été dansé.'], ['Ils chantent pour de vrai', 'Encore ! Un point de Destin pour tout le monde. (Boutons + du Destin.)']],
+    suites: [
+      { ok: 'Il est très sérieux, pour la main. À qui la chanson ?', prix: 'Ton coude ne plie plus que dans un sens. À qui la chanson ?', ko: 'La bassine était propre, au moins ? À qui la chanson ?' },
+      { ok: 'C’est quoi, le refrain ? Chantez-le. Et qui monte sur la table ?', prix: 'Le caillou a le rythme. Qui monte sur la table ?', ko: 'Le chat salue. Qui monte sur la table ?' },
+      { ok: 'Dernier verre. La salle se vide, doucement.', prix: 'Greta note quelque chose sur l’ardoise. La salle se vide, doucement.', ko: 'Tu regardes le plafond. Il est joli. La salle se vide, doucement.' }] },
+  payeur: {
+    avant: ['Plus personne. Juste vous, et lui. Il a mis un dessous de verre.'],
+    apres: ['Il vous doit bien ça. Une question chacun, ou un geste. Qui commence ?'],
+    si: [['Ils l’attaquent', 'Ton coup traverse du sable. Sa voix continue, sans se presser : « … et donc, je disais. »'], ['« Pourquoi on est revenus ? »', '« Je n’en sais rien », dit-il. Et pour la première fois, il a l’air vexé.'], ['Ils lui demandent son nom', '« Nous avons passé une soirée entière ensemble. Deux, maintenant. Je suis un peu blessé. »'], ['Ils trinquent avec lui', 'Il trinque. Il regarde chacun dans les yeux. Il est très bien élevé.']],
+    suites: [
+      { ok: 'Signé quoi ? Il ne répondra pas. Ce n’était pas ta question.', prix: 'Il remet ta chope sur le dessous de verre.', ko: 'Et tu es vraiment triste, maintenant.' },
+      { ok: 'Il te regarde comme un professeur. Un professeur qui t’a tué.', prix: 'Il sort un petit carnet. Il écrit ton nom.', ko: 'Il pousse son verre vers toi. « Finissez, je vous en prie. »' },
+      { ok: 'État neuf. Vous le prenez comment ?', prix: 'Une pièce de cuivre. Il pense que tu l’as méritée.', ko: 'Ta main ressort. Il y a du sable jusqu’au coude.' }] },
+  fin1d: {
+    avant: ['Il fait presque jour. Le feu est presque éteint. Vous êtes bien.'],
+    apres: ['Laisse un vrai silence, puis, tout bas : « On s’arrête là. »', 'Et maintenant, la remise des prix.', 'Il y avait quatre fins. Vous avez trouvé celle de la taverne. Alors, pourquoi êtes-vous revenus, à votre avis ?'],
+    si: [['« Quoi ? Mais pourquoi ? »', 'Bonne question.'], ['« C’était la bière ? »', 'Non. Greta serait très vexée.'], ['Ils veulent continuer', 'Je sais. C’est exactement pour ça que je m’arrête.']] },
   fin1: {
     avant: ['Il fait presque jour. Vous respirez. C’est fini.'],
-    apres: ['Laisse un vrai silence, puis : « On s’arrête là. »', 'Et maintenant, la remise des prix.', 'Chacun sa théorie : pourquoi êtes-vous revenus, à votre avis ?'],
+    apres: ['Laisse un vrai silence, puis : « On s’arrête là. »', 'Et maintenant, la remise des prix.', 'Il y avait quatre fins. Vous avez trouvé celle du feu. Alors, pourquoi êtes-vous revenus, à votre avis ?'],
     si: [['« Quoi ? Mais pourquoi ? »', 'Bonne question.'], ['« On est morts pour de vrai ? »', 'Votre cœur s’est arrêté. Encore.'], ['Ils veulent continuer', 'Je sais. C’est exactement pour ça que je m’arrête.']] },
   reveil: {
     avant: ['Avant de reprendre : qui me raconte la dernière fois ? Et vos théories, elles ont changé ?', 'Bien. Fermez les yeux. Vous connaissez la procédure.'],
@@ -253,6 +318,14 @@ const DIRE = {
     si: [['« On refait quand ? »', 'Nagash vous a vus. Il n’oublie jamais un visage.']] },
 }
 
+// Selon la fin de la première nuit, à relire en ouvrant la deuxième
+const RAPPEL = {
+  1: 'La maison Kessel a brûlé. Vous êtes morts dans la neige, à l’aube, avec des sourcils en moins.',
+  2: 'La péniche noire a coulé. Vous êtes morts sur la berge, à l’aube, trempés.',
+  3: 'Vous vous êtes battus à votre propre enterrement. Vous êtes morts à l’aube, dans vos cercueils. Le prêtre a apprécié.',
+  4: 'Vous avez bu avec votre assassin. Vous êtes morts à l’aube, la tête sur la table, sous une couverture.',
+}
+
 // Valable partout
 const DIRE_PARTOUT = [
   ['Personne ne parle', '{x}, tu regardes autour de toi. Qu’est-ce que tu remarques en premier ?'],
@@ -308,10 +381,12 @@ const maintenant = () => {
     if (v === 'ko' && fate(h)) dit(`À ${n}`, `Tu peux dépenser un point de Destin pour relancer. Il t’en reste ${fate(h)}.`)
     return out
   }
+  if (sc.id === 'reveil' && !S.step && RAPPEL[S.res.fin]) dit('La dernière fois', RAPPEL[S.res.fin])
   const res = Array.isArray(S.res[sc.id]) ? S.res[sc.id] : [], der = res[res.length - 1]
   if (sc.type === 'lieux' && S.flash) dit('Fermé, lis', S.flash)
   if (sc.type === 'lieux' && S.lieu != null) { const ici = res.filter(x => sc.opts[x.k].l === S.lieu), x = ici[ici.length - 1]
-    if (x) { if (sc.opts[x.k].auto) { dit('Lis', x.txt); dit('Puis', suite(x.k, 'ok')) } dit('Relance', 'Vous restez encore un peu ici, ou vous allez ailleurs ?') } }
+    if (x) { if (sc.opts[x.k].auto) { dit('Lis', x.txt); dit('Puis', suite(x.k, 'ok')) } dit('Relance', 'Vous restez encore un peu ici, ou vous allez ailleurs ?') }
+    const l = sc.lieux[S.lieu]; if (l.vers) dit('Les pistes', `${l.vers.map(v => v[1]).join('. ')}. Vous suivez quoi ?`) }
   if (sc.type === 'lieux' && S.lieu == null && Object.keys(S.res).some(k => sc.lieux.some(l => k === 'vu' + l.id || k === 'vu' + l.va))) dit('De retour', 'Vous revoilà dehors. Où allez-vous, maintenant ?')
   if (sc.type === 'approach' && der) {
     if (sc.opts[der.k].auto) { dit('Lis', der.txt); dit('Puis', suite(der.k, 'ok')) }

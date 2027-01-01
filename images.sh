@@ -33,5 +33,7 @@ garde https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1004919
 salle https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/774241/ss_c88820145c291a8915e686d0bb225916eb926e1a.1920x1080.jpg
 rituel https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/774241/ss_904732a798a99389f4478ccd3cd673a015547a1b.1920x1080.jpg
 chaos https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/774241/ss_85a03104662b0b6d5274043214a804e17c7ccb3a.1920x1080.jpg
+garde-ville https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/450812/ss_52ff29d2eca026cda318eca0d9da2fda6f2cdea6.1920x1080.jpg
+rats https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/276810/ss_113be23ef6c28b6fc1a37998267ed890b027df64.1920x1080.jpg
 portail https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1004919/ss_e035cfc56e0509b3930ff598ffd3ac4c109f44a5.1920x1080.jpg
 FIN

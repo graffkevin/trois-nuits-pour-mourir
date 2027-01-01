@@ -188,3 +188,7 @@ body[data-t=puzzle] #peinture .voile,body[data-t=fight] #peinture .voile,body[da
 #peinture .eclat{opacity:0;mix-blend-mode:screen}.sansfig .portrait{visibility:hidden}.mj #peinture,.livret #peinture{display:none}
 @media(prefers-reduced-motion:reduce){.toile{animation:none}}
 body:not(.pret):not(.mj):not(.livret) #decor{opacity:0}.peint #decor{opacity:0}#decor{transition:opacity .6s}
+
+.pistes{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:1rem;margin-top:1.6rem}.piste{text-align:left;background:rgba(12,9,16,.84);border:0;border-left:.35rem solid var(--or);padding:.8rem 1.2rem;display:grid;align-content:start;gap:.2rem}
+.piste span{font:italic 2rem/1.15 var(--texte)}.piste strong{font:400 2.7rem/1.05 var(--titre);color:var(--or)}.piste.vu{border-left-color:var(--jade)}.piste.vu strong{color:var(--jade)}.piste.grave{border-left-color:#c4402c}.piste.grave strong{color:#ff8a66}.piste.clos{opacity:.55}
+.mj .pistes{grid-auto-flow:row;gap:6px}.mj .piste span{font-size:15px}.mj .piste strong{font-size:17px}.mj .fins{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mj .fins button{text-align:left;display:grid;gap:2px}.mj .fins small{opacity:.8}

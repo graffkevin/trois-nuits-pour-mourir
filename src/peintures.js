@@ -4,6 +4,11 @@ const PEINTURES = {
   titre: ['toits', { l: .85 }], monde: ['brume'], heros: ['taverne', { l: .45 }], morgue: ['couloir'], anselm: ['chapelle-morr', { l: .6 }],
   ville: ['ruelle', { l: .7 }], auberge: ['taverne', { l: .75 }], souvenirs: ['taverne', { l: .4 }], echoppe: ['place', { l: .6 }], kessel: ['bibliotheque'],
   squelettes: ['squelettes', { l: .6 }], coffre: ['bibliotheque', { l: .6 }], registre: ['bibliotheque'], incendie: ['incendie', { l: .7 }], fin1: ['brume', { l: .6 }],
+  // lieux d'Altdorf
+  griffon: ['taverne', { l: .7 }], boutique: ['place', { l: .5 }], marches: ['toits', { l: .6 }], temple: ['chapelle-morr', { l: .7 }], marche: ['place', { l: .75 }], quais: ['brume', { l: .75 }],
+  logis: ['ruelle', { l: .5 }], egouts: ['rats', { l: .65 }], apothicaire: ['bibliotheque', { l: .8 }], guet: ['garde-ville', { l: .7 }],
+  peniche: ['goule', { l: .6 }], equipage: ['goule', { l: .55 }], naufrage: ['goule', { l: .5 }], fin1b: ['brume', { l: .6 }], cercueils: ['chapelle-morr', { l: .65 }], miroir: ['chapelle-morr', { l: .5 }], porteurs: ['chapelle-morr', { l: .55 }], fin1c: ['chapelle-morr', { l: .55 }],
+  tournee: ['taverne', { l: .75 }], payeur: ['taverne', { l: .6 }], fin1d: ['taverne', { l: .55 }],
   reveil: ['cathedrale', { l: .8 }], chapelle: ['cathedrale', { l: .6 }], village: ['hameau', { l: .65 }], chevalier: ['chateau', { l: .5 }], yasmina: ['bivouac', { l: .6 }], bazar: ['bivouac', { l: .7 }],
   cimetiere: ['goule', { l: .6, m: 1 }], dame: ['dame', { l: .6, m: 1, z: 1.3, x: 8, y: 14 }], crypte: ['couloir', { l: .6 }], scorpion: ['tombeau', { l: .55 }], coeur: ['sarcophage', { l: .8 }],
   poursuite: ['corbillard', { l: .7, z: 1.5, x: 22, y: 20 }], fin2: ['champs', { l: .5 }],

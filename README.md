@@ -20,7 +20,9 @@ Projet amical non officiel : textes et dessins originaux.
 
 **Illustrations** : `./images.sh` télécharge des captures officielles des jeux Warhammer dans `images/` (usage privé, hors du dépôt). Garder ce dossier à côté de la page. Sans lui, le jeu affiche ses propres décors. Pour changer une image, remplacer le fichier du même nom ; la liste par scène est dans `src/peintures.js`.
 
-**Trois histoires** : une enquête à Altdorf, un village de Bretonnie où plus rien ne meurt, puis le désert, où tout se relie. Dans chacune, les joueurs explorent les lieux librement, dans l'ordre qu'ils veulent.
+**Trois histoires** : une enquête à Altdorf, un village de Bretonnie où plus rien ne meurt, puis le désert, où tout se relie. Dans chacune, les joueurs explorent les lieux librement, dans l'ordre qu'ils veulent. À Altdorf, chaque lieu ouvre des pistes vers d'autres (`vers`, dans `src/scenario.js`), l'heure avance à chaque nouveau lieu, et la soirée a quatre fins.
+
+**Sauvegarde** : elle retient le nom des scènes et des lieux, pas leur numéro. On peut donc ajouter des scènes entre deux soirées, mais pas changer leurs `id`.
 
 **Énigmes** : le clavier passe aux joueurs, chacun a ses touches (1 à 6) à sa couleur. Les notes du MJ se cachent pendant ce temps.
 

@@ -1,6 +1,6 @@
 // État du jeu, règles, affichage. La fenêtre MJ (#mj) affiche le même état et renvoie ses clics au spectacle.
 const MJ = location.hash === '#mj', LIVRET = location.hash === '#livret'
-const KEY = 'trois-nuits-2'
+const KEY = 'meme-pas-morts-3', VERSION = 3
 const $ = s => document.querySelector(s)
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]))
 // Typographie : l'espace avant « ? ! : ; » et dans les guillemets ne doit jamais couper la ligne
@@ -11,17 +11,28 @@ SCENES.filter(s => s.type === 'lieux').forEach(s => {
   s.lieux.push({ id: 'ailleurs' + s.act, ailleurs: 1, ic: 'etoile', n: 'Ailleurs', d: 'Vous avez une autre idée ? Dites-la.', x: 91, y: 90, p: ['Personne ne vous a parlé de cet endroit. C’est vous qui l’avez voulu. Décrivez ce que vous cherchez.'], q: ['Décris-moi l’endroit. Qu’est-ce que tu vois en premier ?'], gens: [] })
   s.opts = s.lieux.flatMap((l, k) => (l.opts || []).map(o => ({ ...o, l: k }))) })
 const clone = o => JSON.parse(JSON.stringify(o))
-const fresh = () => ({ i: 0, step: 0, heroes: [0, 1, 2].map(k => ({ name: '', sp: k, ca: k, lot: {}, lost: 0, up: 0, spent: 0 })), res: {}, pz: {}, fights: {}, fx: [], roll: null, pick: null, flash: '', log: [], or: 10, butin: [], prix: {}, lieu: null, reprise: 0 })
+const fresh = () => ({ v: VERSION, i: 0, step: 0, heroes: [0, 1, 2].map(k => ({ name: '', sp: k, ca: k, lot: {}, lost: 0, up: 0, spent: 0 })), res: {}, pz: {}, fights: {}, fx: [], roll: null, pick: null, flash: '', log: [], or: 10, butin: [], prix: {}, lieu: null, reprise: 0 })
 
 // Une sauvegarde venue d'un fichier peut être abîmée : on vérifie ce dont l'affichage dépend
 const int = (v, a, b) => Number.isInteger(v) && v >= a && v <= b
-const valid = s => !!s && int(s.i, 0, SCENES.length - 1) && int(s.reprise ?? 0, 0, SCENES.length - 1) && (s.lieu == null || int(s.lieu, 0, (SCENES[s.i].lieux?.length ?? 0) - 1)) && int(s.step, 0, 9) && Array.isArray(s.heroes) && s.heroes.length === 3
+const valid = s => s?.v === VERSION && int(s.i, 0, SCENES.length - 1) && int(s.reprise ?? 0, 0, SCENES.length - 1) && (s.lieu == null || int(s.lieu, 0, (SCENES[s.i].lieux?.length ?? 0) - 1)) && int(s.step, 0, 9) && Array.isArray(s.heroes) && s.heroes.length === 3
   && s.heroes.every(h => typeof h?.name === 'string' && int(h.sp, 0, SPECIES.length - 1) && int(h.ca, 0, CAREERS.length - 1) && [h.lost, h.up, h.spent].every(n => int(n, 0, 999))
     && h.lot && Object.values(h.lot).every(n => int(n, 1, 6))) && ['res', 'pz', 'fights'].every(k => s[k] && typeof s[k] === 'object') && Array.isArray(s.fx)
   && int(s.or ?? 0, 0, 9999) && s.heroes.every(h => (h.inv || []).every(k => k in ITEMS)) && (s.butin || []).every(k => k in ITEMS)
 
+// La sauvegarde retient le nom de la scène et du lieu : l'histoire peut changer entre deux soirées sans la casser.
+// Scène disparue, ou sauvegarde d'avant les noms : on garde les héros, l'or et les objets, et on repart de l'accueil
+const reperes = s => ({ ou: SCENES[s.i].id, rep: SCENES[s.reprise || 0].id, la: SCENES[s.i].lieux?.[s.lieu]?.id ?? null })
+const migrer = s => {
+  if (!s || typeof s !== 'object') return s
+  const i = SCENES.findIndex(x => x.id === s.ou)
+  if (i < 0) return { ...fresh(), heroes: s.heroes, or: s.or ?? 10, butin: s.butin || [] }
+  const l = s.la == null ? -1 : SCENES[i].lieux?.findIndex(x => x.id === s.la) ?? -1
+  return { ...s, v: VERSION, i, lieu: l < 0 ? null : l, reprise: Math.max(0, SCENES.findIndex(x => x.id === s.rep)) }
+}
+
 let S = fresh(), undo = [], lastScene = -1, mjWin = null
-try { const s = JSON.parse(localStorage.getItem(KEY)); if (valid(s)) S = { ...fresh(), ...s } } catch { /* sauvegarde illisible : on repart de zéro */ }
+try { const s = migrer(JSON.parse(localStorage.getItem(KEY) || localStorage.getItem('trois-nuits-2'))); if (valid(s)) S = { ...fresh(), ...s } } catch { /* sauvegarde illisible : on repart de zéro */ }
 
 // ── Héros
 const voc = h => VOCATIONS[h.lot.voc - 1] || {}
@@ -59,15 +70,24 @@ const goto = i => {
   S.i = Math.max(0, Math.min(SCENES.length - 1, i)); S.step = 0; S.roll = null; S.pick = null; S.flash = ''; S.lieu = null; S.carte = false; S.res['vu' + scene().id] = 1
   const sc = scene(); if (sc.rest && !S.res['rest' + sc.id]) { S.res['rest' + sc.id] = 1; S.heroes.forEach(h => { h.lost = 0 }) }
   if (sc.type === 'fight') fight()
+  if (sc.issue) S.res.fin = sc.issue
 }
+const suivante = sc => sc.suite ? idx(sc.suite) : S.i + 1
+// Fin d'une visite : retour à la carte, ou au carrefour de pistes du lieu
+const retour = sc => { goto(idx(sc.retour)); const k = scene().lieux.findIndex(l => l.id === sc.carrefour); if (k >= 0) S.lieu = k; return 'page' }
 
 // ── Lieux : on va où on veut, et une scène ouverte depuis la carte y ramène
 const idx = id => SCENES.findIndex(s => s.id === id)
-const ouvert = l => !l.si || !!S.res['vu' + l.si]
+const vuLieu = l => !!S.res['vu' + (l.va || l.id)]
+// Ville en réseau : chaque lieu mène à d'autres (`vers`), chaque nouveau lieu prend une heure, les fins s'ouvrent à l'heure dite
+const RESEAU = SCENES.find(s => s.reseau)
+const visites = () => RESEAU.lieux.filter(l => !l.fin && vuLieu(l)).length
+const HEURES = ['Huit heures du soir', 'Neuf heures du soir', 'Dix heures du soir', 'Onze heures du soir', 'Minuit', 'Une heure du matin', 'Deux heures du matin', 'Trois heures du matin', 'Quatre heures du matin', 'Cinq heures du matin', 'L’aube approche', 'L’aube est là']
+const heure = () => HEURES[Math.min(visites(), HEURES.length - 1)]
+const ouvert = l => (!l.si || !!S.res['vu' + l.si]) && (!l.min || visites() >= l.min)
 const possede = k => S.butin.includes(k) || S.heroes.some(h => (h.inv || []).includes(k))
 const carteJoueurs = sc => S.heroes.some(h => (h.inv || []).includes(sc.carte))
-const vuLieu = l => !!S.res['vu' + (l.va || l.id)]
-const connu = (sc, l) => carteJoueurs(sc) || (ouvert(l) || l.fin) && (!l.cache || S.res['su' + l.id])
+const connu = (sc, l) => sc.reseau ? !l.hors && (carteJoueurs(sc) || l.depart || l.ailleurs || vuLieu(l) || !!S.res['su' + l.id] || sc.lieux.some(x => vuLieu(x) && x.vers?.some(v => v[0] === l.id))) : carteJoueurs(sc) || (ouvert(l) || l.fin) && (!l.cache || S.res['su' + l.id])
 const plan = act => SCENES.find(s => s.type === 'lieux' && s.act === act)
 const depuis = sc => { const h = plan(sc.act); return h?.lieux.some(l => l.va === sc.id) ? h : null }
 
@@ -150,19 +170,19 @@ const ACT = {
     if (S.pick != null) { S.pick = null; return }
     if (S.carte) { S.carte = false; return 'page' }
     const sc = scene(); if (sc.type === 'lieux') { if (S.lieu != null) { S.lieu = null; S.flash = ''; return 'page' } S.flash = 'Choisissez un lieu.'; return 'tick' }
-    if (S.step < steps(sc) - 1) { S.step++; return 'tick' } if (sc.retour) return goto(idx(sc.retour)); if (S.i < SCENES.length - 1) goto(S.i + 1) },
+    if (S.step < steps(sc) - 1) { S.step++; return 'tick' } if (sc.retour) return retour(sc); if (S.i < SCENES.length - 1) goto(suivante(sc)) },
   home: () => { const i = S.i; if (i) { goto(0); S.reprise = i } },
   reprendre: () => { if (S.reprise) goto(S.reprise) },
   carte: () => { const h = plan(scene().act); if (!h || !S.i) return; if (!carteJoueurs(h)) { S.flash = 'Il vous manque une carte.'; return 'tick' } S.carte = !S.carte; return 'page' },
   lieu: (k, act) => { const h = act == null ? scene() : plan(+act), l = h?.lieux?.[k]; if (!l) return; const force = act != null
-    if (!ouvert(l) && !force) { S.flash = l.non || 'Pas encore.'; return 'ko' }
-    if (l.va) return goto(idx(l.va)); if (S.i !== idx(h.id)) goto(idx(h.id)); S.carte = false; S.lieu = +k; S.pick = null; S.flash = ''; S.res['vu' + l.id] = 1; note('Lieu', { lieu: l.n }); return 'page' },
+    if (!ouvert(l) && !force) { S.flash = l.min && visites() < l.min ? `Il n’est que ${petit(heure())}. Quelque chose vous dit de revenir à partir de onze heures.` : l.non || 'Pas encore.'; return 'ko' }
+    if (l.va && !(l.revu && S.res['vu' + l.revu])) return goto(idx(l.va)); if (S.i !== idx(h.id)) goto(idx(h.id)); S.carte = false; S.lieu = +k; S.pick = null; S.flash = ''; S.res['vu' + l.id] = 1; note('Lieu', { lieu: l.n }); return 'page' },
   su: id => { S.res['su' + id] = S.res['su' + id] ? 0 : 1; return 'tick' },
   effacer: () => { const sc = scene(), p = pz(sc.id); if (p.ok) return; p.sel.pop(); return 'tick' },
   prev: () => { if (S.roll) { S.roll = null; return } if (S.carte) { S.carte = false; return } if (S.lieu != null) { S.lieu = null; return } if (S.step > 0) S.step--; else if (depuis(scene())) goto(idx(depuis(scene()).id)); else { goto(S.i - 1); S.step = steps(scene()) - 1 } },
   go: i => goto(+i),
   act: n => goto(SCENES.findIndex(s => s.act === +n && (+n || s.id === 'monde'))),
-  load: s => { if (!valid(s)) return 'ko'; S = { ...fresh(), ...clone(s), roll: null, pick: null }; lastScene = -1; return 'page' },
+  load: s => { s = migrer(s); if (!valid(s)) return 'ko'; S = { ...fresh(), ...clone(s), roll: null, pick: null }; lastScene = -1; return 'page' },
   reset: () => { S = fresh(); lastScene = -1 },
   name: (i, v) => { S.heroes[i].name = v },
   sp: (i, d) => { const h = S.heroes[i]; h.sp = (h.sp + +d + SPECIES.length) % SPECIES.length; return 'tick' },
@@ -230,13 +250,13 @@ const save = () => {
     vocation: h.lot.voc ? vocation(h, h.lot.voc) : null, secret: SECRETS[h.lot.sec - 1] ?? null, objet: TRINKETS[h.lot.obj - 1] ?? null, lien: h.lot.lien ? lien(S.heroes.indexOf(h), h.lot.lien) : null }))
   resume.forEach((r, i) => { r.equipement = inv(S.heroes[i]).map(o => o.n) })
   const { log, ...partie } = S, d = new Date(), z = n => String(n).padStart(2, '0')
-  const data = { jeu: 'Même pas morts !', version: 1, date: d.toISOString(), session: ACTS[scene().act].n, scene: scene().t, heros: resume, couronnes: S.or, journal: log || [], partie: { ...partie, roll: null, pick: null } }
+  const data = { jeu: 'Même pas morts !', version: 1, date: d.toISOString(), session: ACTS[scene().act].n, scene: scene().t, heros: resume, couronnes: S.or, journal: log || [], partie: { ...partie, ...reperes(S), roll: null, pick: null } }
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }))
   a.download = `meme-pas-morts_${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}_${z(d.getHours())}h${z(d.getMinutes())}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000)
   toast('Partie enregistrée dans vos téléchargements')
 }
 const load = async file => {
-  try { const d = JSON.parse(await file.text()), s = { ...d.partie, log: Array.isArray(d.journal) ? d.journal : [] }; if (!valid(s)) throw 0
+  try { const d = JSON.parse(await file.text()), s = migrer({ ...d.partie, log: Array.isArray(d.journal) ? d.journal : [] }); if (!valid(s)) throw 0
     dispatch('load', [s]); toast('Partie rechargée')
   } catch { toast('Ce fichier n’est pas une sauvegarde du jeu') }
 }
@@ -261,7 +281,7 @@ function dispatch(name, args = [], src) {
     impacts = { pv, avant, t: Date.now() }
     if (had && S.roll?.res) reveal(S.roll)
   }
-  try { localStorage.setItem(KEY, JSON.stringify(S)) } catch { /* navigation privée : on joue sans sauvegarde */ }
+  try { localStorage.setItem(KEY, JSON.stringify({ ...S, ...reperes(S) })) } catch { /* navigation privée : on joue sans sauvegarde */ }
   if (!(name === 'name' && src === 'local')) render()
   if (impacts) { montre(impacts); impacts = null }
   send()
@@ -318,15 +338,19 @@ const voies = (sc, l) => { const res = Array.isArray(S.res[sc.id]) ? S.res[sc.id
       ${open ? `<div class="qui">${S.heroes.map((h, i) => btn('take:' + i, `${esc(nom(h))}${o.s ? ` <b>+${stat(h, o.s)}</b>` : ''}`, '', sc.free && res.some(x => x.hero === i) ? 'disabled' : '')).join('')}</div>` : ''}</div>` }).join('')}</div>` }
 const tuile = (sc, l, k) => `<button class="lieu ${ouvert(l) ? '' : 'clos'} ${vuLieu(l) ? 'vu' : ''}" data-a="lieu:${k}">${icon(l.ic)}<strong>${esc(l.n)}</strong><span>${esc(l.d)}</span></button>`
 // Carte illustrée. Le MJ voit tout ; les joueurs, seulement s'ils ont trouvé l'objet
-const carte = (sc, mj) => `<div class="plan">${PLANS[sc.plan]}${sc.lieux.map((l, k) => { const ici = scene().id === sc.id ? S.lieu === k : l.va === scene().id, cache = mj && !connu(sc, l)
+const carte = (sc, mj) => `<div class="plan">${PLANS[sc.plan]}${sc.lieux.map((l, k) => { if (l.hors) return ''; const ici = scene().id === sc.id ? S.lieu === k : l.va === scene().id, cache = mj && !connu(sc, l)
   return `<button class="pin ${ouvert(l) ? '' : 'clos'} ${vuLieu(l) ? 'vu' : ''} ${ici ? 'ici' : ''} ${cache ? 'inconnu' : ''}" style="left:${l.x}%;top:${l.y}%" data-a="lieu:${k}${mj ? ':' + sc.act : ''}" title="${esc(l.d)}">${icon(l.ic)}<b>${esc(l.n)}</b></button>` }).join('')}</div>`
+
+// Les pistes qui partent d'un lieu
+const pistes = (sc, l) => !l.vers ? '' : `<div class="pistes">${l.vers.map(([id, t]) => { const k = sc.lieux.findIndex(x => x.id === id), x = sc.lieux[k]
+  return `<button class="piste ${x.fin ? 'grave' : ''} ${ouvert(x) ? '' : 'clos'} ${vuLieu(x) ? 'vu' : ''}" data-a="lieu:${k}"><span>${esc(t)}</span><strong>${esc(x.n)}</strong></button>` }).join('')}</div>`
 
 const VIEW = {
   lieux: sc => { const l = sc.lieux[S.lieu]
-    if (l) return `<div class="large endroit">${head({ t: l.n }, sc.t)}<div class="intro">${l.p.map(t => `<p class="read">${esc(t)}</p>`).join('')}</div>${l.opts ? voies(sc, S.lieu) : ''}${partage()}</div>`
+    if (l) return `<div class="large endroit">${head({ t: l.n }, sc.reseau ? heure() : sc.t)}<div class="intro">${l.p.map(t => `<p class="read">${esc(t)}</p>`).join('')}</div>${l.opts ? voies(sc, S.lieu) : ''}${partage()}${S.flash ? `<p class="rate">${esc(S.flash)}</p>` : ''}${pistes(sc, l)}</div>`
     const flash = S.flash ? `<p class="rate">${esc(S.flash)}</p>` : ''
-    return carteJoueurs(sc) && !MJ ? `<div class="large parcarte"><div>${head(sc)}<div class="intro">${sc.p.map(t => `<p class="read">${esc(t)}</p>`).join('')}</div>${flash}${partage()}</div>${carte(sc)}</div>`
-      : `<div class="large">${head(sc)}<div class="intro">${sc.p.map(t => `<p class="read">${esc(t)}</p>`).join('')}</div><div class="lieux">${sc.lieux.map((l, k) => connu(sc, l) ? tuile(sc, l, k) : '').join('')}</div>${flash}${partage()}</div>` },
+    return carteJoueurs(sc) && !MJ ? `<div class="large parcarte"><div>${head(sc, sc.reseau ? heure() : sc.k)}<div class="intro">${sc.p.map(t => `<p class="read">${esc(t)}</p>`).join('')}</div>${flash}${partage()}</div>${carte(sc)}</div>`
+      : `<div class="large">${head(sc, sc.reseau ? heure() : sc.k)}<div class="intro">${sc.p.map(t => `<p class="read">${esc(t)}</p>`).join('')}</div><div class="lieux">${sc.lieux.map((l, k) => connu(sc, l) ? tuile(sc, l, k) : '').join('')}</div>${flash}${partage()}</div>` },
   shop: sc => { const d = S.prix[sc.id]
     return `<div class="large">${head(sc)}<div class="intro">${sc.p.map(t => `<p class="read">${esc(t)}</p>`).join('')}</div>
     <div class="cartes etal n${sc.stock.length}">${sc.stock.map(([k]) => { const o = ITEMS[k], p = prix(sc, k), c = S.or < p
@@ -397,10 +421,13 @@ const rollView = () => { const r = S.roll; if (!r) return ''
 const hud = () => S.heroes.map((h, i) => { const v = hp(h), f = scene().type === 'fight' && fight()
   return `<div class="heros h${i} ${v ? '' : 'aterre'} ${f && !f.done && f.who === i && !f.queue ? 'actif' : ''} ${f && f.acted.includes(i) ? 'joue' : ''}" ${f ? `data-a="who:${i}"` : ''}>${icon(career(h).ic)}<div><strong>${esc(nom(h))}</strong><span class="vie"><i style="width:${v / maxHp(h) * 100}%"></i></span><small>${v ? `${v} / ${maxHp(h)}` : 'À terre'} <em>${'✦'.repeat(fate(h))}</em></small></div>${h.inv?.length ? `<div class="sac">${h.inv.map((k, n) => ITEMS[k].use ? `<button data-a="use:${i}:${n}" title="${ITEMS[k].n}" aria-label="Utiliser ${ITEMS[k].n}">${icon(ITEMS[k].ic)}</button>` : icon(ITEMS[k].ic)).join('')}</div>` : ''}${!v && fate(h) ? btn('rise:' + i, 'Se relever ✦') : ''}</div>` }).join('')
 
+let peinte = ''
 function render() {
   if (MJ) return renderMJ()
   const sc = scene(), changed = lastScene !== S.i
-  if (changed) { Peinture.go(sc.id); Decor.go(sc.bg, lastScene < 0); Son.mood(sc.bg); if (lastScene >= 0) Son.play('page') }
+  const vue = (PEINTURES[sc.lieux?.[S.lieu]?.id] && sc.lieux[S.lieu].id) || sc.id
+  if (vue !== peinte) Peinture.go(peinte = vue)
+  if (changed) { Decor.go(sc.bg, lastScene < 0); Son.mood(sc.bg); if (lastScene >= 0) Son.play('page') }
   if (changed) ne = Date.now()
   const st = $('#scene'); document.body.dataset.t = S.carte ? 'carte' : sc.type; st.className = `t-${sc.type} ${changed ? 'entre' : ''} ${sc.fig ? 'avecfig' : ''}`; st.innerHTML = S.carte ? `<div class="large grandecarte">${head({ t: plan(sc.act).t }, 'Votre carte')}${carte(plan(sc.act))}</div>` : VIEW[sc.type](sc) + portrait(sc); lastScene = S.i
   $('#jet').innerHTML = rollView(); document.body.classList.toggle('lance', !!S.roll)
@@ -415,7 +442,7 @@ const cas = l => `<dl class="mcas">${l.map(([q, t]) => `<dt>${esc(q)}</dt><dd>${
 // Le texte de l'écran est à sa place dans ce que dit le MJ ; le paragraphe affiché est surligné
 const personnages = l => l.gens?.length ? `<h3>Qui est là</h3>${cas(l.gens)}` : ''
 const oral = sc => { const ici = !LIVRET && sc.type === 'lieux' && sc.lieux[S.lieu]
-  if (ici) return `<h3>À dire</h3><div class="mecran"><small>Lis l’écran</small>${ici.p.map(t => phrase(t)).join('')}</div>${ici.q.map(t => phrase(t)).join('')}${personnages(ici)}`
+  if (ici) return `<h3>À dire</h3><div class="mecran"><small>Lis l’écran</small>${ici.p.map(t => phrase(t)).join('')}</div>${ici.q.map(t => phrase(t)).join('')}${personnages(ici)}${ici.vers ? `<h3>Où mènent les pistes</h3>${cas(ici.vers.map(([id, t]) => { const x = sc.lieux.find(y => y.id === id); return [t, x.fin ? `${x.n}. ${x.d}` : x.n] }))}` : ''}`
   const d = DIRE[sc.id], pas = ['text', 'end'].includes(sc.type)
   return `<h3>À dire</h3>${d.avant.map(t => phrase(t)).join('')}${sc.type !== 'title' && sc.p.length ? `<div class="mecran"><small>Lis l’écran</small>${sc.p.map((t, i) => phrase(t, pas && !LIVRET ? (i === S.step ? 'dit' : i > S.step ? 'apres' : '') : '')).join('')}${sc.q ? phrase(sc.q) : ''}</div>` : ''}${d.apres.map(t => phrase(t)).join('')}${d.si ? `<h3>Si…</h3>${cas(d.si)}` : ''}${VERS[sc.id] ? `<h3>Pour enchaîner</h3>${phrase(VERS[sc.id])}` : ''}` }
 const notes = sc => { const n = sc.notes
@@ -429,13 +456,14 @@ const carteMJ = sc => { const h = plan(sc.act); if (!h) return ''; if (impro?.ac
   const caches = h.lieux.filter(l => l.cache), a = carteJoueurs(h)
   return `<h3>Ta carte : ${esc(h.t)}</h3><p class="petit">${a ? 'Les joueurs ont aussi la leur (touche C pour l’afficher).' : `Toi seul la vois. Les joueurs l’auront avec : ${esc(ITEMS[h.carte].n)}.`} Un clic les y emmène.</p>${carte(h, 1)}
   <div class="moutils">${a ? btn('carte', S.carte ? 'Ranger la carte des joueurs' : 'Montrer la carte aux joueurs') : btn('offrir', 'Leur donner la carte')}${caches.map(l => btn('su:' + l.id, `${S.res['su' + l.id] ? 'Cacher' : 'Révéler'} : ${esc(l.n)}`)).join('')}</div>
+  ${h.reseau ? `<h3>Lancer une fin</h3><p class="petit">${heure()}. ${visites() < 3 ? 'Pour les joueurs, elles s’ouvrent à onze heures, après trois lieux.' : 'Elles sont ouvertes, par les pistes de chaque lieu.'} Ici, c’est toi qui décides.</p><div class="fins">${h.lieux.map((l, k) => l.fin ? btn(`lieu:${k}:${h.act}`, `<b>${esc(l.n)}</b><small>${esc(l.d)}</small>`) : '').join('')}</div>` : ''}
   <h3>Ils vont ailleurs</h3><div class="mecran"><small>Une idée toute prête, si tu sèches</small>${impro.t.split('|').map((t, i) => phrase(t, i ? 'apres' : '')).join('')}</div><div class="moutils">${btn('impro', 'Autre idée')}</div>` }
 // Pendant une énigme, les joueurs sont au clavier : les solutions restent derrière un rideau
 let leve = ''
 const auClavier = sc => sc.type === 'puzzle' && sc.kind !== 'riddle' && !pz(sc.id).ok && !S.roll
 const rideau = sc => auClavier(sc) && leve !== sc.id
 function renderMJ() {
-  const sc = scene(), now = maintenant(), nx = sc.type === 'lieux' ? (S.lieu != null ? sc : null) : sc.retour ? SCENES[idx(sc.retour)] : SCENES[S.i + 1], ed = document.activeElement?.dataset?.n; if (ed != null && ed !== '') return
+  const sc = scene(), now = maintenant(), nx = sc.type === 'lieux' ? (S.lieu != null ? sc : null) : sc.retour ? SCENES[idx(sc.retour)] : SCENES[suivante(sc)], ed = document.activeElement?.dataset?.n; if (ed != null && ed !== '') return
   if (rideau(sc)) { $('#mj').innerHTML = `<div class="rideau"><h1>${esc(sc.t)}</h1><p>Le clavier est aux joueurs, tes notes sont cachées.</p>${btn('notes', 'Voir mes notes et la solution', 'fort')}</div>`; return }
   $('#mj').innerHTML = `<header><div><small>${ACTS[sc.act].n}, scène ${S.i + 1} sur ${SCENES.length}</small><h1>${esc(sc.lieux?.[S.lieu]?.n || sc.t)}</h1></div><div class="mnav">${S.i ? btn('home', 'Accueil') : ''}<time></time><span>${esc(sc.notes.min)}</span>${btn('undo', 'Annuler')}${btn('prev', '←')}${btn('next', S.lieu != null || sc.retour && S.step >= steps(sc) - 1 ? 'Retour à la carte' : nx || S.step < steps(sc) - 1 || sc.type === 'lieux' ? 'Suite →' : 'Fin', 'fort')}</div></header>
   <main><section class="mnotes">${now.length ? `<div class="mnow"><small>Maintenant</small>${now.map(([q, t]) => `<p><b>${esc(q)}</b>${esc(t)}</p>`).join('')}</div>` : ''}${oral(sc)}${sc.type === 'fight' && REPLIQUES[sc.id] ? `<h3>Répliques à jouer</h3>${REPLIQUES[sc.id].map(([i, t], k) => `<p class="mlire ${(fight().round - 1) % REPLIQUES[sc.id].length === k ? 'dit' : ''}"><b>${esc(sc.foes[i].n)}.</b> ${esc(t)}</p>`).join('')}` : ''}${notes(sc)}<h3>À tout moment, si…</h3>${cas(DIRE_PARTOUT)}${nx ? `<p class="mnext">Ensuite : <b>${esc(nx.t)}</b></p>` : ''}</section>
@@ -485,7 +513,7 @@ addEventListener('message', e => {
 if (LIVRET) {
   const puis = (s, k, v) => { const t = (s.opts[k].puis || DIRE[s.id].suites?.[k])?.[v]; return t ? ` <i>Puis : ${esc(t)}</i>` : '' }
   document.body.className = 'livret'
-  $('#mj').innerHTML = `<h1>Même pas morts !</h1><p>Livret du maître de jeu. Contient toutes les solutions.</p><h2>La règle</h2><p>Deux dés + caractéristique, contre une difficulté de 7 (facile), 9 (difficile) ou 11 (héroïque). Manqué de 1 ou 2 : réussite, à un prix. Double 6 : exploit. Double 1 : catastrophe. Un point de Destin permet de relancer, ou de se relever à 6 Blessures.</p><h3>À tout moment, si…</h3>${cas(DIRE_PARTOUT)}${SCENES.map((s, i) => `<article>${!i || SCENES[i - 1].act !== s.act ? `<h2>${ACTS[s.act].n} : ${ACTS[s.act].t}</h2>` : ''}<h3>${esc(s.t)} <small>${s.notes.min}</small></h3>${oral(s)}${notes(s)}${s.type === 'fight' ? `<p>${s.foes.map(f => `${f.n} : ${f.hp} Blessures, défense ${f.def}, dégâts ${f.dmg}, ${f.atk} attaque${f.atk > 1 ? 's' : ''}`).join('. ')}.</p>` : ''}${(s.lieux || []).filter(l => !l.va && l.opts).map(l => `<h3>${esc(l.n)}</h3>${l.p.concat(l.q).map(t => phrase(t)).join('')}${cas(l.gens)}`).join('')}${s.opts ? '<h3>Selon le résultat</h3>' : ''}${(s.opts || []).map((o, k) => `<p><b>${esc(o.t)}</b>${o.s ? ` (${STATS[o.s]} ${o.d})` : ''} ${o.r ? `${o.r.map(esc).join(' ')}${puis(s, k, 'ok')}` : `<br>Réussite : ${esc(o.ok)}${puis(s, k, 'ok')}${o.prix ? `<br>À un prix : ${esc(o.prix)}${puis(s, k, 'prix')}` : ''}${o.ko ? `<br>Échec${o.dmg ? ` (−${o.dmg})` : ''} : ${esc(o.ko)}${puis(s, k, 'ko')}` : ''}`}</p>`).join('')}</article>`).join('')}`
+  $('#mj').innerHTML = `<h1>Même pas morts !</h1><p>Livret du maître de jeu. Contient toutes les solutions.</p><h2>La règle</h2><p>Deux dés + caractéristique, contre une difficulté de 7 (facile), 9 (difficile) ou 11 (héroïque). Manqué de 1 ou 2 : réussite, à un prix. Double 6 : exploit. Double 1 : catastrophe. Un point de Destin permet de relancer, ou de se relever à 6 Blessures.</p><h3>À tout moment, si…</h3>${cas(DIRE_PARTOUT)}${SCENES.map((s, i) => `<article>${!i || SCENES[i - 1].act !== s.act ? `<h2>${ACTS[s.act].n} : ${ACTS[s.act].t}</h2>` : ''}<h3>${esc(s.t)} <small>${s.notes.min}</small></h3>${oral(s)}${notes(s)}${s.type === 'fight' ? `<p>${s.foes.map(f => `${f.n} : ${f.hp} Blessures, défense ${f.def}, dégâts ${f.dmg}, ${f.atk} attaque${f.atk > 1 ? 's' : ''}`).join('. ')}.</p>` : ''}${(s.lieux || []).filter(l => l.p && !l.ailleurs).map(l => `<h3>${esc(l.n)}</h3>${l.p.concat(l.q).map(t => phrase(t)).join('')}${cas(l.gens)}${l.vers ? `<p><b>Pistes.</b> ${l.vers.map(([id, t]) => `${esc(t)} : ${esc(s.lieux.find(x => x.id === id).n)}`).join('. ')}.</p>` : ''}`).join('')}${s.opts ? '<h3>Selon le résultat</h3>' : ''}${(s.opts || []).map((o, k) => `<p><b>${esc(o.t)}</b>${o.s ? ` (${STATS[o.s]} ${o.d})` : ''} ${o.r ? `${o.r.map(esc).join(' ')}${puis(s, k, 'ok')}` : `<br>Réussite : ${esc(o.ok)}${puis(s, k, 'ok')}${o.prix ? `<br>À un prix : ${esc(o.prix)}${puis(s, k, 'prix')}` : ''}${o.ko ? `<br>Échec${o.dmg ? ` (−${o.dmg})` : ''} : ${esc(o.ko)}${puis(s, k, 'ko')}` : ''}`}</p>`).join('')}</article>`).join('')}`
 } else if (MJ) {
   document.body.className = 'mj'; document.title = 'Notes du MJ, ne pas projeter'
   $('#mj').className = 'seul'; $('#mj').innerHTML = '<p>En attente du spectacle. Ouvrez cette fenêtre depuis le jeu, avec la touche N.</p>'
