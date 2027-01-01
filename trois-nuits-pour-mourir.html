@@ -1685,7 +1685,7 @@ const RECIT = {
     '« Vous… vous étiez morts. Tous les trois. Depuis ce matin. J’ai vérifié. » Il regarde son carnet. « J’ai vérifié deux fois. »',
     'Rouvrez les yeux.'],
   anselm: [
-    'C’est une cave voûtée. Trois dalles de pierre, les vôtres. Des draps pliés, des cierges, une petite table avec des outils qu’on préfère ne pas regarder. Dans un coin, un coffre fermé, avec vos affaires. Et au fond, sous une voûte, une porte grande ouverte sur la ruelle.',
+    'C’est une cave voûtée. Trois dalles de pierre, les vôtres. Des draps rejetés, des cierges, une petite table avec des outils qu’on préfère ne pas regarder. Dans un coin, un coffre fermé, avec vos affaires. Et au fond, sous une voûte, une porte grande ouverte sur la ruelle.',
     'Le jeune homme s’appelle Anselm. Frère Anselm. Il est novice au temple de Morr, le dieu des morts. Il s’occupe des défunts, et d’habitude, c’est un travail calme.',
     'Il a reculé jusqu’au mur, et il brandit une petite cuillère en argent. Il semble croire que c’est une arme. « Je suis désolé, dit-il. Je ne sais pas si je dois vous saluer ou vous recoucher. »'],
   ville: [
@@ -1757,7 +1757,7 @@ const RECIT = {
   peniche: [
     '(Chuchote, à partir de maintenant. Eux aussi.)',
     'Le brouillard avale le quai, puis la ville, puis les bruits. Il ne reste que l’eau. La planche plie sous vos pas, et vous êtes à bord.',
-    'C’est une longue péniche, sans lanterne et sans nom. De chaque côté, des rameurs, le dos rond. Ils rament en cadence. L’eau leur coule des manches, du nez, des oreilles. Vous écoutez bien. Aucun d’eux ne respire.',
+    'C’est une longue péniche, avec un mât nu et pas de nom. Une lueur verte sort de la cale, et personne n’a allumé de lanterne. De chaque côté, des rameurs, le dos rond. Ils rament en cadence. L’eau leur coule des manches, du nez, des oreilles. Vous écoutez bien. Aucun d’eux ne respire.',
     'À l’arrière, une caisse de pierre, pas plus grande qu’un berceau. Elle est ouverte, et vide. Autour, du sable.',
     'À l’avant, à vingt pas, un homme maigre, tout en noir, range des papiers dans un petit sac. Il ne vous a pas vus. Pour l’instant.'],
   equipage: [
@@ -1829,7 +1829,7 @@ const RECIT = {
     'Le tonneau se referme derrière vous, et il fait presque noir. Vous êtes dans un petit passage, entre la réserve et la cour.',
     'D’un côté, la salle, avec le bruit et la chaleur. De l’autre, une ruelle, avec la neige. Et sous vos pieds, une trappe. Elle sent très mauvais. Vous croyez entendre quelqu’un marcher, en dessous.'],
   'lieu:marches': [
-    'Plus vous montez, plus les rues sont propres, et plus elles sont vides. La maison Kessel est au bout. Grande, noire, trois étages, et tous les volets fermés, sauf un. Aucune fumée à la cheminée, alors qu’il gèle.',
+    'Plus vous montez, plus les rues sont propres, et plus elles sont vides. La maison Kessel est au bout. Grande, noire, trois étages. Il reste de la lumière à quelques fenêtres, mais derrière, personne ne bouge. Aucune fumée à la cheminée, alors qu’il gèle.',
     'Sur les marches, la neige n’est pas lisse. Il y a trois creux, côte à côte. Trois silhouettes. Les vôtres. C’est là qu’on vous a trouvés ce matin. Quelqu’un a posé une petite bougie à côté, et elle brûle encore.',
     'En face, un rideau bouge. Et un chien vous observe, assis, la tête penchée.'],
   'lieu:temple': [
@@ -2288,13 +2288,13 @@ const Son = (() => {
 // x, y : décalage en % ; z : zoom ; c : point de l'image à centrer (0 à 1) ; m : miroir ; l : luminosité ; f : filtre en plus.
 // Une règle pour tout le jeu : sur une illustration, pas de figure en relief par-dessus.
 const PEINTURES = {
-  titre: ['toits', { l: .85 }], monde: ['brume'], heros: ['taverne', { l: .45 }], morgue: ['couloir'], anselm: ['couloir', { l: 1 }],
+  titre: ['toits', { l: .85 }], monde: ['brume'], heros: ['taverne', { l: .45 }], morgue: ['morgue', { l: 1.15 }], anselm: ['morgue-vide', { l: 1.15 }],
   ville: ['ruelle', { l: .7 }], auberge: ['taverne', { l: .75, z: 1.6, c: [.44, .36] }], souvenirs: ['taverne', { l: .4 }], echoppe: ['taverne', { l: .6, z: 2.1, c: [.27, .5] }], kessel: ['bibliotheque'],
-  squelettes: ['bibliotheque', { l: .5 }], coffre: ['bibliotheque', { l: .6 }], registre: ['bibliotheque'], incendie: ['incendie', { l: .85, z: 2.6, c: [.64, .2] }], fin1: ['incendie', { l: .5, z: 2.6, c: [.64, .2] }],
+  squelettes: ['bibliotheque', { l: .5 }], coffre: ['bibliotheque', { l: .6 }], registre: ['bibliotheque'], incendie: ['brasier', { l: .8 }], fin1: ['maison-en-feu', { l: .75 }],
   // lieux d'Altdorf
-  griffon: ['taverne', { l: .7, z: 1.6, c: [.44, .36] }], boutique: ['taverne', { l: .6, z: 2.1, c: [.27, .5] }], marches: ['toits', { l: .6, z: 1.9, c: [.27, .6] }], temple: ['chapelle-morr', { l: .75, m: 1, z: 1.8, c: [.72, .45] }], marche: ['place', { l: .75 }], quais: ['goule', { l: .75, z: 2.1, c: [.76, .38] }],
-  logis: ['ruelle', { l: .5 }], egouts: ['couloir', { l: .8, z: 1.7, c: [.5, .48], m: 1, f: 'sepia(1) hue-rotate(65deg) saturate(1.8)' }], apothicaire: ['bibliotheque', { l: .9, z: 2.2, c: [.77, .6] }], guet: ['garde-ville', { l: .7, z: 2.2, c: [.3, .5] }],
-  peniche: ['goule', { l: .65, z: 2.1, c: [.76, .38] }], equipage: ['goule', { l: .5, z: 2.1, c: [.76, .38] }], naufrage: ['goule', { l: .55, z: 2.1, c: [.76, .38] }], fin1b: ['goule', { l: .8, z: 2.1, c: [.76, .38] }], cercueils: ['chapelle-morr', { l: .65, m: 1, z: 1.8, c: [.72, .45] }], miroir: ['chapelle-morr', { l: .55, m: 1, z: 1.8, c: [.72, .45] }], porteurs: ['chapelle-morr', { l: .5, m: 1, z: 1.8, c: [.72, .45] }], fin1c: ['chapelle-morr', { l: .8, m: 1, z: 1.8, c: [.72, .45] }],
+  griffon: ['taverne', { l: .7, z: 1.6, c: [.44, .36] }], boutique: ['taverne', { l: .6, z: 2.1, c: [.27, .5] }], marches: ['manoir', { l: .5, z: 2.5, c: [.2, .3], f: 'saturate(.5)' }], temple: ['chapelle-morr', { l: .75, m: 1, z: 1.8, c: [.72, .45] }], marche: ['place', { l: .75 }], quais: ['epaves', { l: .95, z: 1.25, c: [.4, .55] }],
+  logis: ['escalier', { l: .85, z: 2.3, c: [.8, .55] }], egouts: ['galerie', { l: 1.1, z: 1.25, c: [.5, .5], f: 'sepia(.7) hue-rotate(60deg) saturate(1.5)' }], apothicaire: ['bocaux', { l: 1, z: 1.7, c: [.3, .6] }], guet: ['garde-ville', { l: .7, z: 2.2, c: [.3, .5] }],
+  peniche: ['vaisseau', { l: 1.1, z: 2.6, c: [.42, .4] }], equipage: ['epaves', { l: .7, z: 2.2, c: [.27, .5] }], naufrage: ['vaisseau', { l: .9, z: 3, c: [.42, .42] }], fin1b: ['epaves', { l: 1.1, z: 1.6, c: [.5, .55] }], cercueils: ['chapelle-morr', { l: .65, m: 1, z: 1.8, c: [.72, .45] }], miroir: ['chapelle-morr', { l: .55, m: 1, z: 1.8, c: [.72, .45] }], porteurs: ['chapelle-morr', { l: .5, m: 1, z: 1.8, c: [.72, .45] }], fin1c: ['chapelle-morr', { l: .8, m: 1, z: 1.8, c: [.72, .45] }],
   tournee: ['taverne', { l: .75, z: 1.6, c: [.44, .36] }], payeur: ['taverne', { l: .6, z: 1.6, c: [.44, .36] }], fin1d: ['taverne', { l: .55, z: 1.6, c: [.44, .36] }],
   reveil: ['cathedrale', { l: .8 }], chapelle: ['cathedrale', { l: .6 }], village: ['hameau', { l: .65 }], chevalier: ['chateau', { l: .5 }], yasmina: ['bivouac', { l: .6 }], bazar: ['bivouac', { l: .7 }],
   cimetiere: ['goule', { l: .6, m: 1 }], dame: ['dame', { l: .6, m: 1, z: 1.3, x: 8, y: 14 }], crypte: ['couloir', { l: .6 }], scorpion: ['tombeau', { l: .55 }], coeur: ['sarcophage', { l: .8 }],

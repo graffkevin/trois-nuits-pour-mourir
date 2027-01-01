@@ -1,5 +1,6 @@
 #!/bin/sh
 # Télécharge les illustrations Warhammer (captures officielles des boutiques Steam, © Games Workshop et leurs éditeurs).
+# Deux images sont des rendus maison, gardés dans le dépôt : morgue, morgue-vide.
 # Usage privé seulement : ce dépôt doit rester privé. Sans elles, le jeu affiche ses propres décors.
 cd "$(dirname "$0")" && mkdir -p images
 while read -r nom url; do [ -s "images/$nom.jpg" ] || curl -sSf -o "images/$nom.jpg" "$url" && echo "$nom"; done <<'FIN'
@@ -36,4 +37,12 @@ chaos https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/774241/
 garde-ville https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/450812/ss_52ff29d2eca026cda318eca0d9da2fda6f2cdea6.1920x1080.jpg
 rats https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/276810/ss_113be23ef6c28b6fc1a37998267ed890b027df64.1920x1080.jpg
 portail https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1004919/ss_e035cfc56e0509b3930ff598ffd3ac4c109f44a5.1920x1080.jpg
+brasier https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/239160/ss_692ca3aaba8ab991d432a291442d0b844ebe6054.1920x1080.jpg
+maison-en-feu https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/239160/ss_8cb3be95eecace723ab163eb715f9da16478f00c.1920x1080.jpg
+manoir https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/239160/ss_106349fe5622c5ed0c1026ef0f8c05b4a3f8edd2.1920x1080.jpg
+epaves https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4040200/662d4566962608a48e39c481d191f7fb76480bd0/ss_662d4566962608a48e39c481d191f7fb76480bd0.1920x1080.jpg
+vaisseau https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4040200/870a5b97e410a0940b6164f7023a95f5b45d6b26/ss_870a5b97e410a0940b6164f7023a95f5b45d6b26.1920x1080.jpg
+escalier https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/463794/ss_654d9d5507c933e3b7fc4cf4cc30fb852a900f16.1920x1080.jpg
+galerie https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/453280/ss_42cef4cdcda7fa4a5c722463486cdd0c88ed3ad5.1920x1080.jpg
+bocaux https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/453280/ss_9a4ad73dc1af41b9b6214c66a790003b2d140faf.1920x1080.jpg
 FIN

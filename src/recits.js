@@ -22,7 +22,7 @@ const RECIT = {
     '« Vous… vous étiez morts. Tous les trois. Depuis ce matin. J’ai vérifié. » Il regarde son carnet. « J’ai vérifié deux fois. »',
     'Rouvrez les yeux.'],
   anselm: [
-    'C’est une cave voûtée. Trois dalles de pierre, les vôtres. Des draps pliés, des cierges, une petite table avec des outils qu’on préfère ne pas regarder. Dans un coin, un coffre fermé, avec vos affaires. Et au fond, sous une voûte, une porte grande ouverte sur la ruelle.',
+    'C’est une cave voûtée. Trois dalles de pierre, les vôtres. Des draps rejetés, des cierges, une petite table avec des outils qu’on préfère ne pas regarder. Dans un coin, un coffre fermé, avec vos affaires. Et au fond, sous une voûte, une porte grande ouverte sur la ruelle.',
     'Le jeune homme s’appelle Anselm. Frère Anselm. Il est novice au temple de Morr, le dieu des morts. Il s’occupe des défunts, et d’habitude, c’est un travail calme.',
     'Il a reculé jusqu’au mur, et il brandit une petite cuillère en argent. Il semble croire que c’est une arme. « Je suis désolé, dit-il. Je ne sais pas si je dois vous saluer ou vous recoucher. »'],
   ville: [
@@ -94,7 +94,7 @@ const RECIT = {
   peniche: [
     '(Chuchote, à partir de maintenant. Eux aussi.)',
     'Le brouillard avale le quai, puis la ville, puis les bruits. Il ne reste que l’eau. La planche plie sous vos pas, et vous êtes à bord.',
-    'C’est une longue péniche, sans lanterne et sans nom. De chaque côté, des rameurs, le dos rond. Ils rament en cadence. L’eau leur coule des manches, du nez, des oreilles. Vous écoutez bien. Aucun d’eux ne respire.',
+    'C’est une longue péniche, avec un mât nu et pas de nom. Une lueur verte sort de la cale, et personne n’a allumé de lanterne. De chaque côté, des rameurs, le dos rond. Ils rament en cadence. L’eau leur coule des manches, du nez, des oreilles. Vous écoutez bien. Aucun d’eux ne respire.',
     'À l’arrière, une caisse de pierre, pas plus grande qu’un berceau. Elle est ouverte, et vide. Autour, du sable.',
     'À l’avant, à vingt pas, un homme maigre, tout en noir, range des papiers dans un petit sac. Il ne vous a pas vus. Pour l’instant.'],
   equipage: [
@@ -166,7 +166,7 @@ const RECIT = {
     'Le tonneau se referme derrière vous, et il fait presque noir. Vous êtes dans un petit passage, entre la réserve et la cour.',
     'D’un côté, la salle, avec le bruit et la chaleur. De l’autre, une ruelle, avec la neige. Et sous vos pieds, une trappe. Elle sent très mauvais. Vous croyez entendre quelqu’un marcher, en dessous.'],
   'lieu:marches': [
-    'Plus vous montez, plus les rues sont propres, et plus elles sont vides. La maison Kessel est au bout. Grande, noire, trois étages, et tous les volets fermés, sauf un. Aucune fumée à la cheminée, alors qu’il gèle.',
+    'Plus vous montez, plus les rues sont propres, et plus elles sont vides. La maison Kessel est au bout. Grande, noire, trois étages. Il reste de la lumière à quelques fenêtres, mais derrière, personne ne bouge. Aucune fumée à la cheminée, alors qu’il gèle.',
     'Sur les marches, la neige n’est pas lisse. Il y a trois creux, côte à côte. Trois silhouettes. Les vôtres. C’est là qu’on vous a trouvés ce matin. Quelqu’un a posé une petite bougie à côté, et elle brûle encore.',
     'En face, un rideau bouge. Et un chien vous observe, assis, la tête penchée.'],
   'lieu:temple': [
