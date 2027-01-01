@@ -14,8 +14,13 @@ Projet amical non officiel : textes et dessins originaux.
 | F, M, L | Plein écran, son, décor plus lumineux |
 | I | Indice d'une énigme |
 | D | Relancer avec un point de Destin |
+| C | Carte des joueurs, s'ils ont trouvé l'objet |
 | S / O | Enregistrer / charger la partie (JSON) |
 | Z | Annuler la dernière action |
+
+**Trois histoires** : une enquête à Altdorf, un village de Bretonnie où plus rien ne meurt, puis le désert, où tout se relie. Dans chacune, les joueurs explorent les lieux librement, dans l'ordre qu'ils veulent.
+
+**Énigmes** : le clavier passe aux joueurs, chacun a ses touches (1 à 6) à sa couleur. Les notes du MJ se cachent pendant ce temps.
 
 **Règle** : deux dés à 6 faces + caractéristique, contre 7 (facile), 9 (difficile) ou 11 (héroïque). Manqué de 1 ou 2 : réussite, à un prix.
 Double 6 : exploit. Double 1 : catastrophe. En combat, manqué de peu reste manqué.
@@ -25,4 +30,6 @@ En combat, frapper le même ennemi d'affilée ajoute 2 dégâts par coup, et cha
 
 **Sauvegarde** : automatique dans le navigateur, et en JSON (héros, équipement, journal des choix et des jets) avec `S`.
 
-**Modifier l'histoire** : `src/scenario.js`, puis `./build.sh`.
+**À l'oral** : la fenêtre du MJ donne les phrases à dire à chaque scène, et celle du moment selon les dés, le combat ou l'énigme.
+
+**Modifier l'histoire** : `src/scenario.js` (contenu) et `src/oral.js` (phrases du MJ), puis `./build.sh`.

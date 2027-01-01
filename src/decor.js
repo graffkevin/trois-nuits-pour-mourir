@@ -1,5 +1,5 @@
 // Décors animés : un seul shader, trois familles de lieux, plus des particules.
-// 0 ville (0 Altdorf, 1 pyramide de lumière) · 1 désert (0 éclipse, 1 jour, 2 nuit, 3 pyramide noire) · 2 salle (0 crypte, 1 or, 2 noire)
+// 0 ville (0 Altdorf, 1 pyramide de lumière, 2 village de Bretonnie) · 1 désert (0 éclipse, 1 jour, 2 nuit, 3 pyramide noire) · 2 salle (0 crypte, 1 or, 2 noire)
 const FRAG = `
 precision highp float;
 uniform vec2 R; uniform float T, K; uniform vec2 A, B, O; uniform float D, W; uniform vec4 F;
@@ -118,6 +118,32 @@ vec3 city(vec2 p,float v){
   return c;
 }
 
+float arbre(float x,float s,float k){ float i=floor(x*s),f=fract(x*s)-.5; return (.03+.07*h1(i+k*17.))*smoothstep(.52,.0,abs(f))*(.75+.25*ns(vec2(x*s*9.,k))); }
+vec3 village(vec2 p){
+  vec3 lo=vec3(1.,.5,.24),hi=vec3(.07,.1,.27); vec3 c=mix(lo,hi,smoothstep(-.14,.42,p.y)); c=mix(c,vec3(.62,.22,.3),.55*exp(-pow((p.y-.08)*7.,2.)));
+  vec2 su=vec2(-.42,-.01); float r=length(p-su); c+=vec3(1.,.62,.26)*(smoothstep(.062,.055,r)+.5*exp(-r*4.2)); c+=stars(p)*.6*smoothstep(.2,.45,p.y);
+  float n=fbm(vec2(p.x*1.5-T*.012,p.y*5.)),n2=fbm(vec2(p.x*1.5-T*.012-.07,p.y*5.-.12)); c=mix(c,mix(vec3(.24,.13,.24),vec3(1.,.56,.34),clamp((n-n2)*4.+.45,0.,1.)),smoothstep(.45,.78,n)*.7);
+  float h=-.1+.055*sin(p.x*2.1+1.)+.02*fbm(vec2(p.x*5.,2.)); if(p.y<h) c=mix(vec3(.3,.19,.28),vec3(.6,.32,.26),smoothstep(.12,.0,h-p.y)*.5);
+  vec2 q=(p-vec2(.47,-.07))/1.05; float ax=abs(q.x); float ht=ax<.15?.075+.012*step(.5,fract(q.x*34.)):0.; // château
+  float t1=abs(q.x+.13),t2=abs(q.x-.13),t3=abs(q.x-.035),t4=abs(q.x+.055); ht=max(ht,t1<.03?.15+(.03-t1)*2.8:0.); ht=max(ht,t2<.026?.13+(.026-t2)*3.2:0.); ht=max(ht,t3<.034?.235+(.034-t3)*3.4:0.); ht=max(ht,t4<.022?.18+(.022-t4)*3.6:0.);
+  float mo=-.1+.13*exp(-q.x*q.x*9.); if(ht>0.&&q.y<ht&&q.y>-.1){ float pt=step(ht-.0,q.y); vec3 k=mix(vec3(.16,.11,.19),vec3(.42,.24,.24),smoothstep(.03,-.03,q.x-.02*sin(q.y*60.))); float toit=step(.15,q.y)*step(t1,.03)+step(.13,q.y)*step(t2,.026)+step(.235,q.y)*step(t3,.034)+step(.18,q.y)*step(t4,.022); k=mix(k,vec3(.1,.13,.3),min(toit,1.)*.85);
+    vec2 g=vec2(q.x*52.,q.y*30.); vec2 w=abs(fract(g)-.5); k+=vec3(1.,.6,.2)*step(w.x,.13)*step(w.y,.24)*step(.72,h2(floor(g)+4.))*(1.-min(toit,1.))*1.1; c=k; }
+  if(t3<.06&&q.y>.34){ float fx=q.x-.035; float fl=step(0.,fx)*step(fx,.05)*step(abs(q.y-.372-.004*sin(fx*120.-T*5.)),.011*(1.-fx*12.)); c=mix(c,vec3(.75,.12,.1),fl); c*=1.-.8*step(abs(fx),.0012)*step(q.y,.385); }
+  if(p.y<-.1+.14*exp(-pow((p.x-.49)*2.4,2.))) c=mix(vec3(.13,.1,.15),vec3(.32,.19,.17),.5+.5*fbm(p*9.));
+  float h2_=-.15+.05*sin(p.x*3.1-.6)+.015*fbm(vec2(p.x*6.,7.)); h2_=max(h2_,h2_+arbre(p.x+T*.0006,13.,1.)*.55); // champs
+  if(p.y<h2_){ float sil=.5+.5*sin((p.x*3.+p.y*16.)*9.+fbm(p*6.)*2.); c=mix(vec3(.17,.12,.1),vec3(.4,.25,.12),sil*.45*smoothstep(-.1,-.24,p.y)); c=mix(c,lo*.5,.25); }
+  vec2 m=p-vec2(-.62,-.13); float mw=.045-.09*m.y; if(m.y>-.1&&m.y<.13&&abs(m.x)<mw) c=mix(vec3(.1,.07,.1),vec3(.3,.18,.16),smoothstep(-.03,.04,m.x)); if(m.y>=.13&&abs(m.x)<(.185-m.y)*.72) c=vec3(.09,.06,.08); // moulin
+  vec2 a=m-vec2(0.,.135); float an=T*.35; for(int i=0;i<4;i++){ float b=an+float(i)*1.5708; vec2 d=vec2(cos(b),sin(b)); float u=dot(a,d),v=dot(a,vec2(-d.y,d.x)); if(u>.0&&u<.155){ float ai=step(.03,u)*step(0.,v)*step(v,.03)*(.45+.55*step(.16,min(fract(u*52.),fract(v*80.)))); c=mix(c,vec3(.42,.3,.26),ai*.85); c=mix(c,vec3(.05,.03,.05),step(abs(v),.0028)); } }
+  for(int i=0;i<2;i++){ float f=float(i); float s=4.6-f*1.5; float x=p.x+f*2.3+3.; float id=floor(x*s),fx=fract(x*s)-.5; float rr=h1(id+f*23.); float base=-.3-f*.1+.015*sin(x*3.);
+    float la=.3+.08*rr; float mur=base+.055+.02*rr+f*.018; float toit=mur+max(0.,(la+.1-abs(fx)))*(.3+.07*rr)*(1.+f*.25)-.012; float bord=.006*ns(vec2(x*90.,f));
+    if(step(.2,rr)>.5&&p.y<toit+bord&&p.y>base-.02&&abs(fx)<la+.1){ if(p.y<mur&&abs(fx)<la){ float bm=min(abs(fract(fx*5.)-.5),abs(fract(p.y*22.)-.5)); vec3 k=mix(vec3(.13,.075,.06),vec3(.42,.32,.25)*(.55+.2*rr),smoothstep(.04,.1,bm)); vec2 w=vec2(abs(fx)-.16,p.y-base-.032-f*.01); float on=smoothstep(.055,.045,abs(w.x))*smoothstep(.017+f*.004,.014+f*.004,abs(w.y)); k=mix(k,vec3(1.35,.72,.24)*(.85+.15*sin(T*3.+id*9.)),on*step(.35,h1(id*3.+f))); k+=vec3(1.,.5,.15)*.16*exp(-length(w*vec2(1.,3.))*14.); c=k; }
+      else c=mix(vec3(.2,.125,.075),vec3(.4,.26,.13),fbm(vec2(x*60.,p.y*22.)))*(.72+.28*smoothstep(toit-.05,toit,p.y)); }
+    float fu=p.y-toit; float fx2=fx-.12-.05*sin(p.y*16.-T*.7+id)*smoothstep(0.,.2,fu); if(rr>.45&&fu>0.) c=mix(c,vec3(.55,.42,.45),smoothstep(.05,.0,abs(fx2)/(1.+fu*6.))*exp(-fu*13.)*.45);
+    float sol=base+.012*fbm(vec2(x*9.,f)); if(p.y<sol){ float he=ns(vec2(x*130.,p.y*28.)); c=mix(vec3(.085,.095,.045),vec3(.22,.19,.075),he*smoothstep(sol-.16,sol,p.y)); if(f>.5){ float ch=abs(p.x+.06+.5*(p.y+.42)*sin(p.y*9.)); c=mix(vec3(.36,.25,.17)*(.65+.5*fbm(p*26.)),c,smoothstep(.05,.1,ch+(p.y+.4)*.25)); } } }
+  c=mix(c,vec3(.95,.52,.32),.2*exp(-abs(p.y+.17)*13.)*(.5+fbm(vec2(p.x*3.-T*.03,p.y*6.))));
+  for(int i=0;i<14;i++){ float f=float(i); vec2 l=vec2(sin(f*7.3+T*.13*(1.+h1(f)))*.8,-.3+.1*sin(f*3.1+T*.21)+.04*sin(T*.6+f)); c+=vec3(1.,.85,.35)*.00006/(dot(p-l,p-l)+.00006)*(.5+.5*sin(T*1.7+f*5.)); }
+  return c*1.06; }
+
 float map(vec3 p){
   float z=mod(p.z,4.)-2.; vec3 q=vec3(abs(p.x),p.y,z);
   float wall=3.3-q.x; float fl=p.y+1.3;
@@ -153,7 +179,7 @@ vec3 hall(vec2 p,float v){
   col=mix(L*.05,col,exp(-t*.085));
   return col+gl;
 }
-vec3 sc(vec2 p,vec2 s){ return s.x<.5?city(p,s.y):s.x<1.5?desert(p,s.y):hall(p,s.y); }
+vec3 sc(vec2 p,vec2 s){ return s.x<.5?(s.y>1.5?village(p):city(p,s.y)):s.x<1.5?desert(p,s.y):hall(p,s.y); }
 void main(){
   vec2 p=(gl_FragCoord.xy-.5*R)/R.y; vec3 c; vec2 p0=p;
   float wr=length(p), wv=exp(-pow((wr-W*1.5)*11.,2.))*max(0.,1.-W); p-=normalize(p+1e-4)*wv*.075; // onde de choc
@@ -204,7 +230,7 @@ const Decor = (() => {
     }
     drawParts(dt); requestAnimationFrame(loop)
   }
-  const TINT = { 0: '190,200,230', 1: '255,190,110', 2: '255,170,80' }
+  const TINT = { 0: '220,205,190', 1: '255,190,110', 2: '255,170,80' }
   const ambient = () => {
     const green = (to[0] === 1 && to[1] === 3) || (to[0] === 2 && to[1] === 2)
     return { x: Math.random() * px.width, y: Math.random() * px.height, vx: to[0] === 1 ? 50 + Math.random() * 90 : (Math.random() - .5) * 14, vy: to[0] === 1 ? -8 : -12 - Math.random() * 26, g: 0, r: .6 + Math.random() * 2, l: 0, m: 4 + Math.random() * 5, c: green ? '120,255,160' : TINT[to[0]] }
@@ -242,7 +268,7 @@ const Son = (() => {
     const dg = ac.createGain(); dg.gain.value = .055; const lp = ac.createBiquadFilter(); lp.frequency.value = 330; lp.connect(dg).connect(master)
     drone = [1, 1.005, 1.5, 2.01].map(m => { const o = ac.createOscillator(); o.type = 'sawtooth'; o.frequency.value = 55 * m; o.connect(lp); o.start(); return [o, m] })
   }
-  const mood = bg => { if (!ac) return; const f = [[49, 55], [55, 65.4, 58.3, 41.2], [46.2, 61.7, 38.9]][bg[0]][bg[1]] || 50
+  const mood = bg => { if (!ac) return; const f = [[49, 55, 65.4], [55, 65.4, 58.3, 41.2], [46.2, 61.7, 38.9]][bg[0]][bg[1]] || 50
     drone.forEach(([o, m]) => o.frequency.setTargetAtTime(f * m, ac.currentTime, 1.5)); wind.frequency.setTargetAtTime([350, 620, 210][bg[0]], ac.currentTime, 1.5) }
   const tone = (f, t, dur, g = .2, type = 'sine', to) => { if (!ac) return; const o = ac.createOscillator(), a = ac.createGain(), s = ac.currentTime + t
     o.type = type; o.frequency.setValueAtTime(f, s); if (to) o.frequency.exponentialRampToValueAtTime(to, s + dur)

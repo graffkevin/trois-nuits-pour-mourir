@@ -1,6 +1,6 @@
 // Créatures en 3D, sculptées par le calcul (aucun modèle à charger). Un programme par créature, compilé à la demande.
 // Chaque élément .fig de la page réserve une place ; la créature est dessinée dedans à chaque image.
-const FIG = { crane: 0, masque: 1, capuche: 2, scorpion: 3, goule: 4, scarabee: 5, coeur: 6, chevre: 7 }
+const FIG = { crane: 0, masque: 1, capuche: 2, scorpion: 3, goule: 4, scarabee: 5, coeur: 6, chevre: 7, settra: 8 }
 const FIG_LIB = `
 precision highp float;
 uniform vec4 V; uniform float T,H,X,VR; uniform vec3 C;
@@ -22,7 +22,7 @@ mat2 rot(float a){ float c=cos(a),s=sin(a); return mat2(c,-s,s,c); }
 // Matières : 1 os · 2 or · 3 lapis · 4 tissu sombre · 5 chair · 6 noir · 7 poil · 8 rouge · 9 lumière
 const FIG_MAP = [
   // crâne (1 : casque de bronze, 2 : os noirci)
-  `void map(vec3 p){ p.y-=.1; vec3 q=vec3(abs(p.x),p.yz); float j=.05+.04*sin(T*2.3)+H*.16;
+  `void map(vec3 p){ if(VR>.5&&VR<1.5) p*=1.14; p.y-=.1; vec3 q=vec3(abs(p.x),p.yz); float j=.05+.04*sin(T*2.3)+H*.16;
   float c=ell(p-vec3(0,.32,-.08),vec3(.62,.6,.7)); c=smin(c,ell(p-vec3(0,-.1,.22),vec3(.4,.38,.4)),.18);
   c=smin(c,ell(q-vec3(.36,-.05,.3),vec3(.17,.1,.2)),.1); c=smin(c,cap(q,vec3(.08,.25,.57),vec3(.42,.27,.4),.06),.09);
   c=smax(c,-ell(q-vec3(.23,.07,.62),vec3(.165,.15,.32)),.05); c=smax(c,-ell(q-vec3(.05,-.17,.66),vec3(.06,.12,.24)),.03);
@@ -48,10 +48,10 @@ const FIG_MAP = [
   n=max(n,-(ell(p-vec3(0,-.06,.35),vec3(.44,.52,.5)))); float st=sin(p.y*38.+q.x*9.); n+=.008*st; U(n*.8,st>0.?2.:3.);
   U(max(abs(length((p.xz+vec2(0,.08))*vec2(1.,1.12))-.585)-.03,abs(p.y-.43+.1*q.x)-.05),2.);
   U(cone(p,vec3(0,-.56,.36),vec3(0,-1.02,.46),.075,.1)+.012*sin(p.y*60.),3.);
-  U(cone(p,vec3(0,.45,.46),vec3(0,.76+.02*sin(T*1.5),.52),.06,.035),2.); U(ell(p-vec3(0,.78,.53),vec3(.085,.12,.05)),2.);
+  U(cone(p,vec3(0,.45,.46),vec3(0,.76+.02*sin(T*1.5),.52),.06,.035),2.); if(VR<1.5) U(ell(p-vec3(0,.78,.53),vec3(.085,.12,.05)),2.); else { vec3 c=p-vec3(0,.45,.46); float cb=ell(c-vec3(0,.16,.06),vec3(.1+.02*sin(c.y*9.),.15,.028))+.006*sin(c.y*95.); cb=smin(cb,cap(c,vec3(0,.2,.07),vec3(0,.3,.09),.03),.05); cb=smin(cb,ell(c-vec3(0,.315,.135),vec3(.038,.026,.066)),.03); U(cb*.8,2.); }
   if(VR<.5){ float k=ell(p-vec3(0,1.,-.12),vec3(.3,.55,.3)); U(max(k,-(p.y-.62)),2.); U(ell(q-vec3(.36,.98,-.12),vec3(.12,.44,.05)),3.); EM(ell(p-vec3(0,1.12,.2),vec3(.09,.09,.04))); }
   U(max(ell(p-vec3(0,-1.02,-.05),vec3(.85,.42,.42)),-9.)+.012*sin(length(p-vec3(0,-.5,.2))*55.),sin(length(p-vec3(0,-.5,.2))*27.5)>0.?2.:3.);
-  EM(ell(q-vec3(.17,.1,.5),vec3(.03,.026,.03))); }`,
+  EM(ell(q-vec3(.17,.1,.5),VR>1.5?vec3(.021,.02,.03):vec3(.03,.026,.03))); if(VR>1.5) U(ell(q-vec3(.17,.143,.475),vec3(.125,.04,.06)),2.); }`,
   // silhouette encapuchonnée (0 : Krohl, 1 : Yasmina)
   `void map(vec3 p){ vec3 q=vec3(abs(p.x),p.yz); float a=atan(p.x,p.z); float fo=.03*sin(a*11.+p.y*3.+sin(p.y*5.))*smoothstep(.5,-.9,p.y)+.03*fb(p*3.+vec3(0,T*.15,0));
   float o=ell(p-vec3(0,.38,-.08),vec3(.5,.62,.56)); o=smin(o,cone(p,vec3(0,.8,-.1),vec3(0,1.05,-.32),.2,.04),.3); o=smin(o,ell(p-vec3(0,-.95,-.1),vec3(1.05,.85,.55)),.35);
@@ -103,6 +103,29 @@ const FIG_MAP = [
   U(cone(p,vec3(mj,-.5,.5),vec3(mj,-.92,.44),.09,.01)+.02*fb(p*18.),1.); U(ell(q-vec3(.06,-.32,.735),vec3(.035,.022,.03)),6.);
   float e=length(q-vec3(.255,.17,.2))-.085; U(e,2.); U(max(e-.006,max(abs(p.y-.17)-.018,-(q.z-.2))),6.);
   if(VR>.5){ U(length(vec2(length((p-vec3(0,-.78,-.32)).xz)-.56,p.y+.78))-.045,2.); EM(ell(p-vec3(0,-.92,.3),vec3(.11,.11,.05))); } }`,
+  // Settra : masque d'or brisé, crâne dessous, disque solaire entre deux cornes
+  `void map(vec3 p){ p*=1.34; p.y+=.3; vec3 q=vec3(abs(p.x),p.yz); float nz=fb(p*5.);
+  float s=ell(p-vec3(0,.1,-.02),vec3(.4,.5,.46)); s=smin(s,ell(q-vec3(.25,-.06,.27),vec3(.1,.07,.1)),.07); s=smin(s,cap(q,vec3(.27,-.15,.12),vec3(.09,-.44,.36),.07),.08);
+  s=smax(s,-ell(q-vec3(.165,.08,.47),vec3(.105,.085,.17)),.04); s=smax(s,-ell(p-vec3(0,-.08,.5),vec3(.045,.08,.12)),.02); s=smax(s,-ell(q-vec3(.3,-.25,.3),vec3(.08,.13,.2)),.05);
+  float tt=max(abs(p.y+.27)-.075,abs(p.x)-.17); s=min(s,max(length(vec2(p.x*.8,p.z-.16))-.245+.014*abs(sin(p.x*48.)),tt)); U((s+.018*nz)*.75,1.);
+  float f=ell(p-vec3(0,0,.1),vec3(.405,.6,.43)); f=smin(f,ell(p-vec3(0,-.4,.34),vec3(.14,.15,.15)),.13); f=smin(f,ell(q-vec3(.25,-.03,.37),vec3(.11,.055,.11)),.07);
+  f=smax(f,-ell(q-vec3(.27,-.24,.52),vec3(.1,.17,.13)),.1); f=smin(f,cap(q,vec3(.05,.17,.545),vec3(.3,.255,.37),.034),.045);
+  f=smin(f,cone(p,vec3(0,.17,.53),vec3(0,-.08,.6),.02,.036),.045); f=smin(f,ell(q-vec3(.043,-.1,.565),vec3(.036,.028,.045)),.03);
+  f=smin(f,cap(q,vec3(0,-.235,.535),vec3(.115,-.262,.475),.02),.025); f=smin(f,cap(q,vec3(0,-.285,.53),vec3(.08,-.29,.495),.022),.025); f=smax(f,-cap(q,vec3(0,-.259,.57),vec3(.13,-.28,.49),.009),.012);
+  vec3 o=q-vec3(.17,.085,.5); o.y-=.16*o.x; float eh=ell(o,vec3(.125,.05,.24));
+  float cr=abs(ns(p*4.2+2.)-.5); f+=.012*smoothstep(.035,.0,cr);
+  float br=dot(p-vec3(.13,-.02,0),normalize(vec3(-.95,-.42,.0)))+.16*(ns(p*6.)-.5)+.07*(ns(p*15.)-.5); f=max(max(abs(f)-.022,-br),-eh); f=min(f,max(max(abs(eh)-.014,abs(ell(p-vec3(0,0,.1),vec3(.405,.6,.43)))-.05),-br)); U(f*.7,2.);
+  float n=ell(p-vec3(0,.16,-.12),vec3(.6,.6,.5)); vec3 l=q; l.x-=.47+.2*(-p.y); l.y+=.5; n=smin(n,box(l,vec3(.15,.72,.09),.06),.13);
+  n=max(n,-(ell(p-vec3(0,-.06,.35),vec3(.425,.53,.5)))); float st=sin(p.y*66.+q.x*16.); n+=.007*st+.02*nz; U(n*.7,st>-.2?10.:2.);
+  float bd=length((p.xz+vec2(0,.08))*vec2(1.,1.12)); U(max(abs(bd-.575)-.03,abs(p.y-.43+.1*q.x)-.055+.008*sin(atan(p.x,p.z)*44.)),2.);
+  U(cone(p,vec3(0,-.55,.4),vec3(0,-1.,.5),.055,.075)+.012*sin(p.y*70.+p.x*30.),2.);
+  vec3 c=p-vec3(0,.45,.46); float cb=ell(c-vec3(0,.15,.04),vec3(.105+.02*sin(c.y*9.),.15,.026)); cb+=.006*sin(c.y*95.); cb=smin(cb,cap(c,vec3(0,.2,.05),vec3(0,.3,.07),.03),.05); cb=smin(cb,ell(c-vec3(0,.315,.115),vec3(.038,.026,.066)),.03); U(cb*.8,2.); U(length(vec3(abs(c.x)-.03,c.yz-vec2(.325,.125)))-.009,9.);
+  vec3 d=p-vec3(0,1.13,.0); float dr=length(d.xy); U(max(dr-.3,abs(d.z)-.035)+.008*sin(dr*80.),2.); U(max(abs(dr-.3)-.028,abs(d.z)-.055),2.); 
+  float an=atan(d.y,d.x); U(max(abs(dr-.17)-.05,abs(d.z)-.045)+.016*sin(an*12.),2.); EM(length(d*vec3(1,1,.7))-.075);
+  vec3 h=q-vec3(0,1.16,-.01); float ha=atan(h.y,h.x); float hr=length(h.xy*vec2(1.,.92))-.44; float ht=.085*smoothstep(1.35,-.9,ha)+.008; U(max((length(vec2(hr,h.z))-ht)*.7,ha-1.32),1.);
+  U(ell(p-vec3(0,.68,-.04),vec3(.3,.16,.28))+.01*sin(atan(p.x,p.z)*26.),2.);
+  float w=length(p-vec3(0,-.45,.1)); float cl=ell(p-vec3(0,-1.06,-.05),vec3(.98,.46,.44)); cl+=.014*sin(w*62.)+.008*sin(atan(p.x,-p.y)*60.); U(cl*.75,sin(w*31.)>.35?10.:2.);
+  EM(length(q-vec3(.165,.08,.4))-.03); }`,
 ]
 const FIG_MAIN = `
 float df(vec3 p){ D=9.;M=0.;E=9.; map(p); return D; }
@@ -117,10 +140,11 @@ void main(){
   vec3 L=normalize(vec3(-.55,.75,.75)); L.xz=ma*L.xz; float sh=1.; float s=.05; for(int i=0;i<12;i++){ float d=df(p+n*.01+L*s); sh=min(sh,9.*d/s); s+=clamp(d,.03,.2); } sh=clamp(sh,0.,1.);
   float gr=fb(p*6.); vec3 al0=m<1.5?vec3(.78,.68,.5)*(.55+.65*gr):m<2.5?vec3(1.,.66,.24):m<3.5?vec3(.04,.13,.42):m<4.5?vec3(.075,.05,.085):m<5.5?vec3(.36,.38,.27)*(.55+.8*gr):m<6.5?vec3(.055,.05,.06):m<7.5?vec3(.62,.56,.48)*(.45+.9*fb(vec3(p.x*20.,p.y*6.,p.z*12.))):mix(vec3(.3,.012,.02),vec3(.5,.09,.07),gr)*(.5+.8*gr);
   if(VR>.5&&VR<1.5&&m>1.5&&m<2.5) al0=mix(al0,vec3(.2,.34,.27),smoothstep(.4,.75,gr)*.6);
+  float us=0.; if(VR>1.5){ us=smoothstep(.3,.75,fb(p*4.+9.)); n=normalize(n+.3*(vec3(ns(p*26.),ns(p*26.+5.),ns(p*26.+9.))-.5)); if(m>1.5&&m<2.5) al0=mix(vec3(.82,.46,.12),vec3(.2,.1,.045),clamp(us*.8+(1.-ao)*.9,0.,1.)); if(m>9.5) al0=vec3(.035,.1,.15)*(.5+gr); if(m>2.5&&m<3.5) al0=vec3(.02,.06,.17)*(.5+gr); if(m<1.5&&VR>2.5) al0*=vec3(.62,.55,.45); }
   float df0=max(dot(n,L),0.)*sh; vec3 r=reflect(rd,n); float sp=pow(max(dot(r,L),0.),m>1.5&&m<3.5?38.:m>7.5?46.:14.)*sh; float fr=pow(1.-max(dot(n,-rd),0.),3.);
   col=al0*(vec3(1.35,1.08,.8)*df0*1.5+vec3(.17,.15,.22)*ao+C*.28*ao*max(-n.y*.5+.5,0.)); 
-  if(m>1.5&&m<3.5) col=col*.55+al0*env(r)*1.35*ao+vec3(1.,.85,.6)*sp*1.1; else col+=vec3(1.,.85,.65)*sp*(m>7.5?.8:m>5.5&&m<6.5?.5:.14);
-  col+=C*fr*1.15*(.35+.65*ao); if(m>8.5) col=C*1.5+vec3(.6); 
+  if(m>1.5&&m<3.5) col=col*.55+al0*env(r)*1.35*ao*(1.-.6*us)+vec3(1.,.85,.6)*sp*(1.1-.9*us); else col+=vec3(1.,.85,.65)*sp*(m>7.5?.8:m>5.5&&m<6.5?.5:.14);
+  col+=C*fr*1.15*(.35+.65*ao); if(m>8.5&&m<9.5) col=C*1.5+vec3(.6); 
   col+=C*.05/(E*E+.05)*ao*.35; al=1.; col=mix(col,vec3(2.2,1.9,1.5),H*H*.55);
   float q=fb(p*3.6)+.18*(p.y*.4); float cut=X*1.12-.06; if(X>0.){ if(q<cut){ al=0.; col=vec3(0); } else col+=vec3(2.6,1.05,.25)*smoothstep(.07,.0,q-cut); } }
  float fade=1.-smoothstep(.0,.85,X); vec3 g=C*gl*fade*smoothstep(.5,.36,length(u)); col=col/(1.+col*.32)*1.12; col=pow(max(col,0.),vec3(.82))*al; col+=g; 
@@ -128,7 +152,7 @@ void main(){
 
 const Figures = (() => {
   let gl, cv, buf, scale = 1, slow = 0, last = 0; const progs = {}
-  const GLOW = { crane: ['1,.22,.08', '1,.45,.1', '.25,1,.4'], masque: ['1,.62,.2', '.3,1,.45', '.45,.75,1'], capuche: ['.25,1,.4', '1,.62,.25'], scorpion: ['1,.4,.1'], goule: ['1,.85,.2'], scarabee: ['1,.68,.2'], coeur: ['1,.5,.16', '.25,1,.4'], chevre: ['1,.65,.3', '1,.7,.25'] }
+  const GLOW = { crane: ['1,.22,.08', '1,.45,.1', '.25,1,.4'], masque: ['1,.62,.2', '.3,1,.45', '.45,.75,1'], capuche: ['.25,1,.4', '1,.62,.25'], scorpion: ['1,.4,.1'], goule: ['1,.85,.2'], scarabee: ['1,.68,.2'], coeur: ['1,.5,.16', '.25,1,.4'], chevre: ['1,.65,.3', '1,.7,.25'], settra: ['.1,.95,.8'] }
   const build = k => {
     const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) console.error(k, gl.getShaderInfoLog(o)); return o }
     const p = gl.createProgram(); gl.attachShader(p, sh(gl.VERTEX_SHADER, 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}')); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, FIG_LIB + FIG_MAP[FIG[k]] + FIG_MAIN))

@@ -1,17 +1,21 @@
 // État du jeu, règles, affichage. La fenêtre MJ (#mj) affiche le même état et renvoie ses clics au spectacle.
 const MJ = location.hash === '#mj', LIVRET = location.hash === '#livret'
-const KEY = 'trois-nuits'
+const KEY = 'trois-nuits-2'
 const $ = s => document.querySelector(s)
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]))
 // Typographie : l'espace avant « ? ! : ; » et dans les guillemets ne doit jamais couper la ligne
 const fine = o => typeof o === 'string' ? o.replace(/ ([?!:;»])/g, '\u00a0$1').replace(/« /g, '«\u00a0') : Array.isArray(o) ? o.map(fine) : o && typeof o === 'object' ? Object.fromEntries(Object.entries(o).map(([k, v]) => [k, fine(v)])) : o
 SCENES.forEach((s, i) => { SCENES[i] = fine(s) })
+// Les actions d'un lieu rejoignent celles de la scène, `l` garde le lieu. « Ailleurs » accueille les idées des joueurs
+SCENES.filter(s => s.type === 'lieux').forEach(s => {
+  s.lieux.push({ id: 'ailleurs' + s.act, ailleurs: 1, ic: 'etoile', n: 'Ailleurs', d: 'Vous avez une autre idée ? Dites-la.', x: 91, y: 90, p: ['Personne ne vous a parlé de cet endroit. C’est vous qui l’avez voulu. Décrivez ce que vous cherchez.'], q: ['Décris-moi l’endroit. Qu’est-ce que tu vois en premier ?'], gens: [] })
+  s.opts = s.lieux.flatMap((l, k) => (l.opts || []).map(o => ({ ...o, l: k }))) })
 const clone = o => JSON.parse(JSON.stringify(o))
-const fresh = () => ({ i: 0, step: 0, heroes: [0, 1, 2].map(k => ({ name: '', sp: k, ca: k, lot: {}, lost: 0, up: 0, spent: 0 })), res: {}, pz: {}, fights: {}, fx: [], roll: null, pick: null, flash: '', log: [], or: 10, butin: [], prix: {} })
+const fresh = () => ({ i: 0, step: 0, heroes: [0, 1, 2].map(k => ({ name: '', sp: k, ca: k, lot: {}, lost: 0, up: 0, spent: 0 })), res: {}, pz: {}, fights: {}, fx: [], roll: null, pick: null, flash: '', log: [], or: 10, butin: [], prix: {}, lieu: null, reprise: 0 })
 
 // Une sauvegarde venue d'un fichier peut être abîmée : on vérifie ce dont l'affichage dépend
 const int = (v, a, b) => Number.isInteger(v) && v >= a && v <= b
-const valid = s => !!s && int(s.i, 0, SCENES.length - 1) && int(s.step, 0, 9) && Array.isArray(s.heroes) && s.heroes.length === 3
+const valid = s => !!s && int(s.i, 0, SCENES.length - 1) && int(s.reprise ?? 0, 0, SCENES.length - 1) && (s.lieu == null || int(s.lieu, 0, (SCENES[s.i].lieux?.length ?? 0) - 1)) && int(s.step, 0, 9) && Array.isArray(s.heroes) && s.heroes.length === 3
   && s.heroes.every(h => typeof h?.name === 'string' && int(h.sp, 0, SPECIES.length - 1) && int(h.ca, 0, CAREERS.length - 1) && [h.lost, h.up, h.spent].every(n => int(n, 0, 999))
     && h.lot && Object.values(h.lot).every(n => int(n, 1, 6))) && ['res', 'pz', 'fights'].every(k => s[k] && typeof s[k] === 'object') && Array.isArray(s.fx)
   && int(s.or ?? 0, 0, 9999) && s.heroes.every(h => (h.inv || []).every(k => k in ITEMS)) && (s.butin || []).every(k => k in ITEMS)
@@ -52,10 +56,20 @@ const fight = () => {
 const recolte = sc => { if (!sc.butin || S.res['or' + sc.id]) return; S.res['or' + sc.id] = 1; S.or += sc.butin.or; S.butin.push(...sc.butin.it); note('Butin', { couronnes: sc.butin.or, objets: sc.butin.it.map(k => ITEMS[k].n) }) }
 const gagne = sc => sc.type === 'fight' ? S.fights[sc.id]?.done : sc.type === 'puzzle' ? S.pz[sc.id]?.ok : sc.type === 'chain' && (S.res[sc.id] || []).length >= sc.opts.length
 const goto = i => {
-  S.i = Math.max(0, Math.min(SCENES.length - 1, i)); S.step = 0; S.roll = null; S.pick = null; S.flash = ''
+  S.i = Math.max(0, Math.min(SCENES.length - 1, i)); S.step = 0; S.roll = null; S.pick = null; S.flash = ''; S.lieu = null; S.carte = false; S.res['vu' + scene().id] = 1
   const sc = scene(); if (sc.rest && !S.res['rest' + sc.id]) { S.res['rest' + sc.id] = 1; S.heroes.forEach(h => { h.lost = 0 }) }
   if (sc.type === 'fight') fight()
 }
+
+// ── Lieux : on va où on veut, et une scène ouverte depuis la carte y ramène
+const idx = id => SCENES.findIndex(s => s.id === id)
+const ouvert = l => !l.si || !!S.res['vu' + l.si]
+const possede = k => S.butin.includes(k) || S.heroes.some(h => (h.inv || []).includes(k))
+const carteJoueurs = sc => S.heroes.some(h => (h.inv || []).includes(sc.carte))
+const vuLieu = l => !!S.res['vu' + (l.va || l.id)]
+const connu = (sc, l) => carteJoueurs(sc) || (ouvert(l) || l.fin) && (!l.cache || S.res['su' + l.id])
+const plan = act => SCENES.find(s => s.type === 'lieux' && s.act === act)
+const depuis = sc => { const h = plan(sc.act); return h?.lieux.some(l => l.va === sc.id) ? h : null }
 
 // ── Jets : les joueurs lancent, on saisit
 const need = r => ['test', 'atk', 'def'].includes(r.kind) ? 2 : 1
@@ -111,7 +125,9 @@ const closeRoll = () => {
 const applyOpt = (o, id, k, hero, v, gap) => {
   const h = S.heroes[hero]; (S.res[id] ||= []).push({ k, hero, v, gap, txt: o[v] || o.ok })
   if (o.dmg && (v === 'ko' || o.auto)) hurt(h, o.dmg)
-  if (o.fate) h.up += o.fate
+  if (o.fate && v !== 'ko') h.up += o.fate
+  if (v !== 'ko') { S.or += o.or || 0; S.butin.push(...(o.it || []).filter(k => !ITEMS[k].carte || !possede(k))); (o.su || []).forEach(l => { S.res['su' + l] = 1 })
+    if (o.soin) hurt(h, -o.soin); if (o.atout) S.res['at' + o.atout] = Math.min(2, (S.res['at' + o.atout] || 0) + 1) }
   if (o.fx && v !== 'ko') S.fx.push(o.fx)
 }
 
@@ -132,8 +148,18 @@ const beam = sc => {
 const ACT = {
   next: () => { if (S.roll) return S.roll.res ? ACT.close() : null
     if (S.pick != null) { S.pick = null; return }
-    if (S.step < steps(scene()) - 1) { S.step++; return 'tick' } if (S.i < SCENES.length - 1) goto(S.i + 1) },
-  prev: () => { if (S.roll) { S.roll = null; return } if (S.step > 0) S.step--; else { goto(S.i - 1); S.step = steps(scene()) - 1 } },
+    if (S.carte) { S.carte = false; return 'page' }
+    const sc = scene(); if (sc.type === 'lieux') { if (S.lieu != null) { S.lieu = null; S.flash = ''; return 'page' } S.flash = 'Choisissez un lieu.'; return 'tick' }
+    if (S.step < steps(sc) - 1) { S.step++; return 'tick' } if (sc.retour) return goto(idx(sc.retour)); if (S.i < SCENES.length - 1) goto(S.i + 1) },
+  home: () => { const i = S.i; if (i) { goto(0); S.reprise = i } },
+  reprendre: () => { if (S.reprise) goto(S.reprise) },
+  carte: () => { const h = plan(scene().act); if (!h || !S.i) return; if (!carteJoueurs(h)) { S.flash = 'Il vous manque une carte.'; return 'tick' } S.carte = !S.carte; return 'page' },
+  lieu: (k, act) => { const h = act == null ? scene() : plan(+act), l = h?.lieux?.[k]; if (!l) return; const force = act != null
+    if (!ouvert(l) && !force) { S.flash = l.non || 'Pas encore.'; return 'ko' }
+    if (l.va) return goto(idx(l.va)); if (S.i !== idx(h.id)) goto(idx(h.id)); S.carte = false; S.lieu = +k; S.pick = null; S.flash = ''; S.res['vu' + l.id] = 1; note('Lieu', { lieu: l.n }); return 'page' },
+  su: id => { S.res['su' + id] = S.res['su' + id] ? 0 : 1; return 'tick' },
+  effacer: () => { const sc = scene(), p = pz(sc.id); if (p.ok) return; p.sel.pop(); return 'tick' },
+  prev: () => { if (S.roll) { S.roll = null; return } if (S.carte) { S.carte = false; return } if (S.lieu != null) { S.lieu = null; return } if (S.step > 0) S.step--; else if (depuis(scene())) goto(idx(depuis(scene()).id)); else { goto(S.i - 1); S.step = steps(scene()) - 1 } },
   go: i => goto(+i),
   act: n => goto(SCENES.findIndex(s => s.act === +n && (+n || s.id === 'monde'))),
   load: s => { if (!valid(s)) return 'ko'; S = { ...fresh(), ...clone(s), roll: null, pick: null }; lastScene = -1; return 'page' },
@@ -145,7 +171,7 @@ const ACT = {
   opt: k => { const o = scene().opts[k]; if (scene().type === 'choice' || scene().type === 'vote') { if (S.res[scene().id]) return; if (o.dmg) S.heroes.forEach(h => hurt(h, o.dmg)); if (o.fate) S.heroes.forEach(h => { h.up += o.fate }); if (o.fx) S.fx.push(o.fx); S.res[scene().id] = +k + 1; S.step = 0; note(`Choix du groupe : ${o.t}`); return 'page' } S.pick = S.pick === +k ? null : +k; return 'tick' },
   take: i => { const sc = scene(), k = sc.type === 'chain' ? (S.res[sc.id] || []).length : S.pick, o = sc.opts[k]; if (!o) return
     if (o.auto) { S.pick = null; note(o.t, { heros: nom(S.heroes[i]), resultat: 'Sans jet' }); applyOpt(o, sc.id, k, +i, 'ok'); return o.dmg ? 'hit' : 'ok' }
-    openRoll({ kind: 'test', hero: +i, stat: o.s, diff: o.d, label: o.t, sc: sc.id, opt: k, mod: sc.type === 'chain' ? elan(sc.id) : 0 }) },
+    openRoll({ kind: 'test', hero: +i, stat: o.s, diff: o.d, label: o.t, sc: sc.id, opt: k, mod: (sc.type === 'chain' ? elan(sc.id) : 0) + (S.res['at' + sc.id] || 0) }) },
   free: (i, s, d) => openRoll({ kind: 'test', hero: +i, stat: s, diff: +d, label: `Jet de ${STATS[s]}` }),
   die: n => { const r = S.roll; if (!r || r.res) return; r.dice.push(+n); if (r.dice.length < need(r)) return 'tick'; settle(r); r.at = Date.now(); return 'dice' },
   back: () => { const r = S.roll; if (r && !r.res) r.dice.pop() },
@@ -169,6 +195,7 @@ const ACT = {
     if (o.use === 'destin') h.up++
     h.inv.splice(n, 1); note(`Utilise : ${o.n}`, { heros: nom(h) }); return o.use === 'bombe' ? 'hit' : 'crit' },
   close: () => closeRoll(),
+  offrir: () => { const k = plan(scene().act)?.carte; if (!k || carteJoueurs(plan(scene().act))) return; S.butin = S.butin.filter(x => x !== k); (S.heroes[0].inv ||= []).push(k); return 'ok' },
   cancel: () => { S.roll = null; S.pick = null },
   fate: () => { const r = S.roll, h = r && S.heroes[r.hero]; if (!r?.res || need(r) < 2 || !fate(h)) return; h.spent++; r.dice = []; r.res = null; return 'crit' },
   hp: (i, d) => { hurt(S.heroes[i], -d); return +d < 0 ? 'hit' : 'ok' },
@@ -218,6 +245,8 @@ const SILENT = ['name', 'die', 'back', 'close']
 function dispatch(name, args = [], src) {
   if (name === 'save') return save()
   if (name === 'open') return $('#fichier').click()
+  if (name === 'notes') { leve = leve ? '' : scene().id; return renderMJ() }
+  if (name === 'impro') { impro = null; return renderMJ() }
   if (MJ) { window.opener?.postMessage({ tn: 'act', name, args }, '*'); return }
   if (name === 'full') return void (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen())
   if (name === 'mj') { mjWin = window.open(location.href.split('#')[0] + '#mj', 'tn-mj', 'width=1250,height=820'); return }
@@ -265,8 +294,10 @@ const portrait = sc => sc.fig ? fig(sc.fig[0], sc.fig[1], { portrait: 1 }, 'port
 
 const prix = (sc, k) => { const l = sc.stock?.find(x => x[0] === k); return l ? Math.max(1, l[1] + (S.prix[sc.id] || 0)) : null }
 const bourse = () => `<div class="bourse">${icon('bourse')}<b>${S.or}</b> couronnes</div>`
-const butin = sc => !gagne(sc) || !sc.butin ? '' : `<div class="butin">${sc.butin.or ? `<p class="gain">+${sc.butin.or} couronnes dans la bourse commune</p>` : ''}${S.butin.map((k, n) => { const o = ITEMS[k]
-  return `<div class="tresor">${icon(o.ic)}<div><strong>${o.n}</strong><small>${o.d}. Qui le prend ?</small></div>${S.heroes.map((h, i) => btn(`prend:${n}:${i}`, esc(nom(h)))).join('')}</div>` }).join('')}</div>`
+const trouvailles = () => S.butin.map((k, n) => { const o = ITEMS[k]
+  return `<div class="tresor">${icon(o.ic)}<div><strong>${o.n}</strong><small>${o.d}. Qui le prend ?</small></div>${S.heroes.map((h, i) => btn(`prend:${n}:${i}`, esc(nom(h)))).join('')}</div>` }).join('')
+const partage = () => S.butin.length ? `<div class="butin">${trouvailles()}</div>` : ''
+const butin = sc => !gagne(sc) || !sc.butin ? '' : `<div class="butin">${sc.butin.or ? `<p class="gain">+${sc.butin.or} couronnes dans la bourse commune</p>` : ''}${trouvailles()}</div>`
 
 // Chaque titre va au meilleur score encore sans titre
 const palmares = act => {
@@ -277,13 +308,31 @@ const palmares = act => {
   return S.heroes.map((h, i) => ({ h, ...(pris.get(i) || PALMARES_VIDE) }))
 }
 
+// Actions au choix : une par personnage, ou toutes celles d'un lieu
+const voies = (sc, l) => { const res = Array.isArray(S.res[sc.id]) ? S.res[sc.id] : []
+  return `<div class="voies">${sc.opts.map((o, k) => { if (l != null && o.l !== l) return ''
+      const r = sc.free ? null : res.find(x => x.k === k), all = res.filter(x => x.k === k)
+      const open = S.pick === k
+      return `<div class="voie ${r ? 'faite ' + r.v : ''} ${open ? 'ouverte' : ''}">${r ? '' : `<button class="voir" data-a="opt:${k}">`}<strong>${esc(o.t)}</strong><small>${o.auto ? 'Sans jet' : `${STATS[o.s]}, difficulté ${o.d}`}</small>${r ? '' : '</button>'}
+      ${(sc.free ? all : r ? [r] : []).map(x => `<p class="issue"><b>${esc(nom(S.heroes[x.hero]))}.</b> ${esc(x.txt)}</p>`).join('')}
+      ${open ? `<div class="qui">${S.heroes.map((h, i) => btn('take:' + i, `${esc(nom(h))}${o.s ? ` <b>+${stat(h, o.s)}</b>` : ''}`, '', sc.free && res.some(x => x.hero === i) ? 'disabled' : '')).join('')}</div>` : ''}</div>` }).join('')}</div>` }
+const tuile = (sc, l, k) => `<button class="lieu ${ouvert(l) ? '' : 'clos'} ${vuLieu(l) ? 'vu' : ''}" data-a="lieu:${k}">${icon(l.ic)}<strong>${esc(l.n)}</strong><span>${esc(l.d)}</span></button>`
+// Carte illustrée. Le MJ voit tout ; les joueurs, seulement s'ils ont trouvé l'objet
+const carte = (sc, mj) => `<div class="plan">${PLANS[sc.plan]}${sc.lieux.map((l, k) => { const ici = scene().id === sc.id ? S.lieu === k : l.va === scene().id, cache = mj && !connu(sc, l)
+  return `<button class="pin ${ouvert(l) ? '' : 'clos'} ${vuLieu(l) ? 'vu' : ''} ${ici ? 'ici' : ''} ${cache ? 'inconnu' : ''}" style="left:${l.x}%;top:${l.y}%" data-a="lieu:${k}${mj ? ':' + sc.act : ''}" title="${esc(l.d)}">${icon(l.ic)}<b>${esc(l.n)}</b></button>` }).join('')}</div>`
+
 const VIEW = {
+  lieux: sc => { const l = sc.lieux[S.lieu]
+    if (l) return `<div class="large endroit">${head({ t: l.n }, sc.t)}<div class="intro">${l.p.map(t => `<p class="read">${esc(t)}</p>`).join('')}</div>${l.opts ? voies(sc, S.lieu) : ''}${partage()}</div>`
+    const flash = S.flash ? `<p class="rate">${esc(S.flash)}</p>` : ''
+    return carteJoueurs(sc) && !MJ ? `<div class="large parcarte"><div>${head(sc)}<div class="intro">${sc.p.map(t => `<p class="read">${esc(t)}</p>`).join('')}</div>${flash}${partage()}</div>${carte(sc)}</div>`
+      : `<div class="large">${head(sc)}<div class="intro">${sc.p.map(t => `<p class="read">${esc(t)}</p>`).join('')}</div><div class="lieux">${sc.lieux.map((l, k) => connu(sc, l) ? tuile(sc, l, k) : '').join('')}</div>${flash}${partage()}</div>` },
   shop: sc => { const d = S.prix[sc.id]
     return `<div class="large">${head(sc)}<div class="intro">${sc.p.map(t => `<p class="read">${esc(t)}</p>`).join('')}</div>
     <div class="cartes etal n${sc.stock.length}">${sc.stock.map(([k]) => { const o = ITEMS[k], p = prix(sc, k), c = S.or < p
       return `<div class="carte ${S.pick === k ? 'sel' : ''} ${c ? 'cher' : ''}"><button class="voir" data-a="item:${k}" ${c ? 'disabled' : ''}>${icon(o.ic)}<strong>${o.n}</strong><span>${o.d}</span><em>${p} couronnes</em></button>${S.pick === k ? `<div class="qui">${S.heroes.map((h, i) => btn('achat:' + i, `Pour ${esc(nom(h))}`)).join('')}</div>` : ''}</div>` }).join('')}</div>
     <div class="comptoir">${bourse()}${d == null ? `<p>Qui marchande ?</p>${S.heroes.map((h, i) => btn('deal:' + i, `${esc(nom(h))} <b>+${stat(h, 'P')}</b>`)).join('')}` : `<p>${d < 0 ? `Marché conclu, ${-d} couronnes de moins sur tout.` : 'Vexée, elle augmente ses prix.'}</p>`}</div></div>` },
-  title: sc => `<div class="titre"><p class="kick">${esc(sc.p[0])}</p><h1>${words(sc.t)}</h1><div class="portes">${ACTS.map((a, i) => btn('act:' + i, `<small>${a.n}</small><strong>${a.t}</strong><em>${a.d}</em>`)).join('')}</div></div>`,
+  title: sc => `<div class="titre"><p class="kick">${esc(sc.p[0])}</p><h1>${words(sc.t)}</h1>${S.reprise ? btn('reprendre', `Reprendre la partie <small>${esc(SCENES[S.reprise].t)}</small>`, 'gros reprise') : ''}<div class="portes">${ACTS.map((a, i) => btn('act:' + i, `<small>${a.n}</small><strong>${a.t}</strong><em>${a.d}</em>`)).join('')}</div></div>`,
   text: sc => `<div class="recit">${head(sc)}${paras(sc.p, S.step)}</div>`,
   end: sc => S.step >= sc.p.length ? `<div class="large palmares">${head({ t: 'Palmarès de la soirée' }, ACTS[sc.act].n)}<div class="voies">${palmares(sc.act).map(({ h, t, d }) => `<div class="voie">${icon(career(h).ic, 'blason')}<small>${esc(nom(h))}</small><strong>${esc(t)}</strong><p>${esc(d)}</p></div>`).join('')}</div></div>` : `<div class="recit fin">${head(sc)}<div class="paume">${[0, 1, 2].map(i => `<i class="${i < sc.rays ? 'on' : i === sc.rays ? 'off' : ''}" style="--r:${i * 120}deg"></i>`).join('')}<b></b></div>${paras(sc.p, S.step)}</div>`,
   heroes: sc => `<div class="large">${head(sc)}<div class="fiches">${S.heroes.map((h, i) => {
@@ -294,13 +343,7 @@ const VIEW = {
     <div class="stats">${Object.keys(STATS).map(k => `<div><b>${stat(h, k)}</b><small>${STATS[k]}</small></div>`).join('')}</div>
     <p class="tal"><b>${c.tal}</b> ${c.td}</p>
     ${cell('voc', 'Vocation', h.lot.voc ? vocation(h, h.lot.voc) : '')}${cell('hp', 'Blessures', maxHp(h))}${cell('sec', 'Secret', SECRETS[h.lot.sec - 1])}${cell('obj', 'Objet', TRINKETS[h.lot.obj - 1])}${cell('lien', 'Lien', h.lot.lien ? esc(lien(i, h.lot.lien)) : '')}</section>` }).join('')}</div></div>`,
-  approach: sc => { const res = Array.isArray(S.res[sc.id]) ? S.res[sc.id] : []
-    return `<div class="large">${head(sc)}<div class="intro">${sc.p.map(t => `<p class="read">${esc(t)}</p>`).join('')}</div><div class="voies">${sc.opts.map((o, k) => {
-      const r = sc.free ? null : res.find(x => x.k === k), all = res.filter(x => x.k === k)
-      const open = S.pick === k
-      return `<div class="voie ${r ? 'faite ' + r.v : ''} ${open ? 'ouverte' : ''}">${r ? '' : `<button class="voir" data-a="opt:${k}">`}<strong>${esc(o.t)}</strong><small>${o.auto ? 'Sans jet' : `${STATS[o.s]}, difficulté ${o.d}`}</small>${r ? '' : '</button>'}
-      ${(sc.free ? all : r ? [r] : []).map(x => `<p class="issue"><b>${esc(nom(S.heroes[x.hero]))}.</b> ${esc(x.txt)}</p>`).join('')}
-      ${open ? `<div class="qui">${S.heroes.map((h, i) => btn('take:' + i, `${esc(nom(h))}${o.s ? ` <b>+${stat(h, o.s)}</b>` : ''}`, '', sc.free && res.some(x => x.hero === i) ? 'disabled' : '')).join('')}</div>` : ''}</div>` }).join('')}</div></div>` },
+  approach: sc => { return `<div class="large">${head(sc)}<div class="intro">${sc.p.map(t => `<p class="read">${esc(t)}</p>`).join('')}</div>${voies(sc)}</div>` },
   chain: sc => { const res = S.res[sc.id] || [], e = elan(sc.id), fini = res.length >= sc.opts.length
     return `<div class="large">${head(sc)}<div class="intro">${sc.p.map(t => `<p class="read">${esc(t)}</p>`).join('')}</div><div class="voies relais">${sc.opts.map((o, k) => { const r = res[k], ici = k === res.length
       return `<div class="voie ${r ? 'faite ' + r.v : ici ? 'ouverte' : 'attend'}"><i class="rang">${k + 1}</i><strong>${esc(o.t)}</strong><small>${STATS[o.s]}, difficulté ${o.d}${ici && res.length && e ? `, <b class="elan ${e < 0 ? 'moins' : ''}">élan ${e > 0 ? '+' : '−'}${Math.abs(e)}</b>` : ''}</small>
@@ -312,24 +355,27 @@ const VIEW = {
     if (sc.vis && p.vis < sc.vis.length && !p.ok) { const h = S.heroes[p.vis]
       return `<div class="large vision">${p.vu ? `<p class="kick">Pour ${esc(nom(h))}, et personne d’autre</p><div class="cartes n${sc.vis[p.vis].length}">${sc.vis[p.vis].map(k => { const c = sc.cards[k]
         return `<div class="carte">${sc.flou ? '' : `<i>${sc.sol.indexOf(k) + 1}</i>`}${c.ic ? icon(c.ic) : ''}${c.t ? `<strong>${c.t}</strong>` : ''}${c.d ? `<span>${c.d}</span>` : ''}</div>` }).join('')}</div>${btn('vis', 'Cacher', 'gros')}`
-        : `${icon('oeil', 'grand')}<h1>${words(`${nom(h)}, regardez.`)}</h1><p class="read">Les autres ferment les yeux.</p>${btn('vis', 'Montrer', 'gros')}`}</div>` }
+        : `${icon('oeil', 'grand')}<h1>${words(`${nom(h)}, regardez.`)}</h1><p class="read">Les autres ferment les yeux. Appuie sur Espace.</p>${btn('vis', 'Montrer', 'gros')}`}</div>` }
     const body = sc.kind === 'seq' ? `<div class="cartes n${sc.cards.length} ${sc.cards[0].t ? '' : 'signes'}">${sc.cards.map((c, k) => { const n = p.sel.indexOf(k)
-      return `<button data-a="card:${k}" class="carte ${n >= 0 ? 'sel' : ''}">${n >= 0 && sc.sol.length > 1 ? `<i>${n + 1}</i>` : ''}${c.ic ? icon(c.ic) : ''}${c.t ? `<strong>${c.t}</strong>` : ''}${c.d && !(sc.flou && !p.ok && !MJ) ? `<span>${c.d}</span>` : ''}</button>` }).join('')}</div>`
+      return `<button data-a="card:${k}" class="carte ${n >= 0 ? 'sel' : ''}">${n >= 0 && sc.sol.length > 1 ? `<i>${n + 1}</i>` : ''}${touche(k)}${c.ic ? icon(c.ic) : ''}${c.t ? `<strong>${c.t}</strong>` : ''}${c.d && !(sc.flou && !p.ok && !MJ) ? `<span>${c.d}</span>` : ''}</button>` }).join('')}</div>`
       : sc.kind === 'riddle' ? `<p class="devinette">${esc(sc.q)}</p>${p.ok ? `<p class="reponse">${esc(sc.a)}</p>` : ''}` : mirrors(sc, p)
     return `<div class="large ${p.ok ? 'gagne' : ''}">${head(sc)}<div class="intro">${sc.p.map(t => `<p class="read">${esc(t)}</p>`).join('')}</div>${body}
-    <div class="sous">${p.ok ? `<p class="read victoire">${esc(sc.win)}</p>${butin(sc)}` : `${S.flash ? `<p class="rate">${esc(S.flash)}</p>` : ''}${p.hints ? `<p class="indice">${esc(sc.hints[p.hints - 1])}</p>` : ''}`}</div></div>` },
+    ${p.ok || sc.kind === 'riddle' || MJ ? '' : regle(sc)}<div class="sous">${p.ok ? `<p class="read victoire">${esc(sc.win)}</p>${butin(sc)}` : `${S.flash ? `<p class="rate">${esc(S.flash)}</p>` : ''}${p.hints ? `<p class="indice">${esc(sc.hints[p.hints - 1])}</p>` : ''}`}</div></div>` },
   fight: sc => { const rep = (l => l?.[(fight().round - 1) % l.length])(REPLIQUES[sc.id]), f = fight(), h = S.heroes[f.who], c = career(h), end = aliveH().every(i => f.acted.includes(i))
     return `<div class="large combat ${f.done ? 'gagne' : ''}">${head(sc, f.done ? 'Victoire' : `Combat, tour ${f.round}`)}<div class="ennemis">${f.foes.map((x, i) => `<button data-a="foe:${i}" class="ennemi ${x.hp <= 0 ? 'mort' : ''} ${i === f.foe && !f.done ? 'cible' : ''} ${Date.now() - (x.hitAt || 0) < 900 ? 'touche' : ''} ${sc.id === 'boss' && !i ? 'chef' : ''}">${rep?.[0] === i && x.hp > 0 && f.combo?.foe !== i && !MJ ? `<q class="bulle">${esc(rep[1])}</q>` : ''}${f.combo?.foe === i && x.hp > 0 && !f.queue ? `<b class="combo">Enchaînez ! +${f.combo.n * 2}</b>` : ''}${fig(x.ic, x.v, { hitAt: x.hitAt, mort: x.hp <= 0 })}<strong>${x.n}</strong><span class="vie"><i style="width:${x.hp / x.max * 100}%"></i></span><small>${x.hp <= 0 ? 'Vaincu' : `${x.hp} Blessure${x.hp > 1 ? 's' : ''}, défense ${x.def}${x.stun ? ', immobilisé' : ''}`}</small></button>`).join('')}</div>
     <div class="ordres">${f.done ? `<div><p class="read victoire">${esc(sc.win)}</p>${butin(sc)}</div>` : !aliveH().length ? '<p class="read">Vous êtes tous à terre. Le Destin peut encore vous relever.</p>'
       : end ? btn('foes', 'Les ennemis attaquent', 'gros danger') : `<p>À <b>${esc(nom(h))}</b> de jouer</p>${btn('atk', `Attaquer <small>${c.arme}, ${STATS[c.att]} +${stat(h, c.att)}</small>`, 'gros')}${btn('tal', `${c.tal} <small>${f.tal.includes(f.who) ? 'Déjà utilisé' : c.td}</small>`, 'gros autre', f.tal.includes(f.who) ? 'disabled' : '')}`}</div></div>` },
 }
+const touche = k => `<kbd class="j${k % 3}">${k + 1}</kbd>`
+const regle = sc => sc.sol?.length === 1 ? '<p class="regle">Le clavier est à vous. Un seul appui : mettez-vous d’accord.</p>'
+  : `<p class="regle touches">${S.heroes.map((h, i) => `<span><b class="j${i}">${esc(nom(h))}</b> ${(sc.cards || sc.mirrors).map((_, k) => k % 3 === i ? touche(k) : '').join('')}</span>`).join('')}${sc.cards ? '<span>Retour arrière pour corriger</span>' : ''}</p>`
 const mirrors = (sc, p) => { const b = beam(sc), C = (x, y) => [x * 100 + 50, y * 100 + 50]
   const d = b.pts.map(([x, y], i) => (i ? 'L' : 'M') + C(x, y).join(' ')).join('')
   return `<svg class="miroirs" viewBox="-60 -10 ${sc.w * 100 + 120} ${sc.h * 100 + 20}">${Array.from({ length: sc.w * sc.h }, (_, i) => `<rect class="dalle" x="${i % sc.w * 100 + 3}" y="${Math.floor(i / sc.w) * 100 + 3}" width="94" height="94" rx="4"/>`).join('')}
   <g class="porte ${b.win ? 'on' : ''}" transform="translate(${sc.goal[0] * 100} ${sc.goal[1] * 100})"><path d="M22 92V40Q50 4 78 40V92Z"/></g>
   <path class="halo" d="${d}"/><path class="rayon" d="${d}"/>
   ${sc.gems.map(([x, y], i) => `<path class="gemme ${b.gems.has(i) ? 'on' : ''}" transform="translate(${C(x, y)})" d="M0-26L22 0 0 26-22 0Z"/>`).join('')}
-  ${sc.mirrors.map(([x, y], k) => `<g class="miroir" data-a="mir:${k}" transform="translate(${C(x, y)})"><rect x="-47" y="-47" width="94" height="94" fill="transparent"/><line x1="-34" x2="34" y1="0" y2="0" style="transform:rotate(${p.m[k] ? 45 : -45}deg)"/></g>`).join('')}</svg>` }
+  ${sc.mirrors.map(([x, y], k) => `<g class="miroir" data-a="mir:${k}" transform="translate(${C(x, y)})"><rect x="-47" y="-47" width="94" height="94" fill="transparent"/><line x1="-34" x2="34" y1="0" y2="0" style="transform:rotate(${p.m[k] ? 45 : -45}deg)"/><text class="j${k % 3}" x="-34" y="-22">${k + 1}</text></g>`).join('')}</svg>` }
 
 const WORD = { ok: 'Réussite', prix: 'Réussite, à un prix', ko: 'Échec' }
 const rollView = () => { const r = S.roll; if (!r) return ''
@@ -349,35 +395,57 @@ const rollView = () => { const r = S.roll; if (!r) return ''
     ${r.kind === 'def' && !r.dice.length ? `<div class="equipe">${r.pour != null ? `<p>Pour protéger ${esc(nom(S.heroes[r.pour]))} !</p>` : allies(r).filter(i => !fight().garde.includes(i)).map(i => btn('garde:' + i, `${esc(nom(S.heroes[i]))} s’interpose`)).join('')}</div>` : ''}`}</div>` }
 
 const hud = () => S.heroes.map((h, i) => { const v = hp(h), f = scene().type === 'fight' && fight()
-  return `<div class="heros ${v ? '' : 'aterre'} ${f && !f.done && f.who === i && !f.queue ? 'actif' : ''} ${f && f.acted.includes(i) ? 'joue' : ''}" ${f ? `data-a="who:${i}"` : ''}>${icon(career(h).ic)}<div><strong>${esc(nom(h))}</strong><span class="vie"><i style="width:${v / maxHp(h) * 100}%"></i></span><small>${v ? `${v} / ${maxHp(h)}` : 'À terre'} <em>${'✦'.repeat(fate(h))}</em></small></div>${h.inv?.length ? `<div class="sac">${h.inv.map((k, n) => ITEMS[k].use ? `<button data-a="use:${i}:${n}" title="${ITEMS[k].n}" aria-label="Utiliser ${ITEMS[k].n}">${icon(ITEMS[k].ic)}</button>` : icon(ITEMS[k].ic)).join('')}</div>` : ''}${!v && fate(h) ? btn('rise:' + i, 'Se relever ✦') : ''}</div>` }).join('')
+  return `<div class="heros h${i} ${v ? '' : 'aterre'} ${f && !f.done && f.who === i && !f.queue ? 'actif' : ''} ${f && f.acted.includes(i) ? 'joue' : ''}" ${f ? `data-a="who:${i}"` : ''}>${icon(career(h).ic)}<div><strong>${esc(nom(h))}</strong><span class="vie"><i style="width:${v / maxHp(h) * 100}%"></i></span><small>${v ? `${v} / ${maxHp(h)}` : 'À terre'} <em>${'✦'.repeat(fate(h))}</em></small></div>${h.inv?.length ? `<div class="sac">${h.inv.map((k, n) => ITEMS[k].use ? `<button data-a="use:${i}:${n}" title="${ITEMS[k].n}" aria-label="Utiliser ${ITEMS[k].n}">${icon(ITEMS[k].ic)}</button>` : icon(ITEMS[k].ic)).join('')}</div>` : ''}${!v && fate(h) ? btn('rise:' + i, 'Se relever ✦') : ''}</div>` }).join('')
 
 function render() {
   if (MJ) return renderMJ()
   const sc = scene(), changed = lastScene !== S.i
   if (changed) { Decor.go(sc.bg, lastScene < 0); Son.mood(sc.bg); if (lastScene >= 0) Son.play('page') }
   if (changed) ne = Date.now()
-  const st = $('#scene'); st.className = `t-${sc.type} ${changed ? 'entre' : ''} ${sc.fig ? 'avecfig' : ''}`; st.innerHTML = VIEW[sc.type](sc) + portrait(sc); lastScene = S.i
+  const st = $('#scene'); st.className = `t-${sc.type} ${changed ? 'entre' : ''} ${sc.fig ? 'avecfig' : ''}`; st.innerHTML = S.carte ? `<div class="large grandecarte">${head({ t: plan(sc.act).t }, 'Votre carte')}${carte(plan(sc.act))}</div>` : VIEW[sc.type](sc) + portrait(sc); lastScene = S.i
   $('#jet').innerHTML = rollView(); document.body.classList.toggle('lance', !!S.roll)
   $('#heros').innerHTML = S.i > 2 && !['end'].includes(sc.type) ? hud() : ''
-  Decor.dim(sc.type === 'title' ? 0 : sc.type === 'end' ? .35 : sc.bg[0] === 2 ? .35 : sc.type === 'text' ? .75 : 1)
+  Decor.dim(sc.type === 'title' ? 0 : sc.type === 'end' ? .35 : S.carte ? 1.3 : sc.bg[0] === 2 ? .35 : sc.type === 'text' ? .75 : 1)
 }
 const send = () => { if (mjWin && !mjWin.closed) mjWin.postMessage({ tn: 'state', S }, '*') }
 
 // ── Fenêtre du MJ
+const phrase = (t, c = '') => `<p class="mlire ${c}">${esc(t)}</p>`
+const cas = l => `<dl class="mcas">${l.map(([q, t]) => `<dt>${esc(q)}</dt><dd>${esc(t.replace('{x}', nom(S.heroes[S.i % 3])))}</dd>`).join('')}</dl>`
+// Le texte de l'écran est à sa place dans ce que dit le MJ ; le paragraphe affiché est surligné
+const personnages = l => l.gens?.length ? `<h3>Qui est là</h3>${cas(l.gens)}` : ''
+const oral = sc => { const ici = !LIVRET && sc.type === 'lieux' && sc.lieux[S.lieu]
+  if (ici) return `<h3>À dire</h3><div class="mecran"><small>Lis l’écran</small>${ici.p.map(t => phrase(t)).join('')}</div>${ici.q.map(t => phrase(t)).join('')}${personnages(ici)}`
+  const d = DIRE[sc.id], pas = ['text', 'end'].includes(sc.type)
+  return `<h3>À dire</h3>${d.avant.map(t => phrase(t)).join('')}${sc.type !== 'title' && sc.p.length ? `<div class="mecran"><small>Lis l’écran</small>${sc.p.map((t, i) => phrase(t, pas && !LIVRET ? (i === S.step ? 'dit' : i > S.step ? 'apres' : '') : '')).join('')}${sc.q ? phrase(sc.q) : ''}</div>` : ''}${d.apres.map(t => phrase(t)).join('')}${d.si ? `<h3>Si…</h3>${cas(d.si)}` : ''}${VERS[sc.id] ? `<h3>Pour enchaîner</h3>${phrase(VERS[sc.id])}` : ''}` }
 const notes = sc => { const n = sc.notes
-  return `<p class="mbut">${esc(n.but)}</p>${n.dire ? `<p class="mvoix"><b>Voix.</b> ${esc(n.dire)}</p>` : ''}<ul>${n.faire.map(x => `<li>${esc(x)}</li>`).join('')}</ul>${n.coince ? `<p class="mcoince"><b>Si ça coince.</b> ${esc(n.coince)}</p>` : ''}${VERS[sc.id] ? `<p class="mvers"><b>Pour enchaîner, dis :</b> « ${esc(VERS[sc.id])} »</p>` : ''}` }
+  return `<h3>À savoir</h3><p class="mbut">${esc(n.but)}</p>${n.dire ? `<p class="mvoix"><b>Voix.</b> ${esc(n.dire)}</p>` : ''}<ul>${n.faire.map(x => `<li>${esc(x)}</li>`).join('')}</ul>${n.coince ? `<p class="mcoince"><b>Si ça coince.</b> ${esc(n.coince)}</p>` : ''}` }
+// Une destination imprévue : un endroit, quelqu'un, et un problème
+const hasard = l => l[Math.floor(Math.random() * l.length)]
+const idee = act => { const x = IMPRO[act]; return `Vous arrivez devant ${hasard(x.lieux)}. À l’intérieur : ${hasard(x.gens)}.|Ce personnage ${hasard(IMPRO_VEUT)}, ${hasard(IMPRO_MAIS)}` }
+let impro = null
 let t0 = Date.now(), vu = '', free = { h: 0, s: 'A', d: 9 }
+const carteMJ = sc => { const h = plan(sc.act); if (!h) return ''; if (impro?.act !== sc.act) impro = { act: sc.act, t: idee(sc.act) }
+  const caches = h.lieux.filter(l => l.cache), a = carteJoueurs(h)
+  return `<h3>Ta carte : ${esc(h.t)}</h3><p class="petit">${a ? 'Les joueurs ont aussi la leur (touche C pour l’afficher).' : `Toi seul la vois. Les joueurs l’auront avec : ${esc(ITEMS[h.carte].n)}.`} Un clic les y emmène.</p>${carte(h, 1)}
+  <div class="moutils">${a ? btn('carte', S.carte ? 'Ranger la carte des joueurs' : 'Montrer la carte aux joueurs') : btn('offrir', 'Leur donner la carte')}${caches.map(l => btn('su:' + l.id, `${S.res['su' + l.id] ? 'Cacher' : 'Révéler'} : ${esc(l.n)}`)).join('')}</div>
+  <h3>Ils vont ailleurs</h3><div class="mecran"><small>Une idée toute prête, si tu sèches</small>${impro.t.split('|').map((t, i) => phrase(t, i ? 'apres' : '')).join('')}</div><div class="moutils">${btn('impro', 'Autre idée')}</div>` }
+// Pendant une énigme, les joueurs sont au clavier : les solutions restent derrière un rideau
+let leve = ''
+const auClavier = sc => sc.type === 'puzzle' && sc.kind !== 'riddle' && !pz(sc.id).ok && !S.roll
+const rideau = sc => auClavier(sc) && leve !== sc.id
 function renderMJ() {
-  const sc = scene(), nx = SCENES[S.i + 1], ed = document.activeElement?.dataset?.n; if (ed != null && ed !== '') return
-  $('#mj').innerHTML = `<header><div><small>${ACTS[sc.act].n}, scène ${S.i + 1} sur ${SCENES.length}</small><h1>${esc(sc.t)}</h1></div><div class="mnav"><time></time><span>${esc(sc.notes.min)}</span>${btn('undo', 'Annuler')}${btn('prev', '←')}${btn('next', nx || S.step < steps(sc) - 1 ? 'Suite →' : 'Fin', 'fort')}</div></header>
-  <main><section class="mnotes">${notes(sc)}${sc.type === 'text' || sc.type === 'end' ? `<h3>Texte à lire</h3>${sc.p.map((t, i) => `<p class="mlire ${i <= S.step ? 'dit' : ''}">${esc(t)}</p>`).join('')}` : ''}${sc.type === 'fight' && REPLIQUES[sc.id] ? `<h3>Répliques à jouer</h3>${REPLIQUES[sc.id].map(([i, t], k) => `<p class="mlire ${(fight().round - 1) % REPLIQUES[sc.id].length === k ? 'dit' : ''}"><b>${esc(sc.foes[i].n)}.</b> ${esc(t)}</p>`).join('')}` : ''}${nx ? `<p class="mnext">Ensuite : <b>${esc(nx.t)}</b></p>` : ''}</section>
-  <section class="mjeu">${S.roll ? rollView() : ['text', 'end', 'title'].includes(sc.type) ? '' : `<div class="miroir-mj">${VIEW[sc.type](sc)}</div>`}
-  ${sc.type === 'puzzle' && !pz(sc.id).ok ? `<div class="moutils">${btn('hint', `Indice (${pz(sc.id).hints}/${sc.hints.length})`)}${btn('solve', 'Résoudre', 'fort')}</div>` : ''}${sc.type === 'fight' && !fight().done ? `<div class="moutils">${btn('win', 'Terminer le combat')}</div>` : ''}</section>
-  <aside><h3>Bourse commune</h3><div class="mh">${btn('or:-5', '−5')}<b>${S.or} couronnes</b>${btn('or:5', '+5')}</div><h3>Héros</h3>${S.heroes.map((h, i) => `<div class="mh"><strong>${esc(nom(h))}</strong> <small>${species(h).n}, ${career(h).n}</small><div>${btn(`hp:${i}:-1`, '−')}<b>${hp(h)}/${maxHp(h)}</b>${btn(`hp:${i}:1`, '+')} <span>Destin</span>${btn(`fp:${i}:-1`, '−')}<b>${fate(h)}</b>${btn(`fp:${i}:1`, '+')}</div><p>${Object.keys(STATS).map(k => `${STATS[k]} ${stat(h, k)}`).join(', ')}</p>${h.lot.voc ? `<p><b>Vocation.</b> ${vocation(h, h.lot.voc)}</p>` : ''}${h.lot.sec ? `<p><b>Secret.</b> ${SECRETS[h.lot.sec - 1]}</p>` : ''}${h.lot.obj ? `<p><b>Objet.</b> ${TRINKETS[h.lot.obj - 1]}</p>` : ''}${(h.inv || []).map((k, n) => `<p class="mobj"><b>${ITEMS[k].n}.</b> ${ITEMS[k].d} ${ITEMS[k].use ? btn(`use:${i}:${n}`, 'Utiliser') : ''}${btn(`donne:${i}:${n}`, 'Donner')}</p>`).join('')}${h.lot.lien ? `<p><b>Lien.</b> ${esc(lien(i, h.lot.lien))}</p>` : ''}</div>`).join('')}
+  const sc = scene(), now = maintenant(), nx = sc.type === 'lieux' ? (S.lieu != null ? sc : null) : sc.retour ? SCENES[idx(sc.retour)] : SCENES[S.i + 1], ed = document.activeElement?.dataset?.n; if (ed != null && ed !== '') return
+  if (rideau(sc)) { $('#mj').innerHTML = `<div class="rideau"><h1>${esc(sc.t)}</h1><p>Le clavier est aux joueurs, tes notes sont cachées.</p>${btn('notes', 'Voir mes notes et la solution', 'fort')}</div>`; return }
+  $('#mj').innerHTML = `<header><div><small>${ACTS[sc.act].n}, scène ${S.i + 1} sur ${SCENES.length}</small><h1>${esc(sc.lieux?.[S.lieu]?.n || sc.t)}</h1></div><div class="mnav">${S.i ? btn('home', 'Accueil') : ''}<time></time><span>${esc(sc.notes.min)}</span>${btn('undo', 'Annuler')}${btn('prev', '←')}${btn('next', S.lieu != null || sc.retour && S.step >= steps(sc) - 1 ? 'Retour à la carte' : nx || S.step < steps(sc) - 1 || sc.type === 'lieux' ? 'Suite →' : 'Fin', 'fort')}</div></header>
+  <main><section class="mnotes">${now.length ? `<div class="mnow"><small>Maintenant</small>${now.map(([q, t]) => `<p><b>${esc(q)}</b>${esc(t)}</p>`).join('')}</div>` : ''}${oral(sc)}${sc.type === 'fight' && REPLIQUES[sc.id] ? `<h3>Répliques à jouer</h3>${REPLIQUES[sc.id].map(([i, t], k) => `<p class="mlire ${(fight().round - 1) % REPLIQUES[sc.id].length === k ? 'dit' : ''}"><b>${esc(sc.foes[i].n)}.</b> ${esc(t)}</p>`).join('')}` : ''}${notes(sc)}<h3>À tout moment, si…</h3>${cas(DIRE_PARTOUT)}${nx ? `<p class="mnext">Ensuite : <b>${esc(nx.t)}</b></p>` : ''}</section>
+  <section class="mjeu">${S.roll ? rollView() : ['text', 'end', 'title'].includes(sc.type) || (sc.type === 'lieux' && S.lieu == null) ? '' : `<div class="miroir-mj">${VIEW[sc.type](sc)}</div>`}
+  ${sc.type === 'puzzle' && !pz(sc.id).ok ? `<div class="moutils">${sc.kind === 'riddle' ? '' : btn('notes', 'Cacher mes notes')}${btn('hint', `Indice (${pz(sc.id).hints}/${sc.hints.length})`)}${btn('solve', 'Résoudre', 'fort')}</div>` : ''}${sc.type === 'fight' && !fight().done ? `<div class="moutils">${btn('win', 'Terminer le combat')}</div>` : ''}
+  ${carteMJ(sc)}</section><aside><h3>Bourse commune</h3><div class="mh">${btn('or:-5', '−5')}<b>${S.or} couronnes</b>${btn('or:5', '+5')}</div><h3>Héros</h3>${S.heroes.map((h, i) => `<div class="mh"><strong>${esc(nom(h))}</strong> <small>${species(h).n}, ${career(h).n}</small><div>${btn(`hp:${i}:-1`, '−')}<b>${hp(h)}/${maxHp(h)}</b>${btn(`hp:${i}:1`, '+')} <span>Destin</span>${btn(`fp:${i}:-1`, '−')}<b>${fate(h)}</b>${btn(`fp:${i}:1`, '+')}</div><p>${Object.keys(STATS).map(k => `${STATS[k]} ${stat(h, k)}`).join(', ')}</p>${h.lot.voc ? `<p><b>Vocation.</b> ${vocation(h, h.lot.voc)}</p>` : ''}${h.lot.sec ? `<p><b>Secret.</b> ${SECRETS[h.lot.sec - 1]}</p>` : ''}${h.lot.obj ? `<p><b>Objet.</b> ${TRINKETS[h.lot.obj - 1]}</p>` : ''}${(h.inv || []).map((k, n) => `<p class="mobj"><b>${ITEMS[k].n}.</b> ${ITEMS[k].d} ${ITEMS[k].use ? btn(`use:${i}:${n}`, 'Utiliser') : ''}${btn(`donne:${i}:${n}`, 'Donner')}</p>`).join('')}${h.lot.lien ? `<p><b>Lien.</b> ${esc(lien(i, h.lot.lien))}</p>` : ''}</div>`).join('')}
   <h3>Jet libre</h3><div class="mlibre"><select data-f="h">${S.heroes.map((h, i) => `<option value="${i}" ${free.h == i ? 'selected' : ''}>${esc(nom(h))}</option>`).join('')}</select><select data-f="s">${Object.entries(STATS).map(([k, n]) => `<option value="${k}" ${free.s === k ? 'selected' : ''}>${n}</option>`).join('')}</select><select data-f="d">${[[7, 'Facile, 7'], [9, 'Difficile, 9'], [11, 'Héroïque, 11']].map(([v, n]) => `<option value="${v}" ${free.d == v ? 'selected' : ''}>${n}</option>`).join('')}</select>${btn(`free:${free.h}:${free.s}:${free.d}`, 'Lancer', 'fort')}</div>
   <h3>Aller à</h3><select id="saut">${SCENES.map((s, i) => `<option value="${i}" ${i === S.i ? 'selected' : ''}>${ACTS[s.act].n.split(' ')[0]} : ${esc(s.t)}</option>`).join('')}</select>
   <h3>Sauvegarde</h3><p>${btn('save', 'Enregistrer (S)')} ${btn('open', 'Charger (O)')}</p>
-  <p>${btn('reset', 'Effacer la partie', '', 'data-sur="1"')}</p></aside></main>`
+  <p>${btn('reset', 'Nouvelle partie', '', 'data-sur="1"')}</p></aside></main>`
   clock()
 }
 const clock = () => { const t = $('#mj time'); if (t) { const m = Math.floor((Date.now() - t0) / 60000); t.textContent = `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, '0')}` } }
@@ -397,8 +465,13 @@ addEventListener('keydown', e => {
   if (e.metaKey || e.ctrlKey || e.altKey || LIVRET) return
   if (!MJ) Son.start()
   const k = e.key, r = S.roll, busy = !r && ((scene().type === 'fight' && !fight().done) || (scene().type === 'puzzle' && !pz(scene().id).ok))
-  const map = { ArrowRight: 'next', PageDown: 'next', ArrowLeft: 'prev', PageUp: 'prev', Backspace: 'back', z: 'undo', Escape: 'cancel', d: 'fate', i: scene().type === 'puzzle' && 'hint', n: 'mj', f: 'full', m: 'son', l: 'lum', s: 'save', o: 'open' }
+  const map = { ArrowRight: 'next', PageDown: 'next', ArrowLeft: 'prev', PageUp: 'prev', Backspace: 'back', z: 'undo', Escape: 'cancel', d: 'fate', i: scene().type === 'puzzle' && 'hint', n: 'mj', f: 'full', m: 'son', l: 'lum', s: 'save', o: 'open', c: 'carte' }
+  const sc = scene(), p = !r && !S.carte && sc.type === 'puzzle' && sc.kind !== 'riddle' ? pz(sc.id) : null
   if (/^[1-6]$/.test(k) && r) dispatch('die', [k])
+  else if (p && !p.ok && sc.vis && p.vis < sc.vis.length) { if (k === ' ' && !e.repeat) dispatch('vis'); else if (MJ && !rideau(sc) && k === 'ArrowRight') dispatch('next') }
+  else if (p && !p.ok && /^[1-6]$/.test(k)) { if (!e.repeat && +k <= (sc.cards || sc.mirrors).length) dispatch(sc.cards ? 'card' : 'mir', [k - 1]) }
+  else if (p && !p.ok && k === 'Backspace') { if (sc.cards) dispatch('effacer') }
+  else if (p && !p.ok && (!MJ || rideau(sc)) && ['ArrowRight', 'ArrowLeft', 'PageDown', 'PageUp', 's', 'o', 'n'].includes(k)) { /* le clavier est aux joueurs : rien ne doit quitter l'énigme */ }
   else if (k === ' ' || k === 'Enter') { if (!busy && !e.repeat) dispatch('next') }
   else if (map[k]) { if (!(MJ && ['mj', 'full', 'son', 'lum'].includes(map[k]))) dispatch(map[k]) } else return
   e.preventDefault()
@@ -410,8 +483,9 @@ addEventListener('message', e => {
 })
 
 if (LIVRET) {
+  const puis = (s, k, v) => { const t = (s.opts[k].puis || DIRE[s.id].suites?.[k])?.[v]; return t ? ` <i>Puis : ${esc(t)}</i>` : '' }
   document.body.className = 'livret'
-  $('#mj').innerHTML = `<h1>Trois nuits pour mourir</h1><p>Livret du maître de jeu. Contient toutes les solutions.</p><h2>La règle</h2><p>Deux dés + caractéristique, contre une difficulté de 7 (facile), 9 (difficile) ou 11 (héroïque). Manqué de 1 ou 2 : réussite, à un prix. Double 6 : exploit. Double 1 : catastrophe. Un point de Destin permet de relancer, ou de se relever à 6 Blessures.</p>${SCENES.map((s, i) => `<article>${!i || SCENES[i - 1].act !== s.act ? `<h2>${ACTS[s.act].n} : ${ACTS[s.act].t}</h2>` : ''}<h3>${esc(s.t)} <small>${s.notes.min}</small></h3>${notes(s)}${s.type === 'fight' ? `<p>${s.foes.map(f => `${f.n} : ${f.hp} Blessures, défense ${f.def}, dégâts ${f.dmg}, ${f.atk} attaque${f.atk > 1 ? 's' : ''}`).join('. ')}.</p>` : ''}${s.p.map(t => `<p class="mlire">${esc(t)}</p>`).join('')}${(s.opts || []).map(o => `<p><b>${esc(o.t)}</b>${o.s ? ` (${STATS[o.s]} ${o.d})` : ''} ${o.r ? o.r.map(esc).join(' ') : `<br>Réussite : ${esc(o.ok)}${o.prix ? `<br>À un prix : ${esc(o.prix)}` : ''}${o.ko ? `<br>Échec${o.dmg ? ` (−${o.dmg})` : ''} : ${esc(o.ko)}` : ''}`}</p>`).join('')}</article>`).join('')}`
+  $('#mj').innerHTML = `<h1>Trois nuits pour mourir</h1><p>Livret du maître de jeu. Contient toutes les solutions.</p><h2>La règle</h2><p>Deux dés + caractéristique, contre une difficulté de 7 (facile), 9 (difficile) ou 11 (héroïque). Manqué de 1 ou 2 : réussite, à un prix. Double 6 : exploit. Double 1 : catastrophe. Un point de Destin permet de relancer, ou de se relever à 6 Blessures.</p><h3>À tout moment, si…</h3>${cas(DIRE_PARTOUT)}${SCENES.map((s, i) => `<article>${!i || SCENES[i - 1].act !== s.act ? `<h2>${ACTS[s.act].n} : ${ACTS[s.act].t}</h2>` : ''}<h3>${esc(s.t)} <small>${s.notes.min}</small></h3>${oral(s)}${notes(s)}${s.type === 'fight' ? `<p>${s.foes.map(f => `${f.n} : ${f.hp} Blessures, défense ${f.def}, dégâts ${f.dmg}, ${f.atk} attaque${f.atk > 1 ? 's' : ''}`).join('. ')}.</p>` : ''}${(s.lieux || []).filter(l => !l.va && l.opts).map(l => `<h3>${esc(l.n)}</h3>${l.p.concat(l.q).map(t => phrase(t)).join('')}${cas(l.gens)}`).join('')}${s.opts ? '<h3>Selon le résultat</h3>' : ''}${(s.opts || []).map((o, k) => `<p><b>${esc(o.t)}</b>${o.s ? ` (${STATS[o.s]} ${o.d})` : ''} ${o.r ? `${o.r.map(esc).join(' ')}${puis(s, k, 'ok')}` : `<br>Réussite : ${esc(o.ok)}${puis(s, k, 'ok')}${o.prix ? `<br>À un prix : ${esc(o.prix)}${puis(s, k, 'prix')}` : ''}${o.ko ? `<br>Échec${o.dmg ? ` (−${o.dmg})` : ''} : ${esc(o.ko)}${puis(s, k, 'ko')}` : ''}`}</p>`).join('')}</article>`).join('')}`
 } else if (MJ) {
   document.body.className = 'mj'; document.title = 'Notes du MJ, ne pas projeter'
   $('#mj').className = 'seul'; $('#mj').innerHTML = '<p>En attente du spectacle. Ouvrez cette fenêtre depuis le jeu, avec la touche N.</p>'
