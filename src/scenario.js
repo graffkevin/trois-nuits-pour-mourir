@@ -80,11 +80,11 @@ const ITEMS = {
 const ACTS = [
   { n: 'Première nuit', t: 'La gueule de bois', d: 'Altdorf, capitale de l’Empire' },
   { n: 'Deuxième nuit', t: 'Les trois saints', d: 'Un village de Bretonnie' },
-  { n: 'Troisième nuit', t: 'La reine sans nom', d: 'Khemri, terre des morts' },
+  { n: 'Troisième nuit', t: 'La reine sans nom', d: 'Beaucoup plus loin' },
 ]
 
 const SCENES = [
-  { id: 'titre', act: 0, type: 'title', bg: [1, 0], t: 'Trois nuits pour mourir', p: ['Une aventure dans le Monde de Warhammer'],
+  { id: 'titre', act: 0, type: 'title', bg: [1, 0], t: 'Même pas morts !', p: ['Une aventure dans le Monde de Warhammer'],
     notes: { min: 'Avant de commencer', but: 'Installer la table et l’ambiance.', faire: [
       'Baisse la lumière et mets le son : le jeu produit son ambiance tout seul.',
       'Explique la règle en une phrase : « Vous dites ce que vous faites. Si c’est risqué, vous lancez deux dés, vous ajoutez votre caractéristique, et on regarde. »',
@@ -480,7 +480,7 @@ const SCENES = [
   // ───────────── Troisième nuit : le désert, et la réponse
   { id: 'khemri', act: 2, type: 'text', bg: [1, 2], k: 'Beaucoup plus au sud', t: 'La troisième fois', rest: true, p: [
     'Il fait noir. Cette fois, c’est un sarcophage. Il est à votre taille. Votre visage est sculpté dessus.',
-    'Vous poussez le couvercle. Un désert, sous la lune, et des centaines de pyramides. Khemri, la capitale des rois morts.',
+    'Vous poussez le couvercle. Un désert, au soleil couchant, et des centaines de pyramides. Khemri, la capitale des rois morts.',
     'Dix mille squelettes se tiennent au garde-à-vous. Ils tournent la tête, tous en même temps.',
     'Au premier rang, entre deux lanciers, une chèvre mâche un drapeau. Tout au bout, il y a un trône.'],
     notes: { min: '7 min', but: 'La grande image, et la dernière soirée. Ce soir, ils vont tout comprendre.', faire: [
@@ -684,7 +684,7 @@ const SCENES = [
       'Si le cœur a été gardé, son porteur ne finit pas sa bière. Il n’a plus soif.'],
       coince: 'Termine toi-même par : « Et la chèvre ? » Laisse-les répondre.' } },
 
-  { id: 'fin3', act: 2, type: 'end', bg: [1, 0], k: 'Fin', t: 'Trois nuits pour mourir', p: ['Vous avez survécu.', 'Pour l’instant.'], rays: 0,
+  { id: 'fin3', act: 2, type: 'end', bg: [1, 0], k: 'Fin', t: 'Même pas morts !', p: ['Vous avez survécu.', 'Pour l’instant.'], rays: 0,
     notes: { min: '', but: 'Applaudis-les. Puis laisse-les t’applaudir.', faire: ['Demande si quelqu’un veut une suite. Nagash connaît peut-être un nom.'] } },
 ]
 

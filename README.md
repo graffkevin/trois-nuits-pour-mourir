@@ -1,4 +1,4 @@
-# Trois nuits pour mourir
+# Même pas morts !
 
 Support de jeu de rôle à projeter, pour un MJ et trois joueurs, en trois sessions de deux heures, dans l'univers de Warhammer Fantasy.
 Projet amical non officiel : textes et dessins originaux.
@@ -17,6 +17,8 @@ Projet amical non officiel : textes et dessins originaux.
 | C | Carte des joueurs, s'ils ont trouvé l'objet |
 | S / O | Enregistrer / charger la partie (JSON) |
 | Z | Annuler la dernière action |
+
+**Illustrations** : `./images.sh` télécharge des captures officielles des jeux Warhammer dans `images/` (usage privé, hors du dépôt). Garder ce dossier à côté de la page. Sans lui, le jeu affiche ses propres décors. Pour changer une image, remplacer le fichier du même nom ; la liste par scène est dans `src/peintures.js`.
 
 **Trois histoires** : une enquête à Altdorf, un village de Bretonnie où plus rien ne meurt, puis le désert, où tout se relie. Dans chacune, les joueurs explorent les lieux librement, dans l'ordre qu'ils veulent.
 

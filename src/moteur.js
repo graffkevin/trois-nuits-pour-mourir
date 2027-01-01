@@ -230,15 +230,15 @@ const save = () => {
     vocation: h.lot.voc ? vocation(h, h.lot.voc) : null, secret: SECRETS[h.lot.sec - 1] ?? null, objet: TRINKETS[h.lot.obj - 1] ?? null, lien: h.lot.lien ? lien(S.heroes.indexOf(h), h.lot.lien) : null }))
   resume.forEach((r, i) => { r.equipement = inv(S.heroes[i]).map(o => o.n) })
   const { log, ...partie } = S, d = new Date(), z = n => String(n).padStart(2, '0')
-  const data = { jeu: 'Trois nuits pour mourir', version: 1, date: d.toISOString(), session: ACTS[scene().act].n, scene: scene().t, heros: resume, couronnes: S.or, journal: log || [], partie: { ...partie, roll: null, pick: null } }
+  const data = { jeu: 'Même pas morts !', version: 1, date: d.toISOString(), session: ACTS[scene().act].n, scene: scene().t, heros: resume, couronnes: S.or, journal: log || [], partie: { ...partie, roll: null, pick: null } }
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }))
-  a.download = `trois-nuits_${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}_${z(d.getHours())}h${z(d.getMinutes())}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000)
+  a.download = `meme-pas-morts_${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}_${z(d.getHours())}h${z(d.getMinutes())}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000)
   toast('Partie enregistrée dans vos téléchargements')
 }
 const load = async file => {
   try { const d = JSON.parse(await file.text()), s = { ...d.partie, log: Array.isArray(d.journal) ? d.journal : [] }; if (!valid(s)) throw 0
     dispatch('load', [s]); toast('Partie rechargée')
-  } catch { toast('Ce fichier n’est pas une sauvegarde de Trois nuits pour mourir') }
+  } catch { toast('Ce fichier n’est pas une sauvegarde du jeu') }
 }
 let toastT; const toast = t => { const e = $('#toast'); e.textContent = t; e.classList.add('vu'); clearTimeout(toastT); toastT = setTimeout(() => e.classList.remove('vu'), 3500) }
 const SILENT = ['name', 'die', 'back', 'close']
@@ -400,9 +400,9 @@ const hud = () => S.heroes.map((h, i) => { const v = hp(h), f = scene().type ===
 function render() {
   if (MJ) return renderMJ()
   const sc = scene(), changed = lastScene !== S.i
-  if (changed) { Decor.go(sc.bg, lastScene < 0); Son.mood(sc.bg); if (lastScene >= 0) Son.play('page') }
+  if (changed) { Peinture.go(sc.id); Decor.go(sc.bg, lastScene < 0); Son.mood(sc.bg); if (lastScene >= 0) Son.play('page') }
   if (changed) ne = Date.now()
-  const st = $('#scene'); st.className = `t-${sc.type} ${changed ? 'entre' : ''} ${sc.fig ? 'avecfig' : ''}`; st.innerHTML = S.carte ? `<div class="large grandecarte">${head({ t: plan(sc.act).t }, 'Votre carte')}${carte(plan(sc.act))}</div>` : VIEW[sc.type](sc) + portrait(sc); lastScene = S.i
+  const st = $('#scene'); document.body.dataset.t = S.carte ? 'carte' : sc.type; st.className = `t-${sc.type} ${changed ? 'entre' : ''} ${sc.fig ? 'avecfig' : ''}`; st.innerHTML = S.carte ? `<div class="large grandecarte">${head({ t: plan(sc.act).t }, 'Votre carte')}${carte(plan(sc.act))}</div>` : VIEW[sc.type](sc) + portrait(sc); lastScene = S.i
   $('#jet').innerHTML = rollView(); document.body.classList.toggle('lance', !!S.roll)
   $('#heros').innerHTML = S.i > 2 && !['end'].includes(sc.type) ? hud() : ''
   Decor.dim(sc.type === 'title' ? 0 : sc.type === 'end' ? .35 : S.carte ? 1.3 : sc.bg[0] === 2 ? .35 : sc.type === 'text' ? .75 : 1)
@@ -485,9 +485,9 @@ addEventListener('message', e => {
 if (LIVRET) {
   const puis = (s, k, v) => { const t = (s.opts[k].puis || DIRE[s.id].suites?.[k])?.[v]; return t ? ` <i>Puis : ${esc(t)}</i>` : '' }
   document.body.className = 'livret'
-  $('#mj').innerHTML = `<h1>Trois nuits pour mourir</h1><p>Livret du maître de jeu. Contient toutes les solutions.</p><h2>La règle</h2><p>Deux dés + caractéristique, contre une difficulté de 7 (facile), 9 (difficile) ou 11 (héroïque). Manqué de 1 ou 2 : réussite, à un prix. Double 6 : exploit. Double 1 : catastrophe. Un point de Destin permet de relancer, ou de se relever à 6 Blessures.</p><h3>À tout moment, si…</h3>${cas(DIRE_PARTOUT)}${SCENES.map((s, i) => `<article>${!i || SCENES[i - 1].act !== s.act ? `<h2>${ACTS[s.act].n} : ${ACTS[s.act].t}</h2>` : ''}<h3>${esc(s.t)} <small>${s.notes.min}</small></h3>${oral(s)}${notes(s)}${s.type === 'fight' ? `<p>${s.foes.map(f => `${f.n} : ${f.hp} Blessures, défense ${f.def}, dégâts ${f.dmg}, ${f.atk} attaque${f.atk > 1 ? 's' : ''}`).join('. ')}.</p>` : ''}${(s.lieux || []).filter(l => !l.va && l.opts).map(l => `<h3>${esc(l.n)}</h3>${l.p.concat(l.q).map(t => phrase(t)).join('')}${cas(l.gens)}`).join('')}${s.opts ? '<h3>Selon le résultat</h3>' : ''}${(s.opts || []).map((o, k) => `<p><b>${esc(o.t)}</b>${o.s ? ` (${STATS[o.s]} ${o.d})` : ''} ${o.r ? `${o.r.map(esc).join(' ')}${puis(s, k, 'ok')}` : `<br>Réussite : ${esc(o.ok)}${puis(s, k, 'ok')}${o.prix ? `<br>À un prix : ${esc(o.prix)}${puis(s, k, 'prix')}` : ''}${o.ko ? `<br>Échec${o.dmg ? ` (−${o.dmg})` : ''} : ${esc(o.ko)}${puis(s, k, 'ko')}` : ''}`}</p>`).join('')}</article>`).join('')}`
+  $('#mj').innerHTML = `<h1>Même pas morts !</h1><p>Livret du maître de jeu. Contient toutes les solutions.</p><h2>La règle</h2><p>Deux dés + caractéristique, contre une difficulté de 7 (facile), 9 (difficile) ou 11 (héroïque). Manqué de 1 ou 2 : réussite, à un prix. Double 6 : exploit. Double 1 : catastrophe. Un point de Destin permet de relancer, ou de se relever à 6 Blessures.</p><h3>À tout moment, si…</h3>${cas(DIRE_PARTOUT)}${SCENES.map((s, i) => `<article>${!i || SCENES[i - 1].act !== s.act ? `<h2>${ACTS[s.act].n} : ${ACTS[s.act].t}</h2>` : ''}<h3>${esc(s.t)} <small>${s.notes.min}</small></h3>${oral(s)}${notes(s)}${s.type === 'fight' ? `<p>${s.foes.map(f => `${f.n} : ${f.hp} Blessures, défense ${f.def}, dégâts ${f.dmg}, ${f.atk} attaque${f.atk > 1 ? 's' : ''}`).join('. ')}.</p>` : ''}${(s.lieux || []).filter(l => !l.va && l.opts).map(l => `<h3>${esc(l.n)}</h3>${l.p.concat(l.q).map(t => phrase(t)).join('')}${cas(l.gens)}`).join('')}${s.opts ? '<h3>Selon le résultat</h3>' : ''}${(s.opts || []).map((o, k) => `<p><b>${esc(o.t)}</b>${o.s ? ` (${STATS[o.s]} ${o.d})` : ''} ${o.r ? `${o.r.map(esc).join(' ')}${puis(s, k, 'ok')}` : `<br>Réussite : ${esc(o.ok)}${puis(s, k, 'ok')}${o.prix ? `<br>À un prix : ${esc(o.prix)}${puis(s, k, 'prix')}` : ''}${o.ko ? `<br>Échec${o.dmg ? ` (−${o.dmg})` : ''} : ${esc(o.ko)}${puis(s, k, 'ko')}` : ''}`}</p>`).join('')}</article>`).join('')}`
 } else if (MJ) {
   document.body.className = 'mj'; document.title = 'Notes du MJ, ne pas projeter'
   $('#mj').className = 'seul'; $('#mj').innerHTML = '<p>En attente du spectacle. Ouvrez cette fenêtre depuis le jeu, avec la touche N.</p>'
   const hello = () => window.opener?.postMessage({ tn: 'hello' }, '*'); hello(); setInterval(() => { clock(); hello() }, 2000)
-} else { Decor.init($('#decor'), $('#poussiere')); Figures.init($('#figures')); if (S.i) S.roll = null; render() }
+} else { Peinture.init($('#peinture')); Decor.init($('#decor'), $('#poussiere')); Figures.init($('#figures')); if (S.i) S.roll = null; render() }

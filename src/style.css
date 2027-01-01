@@ -180,3 +180,10 @@ kbd{display:inline-grid;place-items:center;min-width:3.4rem;height:3.4rem;border
 .rideau{display:grid;place-content:center;justify-items:center;gap:18px;height:90vh;text-align:center}.rideau p{font-size:20px}
 .t-puzzle .miroirs{height:36vh}.t-puzzle:has(.miroirs){padding-top:3rem}.t-puzzle:has(.miroirs) h1{margin-bottom:1rem}.t-puzzle:has(.miroirs) .sous{min-height:0;margin-top:1rem}.gagne .miroirs{height:32vh}.avecfig .gagne .intro{display:none}.gagne:has(.miroirs) .sous{margin-top:1rem}.t-lieux .endroit .voie{padding:1.1rem 1.5rem}.t-lieux .endroit .voies{margin-top:1.6rem}
 .grandecarte .plan{width:84rem;margin:auto}.grandecarte{align-self:start}
+
+#peinture{position:fixed;inset:0;overflow:hidden;pointer-events:none}#peinture>*,.toile>div{position:absolute;inset:0}.toile{opacity:0;transition:opacity 1.3s;animation:camera 40s ease-in-out infinite alternate}.toile.la{opacity:1}.toile>div{background-size:cover;background-position:center}
+@keyframes camera{from{transform:scale(1.03)}to{transform:scale(1.11) translate(-1%,-1%)}}
+#peinture .voile{opacity:0;transition:opacity 1s;background:linear-gradient(90deg,rgba(9,6,14,.78),rgba(9,6,14,.45) 45%,rgba(9,6,14,0) 75%),linear-gradient(0deg,rgba(9,6,14,.7),transparent 35%)}.peint #peinture .voile{opacity:1}
+body[data-t=puzzle] #peinture .voile,body[data-t=fight] #peinture .voile,body[data-t=heroes] #peinture .voile,body[data-t=carte] #peinture .voile{background:rgba(9,6,14,.6)}body[data-t=title] #peinture .voile,body[data-t=end] #peinture .voile{background:radial-gradient(rgba(9,6,14,.5),rgba(9,6,14,.15) 70%)}
+#peinture .eclat{opacity:0;mix-blend-mode:screen}.sansfig .portrait{visibility:hidden}.mj #peinture,.livret #peinture{display:none}
+@media(prefers-reduced-motion:reduce){.toile{animation:none}}

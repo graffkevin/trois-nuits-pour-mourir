@@ -213,7 +213,7 @@ const Decor = (() => {
     addEventListener('resize', size); size(); requestAnimationFrame(loop)
     addEventListener('mousemove', e => { mx = (e.clientX / innerWidth - .5) * .02; my = (.5 - e.clientY / innerHeight) * .012 })
   }
-  const choc = (rgb, a = .5) => { wave = 0; flash = [...rgb, a] }
+  const choc = (rgb, a = .5) => { Peinture.eclat(rgb, a); wave = 0; flash = [...rgb, a] }
   const size = () => { cv.width = innerWidth * scale; cv.height = innerHeight * scale; px.width = innerWidth; px.height = innerHeight }
   const loop = () => {
     const t = now(), dt = Math.min(t - last, .1); last = t

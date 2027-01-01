@@ -169,7 +169,7 @@ const Figures = (() => {
   const ease = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x) }
   const loop = () => {
     const t = performance.now() / 1000, dt = t - last; last = t; requestAnimationFrame(loop)
-    const els = document.querySelectorAll(document.body.classList.contains('lance') ? '#jet .fig' : '#scene .fig')
+    const els = document.querySelectorAll(document.body.classList.contains('lance') ? '#jet .fig' : document.body.classList.contains('sansfig') ? '#scene .fig:not(.portrait)' : '#scene .fig')
     slow = els.length && dt > .034 ? slow + 1 : Math.max(0, slow - .5); if (slow > 45 && scale > .4) { scale *= .8; slow = 0; size() }
     gl.scissor(0, 0, cv.width, cv.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT)
     const now = Date.now()

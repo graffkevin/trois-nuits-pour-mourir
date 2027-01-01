@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Trois nuits pour mourir</title>
+<title>Même pas morts !</title>
 <style>
 @font-face {
   font-family: 'Alegreya';
@@ -212,10 +212,17 @@ kbd{display:inline-grid;place-items:center;min-width:3.4rem;height:3.4rem;border
 .t-puzzle .miroirs{height:36vh}.t-puzzle:has(.miroirs){padding-top:3rem}.t-puzzle:has(.miroirs) h1{margin-bottom:1rem}.t-puzzle:has(.miroirs) .sous{min-height:0;margin-top:1rem}.gagne .miroirs{height:32vh}.avecfig .gagne .intro{display:none}.gagne:has(.miroirs) .sous{margin-top:1rem}.t-lieux .endroit .voie{padding:1.1rem 1.5rem}.t-lieux .endroit .voies{margin-top:1.6rem}
 .grandecarte .plan{width:84rem;margin:auto}.grandecarte{align-self:start}
 
+#peinture{position:fixed;inset:0;overflow:hidden;pointer-events:none}#peinture>*,.toile>div{position:absolute;inset:0}.toile{opacity:0;transition:opacity 1.3s;animation:camera 40s ease-in-out infinite alternate}.toile.la{opacity:1}.toile>div{background-size:cover;background-position:center}
+@keyframes camera{from{transform:scale(1.03)}to{transform:scale(1.11) translate(-1%,-1%)}}
+#peinture .voile{opacity:0;transition:opacity 1s;background:linear-gradient(90deg,rgba(9,6,14,.78),rgba(9,6,14,.45) 45%,rgba(9,6,14,0) 75%),linear-gradient(0deg,rgba(9,6,14,.7),transparent 35%)}.peint #peinture .voile{opacity:1}
+body[data-t=puzzle] #peinture .voile,body[data-t=fight] #peinture .voile,body[data-t=heroes] #peinture .voile,body[data-t=carte] #peinture .voile{background:rgba(9,6,14,.6)}body[data-t=title] #peinture .voile,body[data-t=end] #peinture .voile{background:radial-gradient(rgba(9,6,14,.5),rgba(9,6,14,.15) 70%)}
+#peinture .eclat{opacity:0;mix-blend-mode:screen}.sansfig .portrait{visibility:hidden}.mj #peinture,.livret #peinture{display:none}
+@media(prefers-reduced-motion:reduce){.toile{animation:none}}
+
 </style>
 </head>
 <body>
-<canvas id="decor"></canvas><canvas id="figures"></canvas><canvas id="poussiere"></canvas>
+<canvas id="decor"></canvas><div id="peinture"><div class="voile"></div><div class="eclat"></div></div><canvas id="figures"></canvas><canvas id="poussiere"></canvas>
 <div id="scene"></div><div id="heros"></div><div id="jet"></div><div id="fx"></div>
 <nav id="aide"><button data-a="home">Accueil</button><button data-a="reset" data-sur="1">Nouvelle partie</button><button data-a="prev" aria-label="Précédent">←</button><button data-a="next" aria-label="Suite">→</button><button data-a="mj">Notes MJ (N)</button><button data-a="full">Plein écran (F)</button><button data-a="son">Son (M)</button><button data-a="lum">Lumière (L)</button><button data-a="save">Enregistrer (S)</button><button data-a="open">Charger (O)</button><button data-a="undo">Annuler (Z)</button></nav>
 <div id="mj"></div>
@@ -303,11 +310,11 @@ const ITEMS = {
 const ACTS = [
   { n: 'Première nuit', t: 'La gueule de bois', d: 'Altdorf, capitale de l’Empire' },
   { n: 'Deuxième nuit', t: 'Les trois saints', d: 'Un village de Bretonnie' },
-  { n: 'Troisième nuit', t: 'La reine sans nom', d: 'Khemri, terre des morts' },
+  { n: 'Troisième nuit', t: 'La reine sans nom', d: 'Beaucoup plus loin' },
 ]
 
 const SCENES = [
-  { id: 'titre', act: 0, type: 'title', bg: [1, 0], t: 'Trois nuits pour mourir', p: ['Une aventure dans le Monde de Warhammer'],
+  { id: 'titre', act: 0, type: 'title', bg: [1, 0], t: 'Même pas morts !', p: ['Une aventure dans le Monde de Warhammer'],
     notes: { min: 'Avant de commencer', but: 'Installer la table et l’ambiance.', faire: [
       'Baisse la lumière et mets le son : le jeu produit son ambiance tout seul.',
       'Explique la règle en une phrase : « Vous dites ce que vous faites. Si c’est risqué, vous lancez deux dés, vous ajoutez votre caractéristique, et on regarde. »',
@@ -703,7 +710,7 @@ const SCENES = [
   // ───────────── Troisième nuit : le désert, et la réponse
   { id: 'khemri', act: 2, type: 'text', bg: [1, 2], k: 'Beaucoup plus au sud', t: 'La troisième fois', rest: true, p: [
     'Il fait noir. Cette fois, c’est un sarcophage. Il est à votre taille. Votre visage est sculpté dessus.',
-    'Vous poussez le couvercle. Un désert, sous la lune, et des centaines de pyramides. Khemri, la capitale des rois morts.',
+    'Vous poussez le couvercle. Un désert, au soleil couchant, et des centaines de pyramides. Khemri, la capitale des rois morts.',
     'Dix mille squelettes se tiennent au garde-à-vous. Ils tournent la tête, tous en même temps.',
     'Au premier rang, entre deux lanciers, une chèvre mâche un drapeau. Tout au bout, il y a un trône.'],
     notes: { min: '7 min', but: 'La grande image, et la dernière soirée. Ce soir, ils vont tout comprendre.', faire: [
@@ -907,7 +914,7 @@ const SCENES = [
       'Si le cœur a été gardé, son porteur ne finit pas sa bière. Il n’a plus soif.'],
       coince: 'Termine toi-même par : « Et la chèvre ? » Laisse-les répondre.' } },
 
-  { id: 'fin3', act: 2, type: 'end', bg: [1, 0], k: 'Fin', t: 'Trois nuits pour mourir', p: ['Vous avez survécu.', 'Pour l’instant.'], rays: 0,
+  { id: 'fin3', act: 2, type: 'end', bg: [1, 0], k: 'Fin', t: 'Même pas morts !', p: ['Vous avez survécu.', 'Pour l’instant.'], rays: 0,
     notes: { min: '', but: 'Applaudis-les. Puis laisse-les t’applaudir.', faire: ['Demande si quelqu’un veut une suite. Nagash connaît peut-être un nom.'] } },
 ]
 
@@ -1641,7 +1648,7 @@ const Decor = (() => {
     addEventListener('resize', size); size(); requestAnimationFrame(loop)
     addEventListener('mousemove', e => { mx = (e.clientX / innerWidth - .5) * .02; my = (.5 - e.clientY / innerHeight) * .012 })
   }
-  const choc = (rgb, a = .5) => { wave = 0; flash = [...rgb, a] }
+  const choc = (rgb, a = .5) => { Peinture.eclat(rgb, a); wave = 0; flash = [...rgb, a] }
   const size = () => { cv.width = innerWidth * scale; cv.height = innerHeight * scale; px.width = innerWidth; px.height = innerHeight }
   const loop = () => {
     const t = now(), dt = Math.min(t - last, .1); last = t
@@ -1712,6 +1719,38 @@ const Son = (() => {
     tick: () => tone(620, 0, .09, .1, 'triangle'),
   }
   return { start, mood, play: n => fx[n]?.(), toggle: () => { on = !on; if (master) master.gain.setTargetAtTime(on ? .5 : 0, ac.currentTime, .1); return on } }
+})()
+
+// Illustrations facultatives : scène → [fichier de images/, réglages]. Absentes, les décors dessinés restent.
+// x, y : décalage en % ; z : zoom ; m : miroir ; l : luminosité ; seul : remplace aussi la figure en relief.
+const PEINTURES = {
+  titre: ['toits', { l: .85 }], monde: ['brume'], heros: ['taverne', { l: .45 }], morgue: ['couloir'], anselm: ['chapelle-morr', { l: .6 }],
+  ville: ['ruelle', { l: .7 }], auberge: ['taverne', { l: .75 }], souvenirs: ['taverne', { l: .4 }], echoppe: ['place', { l: .6 }], kessel: ['bibliotheque'],
+  squelettes: ['squelettes', { l: .6 }], coffre: ['bibliotheque', { l: .6 }], registre: ['bibliotheque'], incendie: ['incendie', { l: .7 }], fin1: ['brume', { l: .6 }],
+  reveil: ['cathedrale', { l: .8 }], chapelle: ['cathedrale', { l: .6 }], village: ['hameau', { l: .65 }], chevalier: ['chateau', { l: .5 }], yasmina: ['bivouac', { l: .6 }], bazar: ['bivouac', { l: .7 }],
+  cimetiere: ['goule', { l: .6, m: 1 }], dame: ['dame', { l: .6, m: 1, z: 1.3, x: 8, y: 14 }], crypte: ['couloir', { l: .6 }], scorpion: ['tombeau', { l: .55 }], coeur: ['sarcophage', { l: .8 }],
+  poursuite: ['corbillard', { l: .7, z: 1.5, x: 22, y: 20 }], fin2: ['champs', { l: .5 }],
+  khemri: ['khemri', { l: .68 }], settra: ['colosse', { l: .72, z: 1.3, x: 14, y: 8, seul: 1 }], verite: ['sphinx', { l: .5 }], reine: ['reine', { l: .68, m: 1, z: 1.3, x: 14, y: 12, seul: 1 }],
+  pyramide: ['bassin', { l: .7 }], couloir: ['salle', { l: .55 }], jarres: ['sarcophage', { l: .5 }], pesee: ['sphinx', { l: .5 }], momies: ['garde', { l: .6 }], derniere: ['portail', { l: .6 }], offre: ['portail', { l: .6 }],
+  rituel: ['rituel', { l: .6 }], boss: ['chaos', { l: .6 }], epilogue: ['taverne', { l: .75 }], fin3: ['khemri', { l: .5 }],
+}
+
+const Peinture = (() => {
+  let el, n = 0
+  const vu = {} // fichier → image chargée, ou false si elle manque
+  const charger = f => new Promise(r => { if (f in vu) return r(vu[f]); const i = new Image(); i.onload = () => r(vu[f] = i); i.onerror = () => r(vu[f] = false); i.src = `images/${f}.jpg` })
+  const vider = () => [...el.querySelectorAll('.toile')].forEach(t => { t.classList.remove('la'); setTimeout(() => t.remove(), 1400) })
+  const go = async id => {
+    const moi = ++n, [f, o = {}] = PEINTURES[id] || []
+    const ok = f && await charger(f); if (moi !== n) return
+    vider(); document.body.classList.toggle('peint', !!ok); document.body.classList.toggle('sansfig', !!(ok && o.seul)); if (!ok) return
+    const t = document.createElement('div'); t.className = 'toile'
+    t.innerHTML = `<div style="background-image:url(images/${f}.jpg);filter:brightness(${Math.min(1.15, (o.l ?? .85) * 1.3)});transform:translate(${o.x || 0}%,${o.y || 0}%) scale(${(o.m ? -1 : 1) * (o.z || 1)},${o.z || 1})"></div>`
+    el.prepend(t); t.offsetWidth; t.classList.add('la')
+  }
+  const eclat = ([r, g, b], a) => { const e = el?.querySelector('.eclat'); if (e && document.body.classList.contains('peint')) { e.style.background = `rgb(${r * 255},${g * 255},${b * 255})`; e.animate([{ opacity: a * .6 }, { opacity: 0 }], { duration: 650, easing: 'ease-out' }) } }
+  const init = e => { el = e; [...new Set(Object.values(PEINTURES).map(p => p[0]))].forEach((f, i) => setTimeout(() => charger(f), 1500 + i * 120)) }
+  return { init, go, eclat }
 })()
 
 // Créatures en 3D, sculptées par le calcul (aucun modèle à charger). Un programme par créature, compilé à la demande.
@@ -1885,7 +1924,7 @@ const Figures = (() => {
   const ease = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x) }
   const loop = () => {
     const t = performance.now() / 1000, dt = t - last; last = t; requestAnimationFrame(loop)
-    const els = document.querySelectorAll(document.body.classList.contains('lance') ? '#jet .fig' : '#scene .fig')
+    const els = document.querySelectorAll(document.body.classList.contains('lance') ? '#jet .fig' : document.body.classList.contains('sansfig') ? '#scene .fig:not(.portrait)' : '#scene .fig')
     slow = els.length && dt > .034 ? slow + 1 : Math.max(0, slow - .5); if (slow > 45 && scale > .4) { scale *= .8; slow = 0; size() }
     gl.scissor(0, 0, cv.width, cv.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT)
     const now = Date.now()
@@ -2143,15 +2182,15 @@ const save = () => {
     vocation: h.lot.voc ? vocation(h, h.lot.voc) : null, secret: SECRETS[h.lot.sec - 1] ?? null, objet: TRINKETS[h.lot.obj - 1] ?? null, lien: h.lot.lien ? lien(S.heroes.indexOf(h), h.lot.lien) : null }))
   resume.forEach((r, i) => { r.equipement = inv(S.heroes[i]).map(o => o.n) })
   const { log, ...partie } = S, d = new Date(), z = n => String(n).padStart(2, '0')
-  const data = { jeu: 'Trois nuits pour mourir', version: 1, date: d.toISOString(), session: ACTS[scene().act].n, scene: scene().t, heros: resume, couronnes: S.or, journal: log || [], partie: { ...partie, roll: null, pick: null } }
+  const data = { jeu: 'Même pas morts !', version: 1, date: d.toISOString(), session: ACTS[scene().act].n, scene: scene().t, heros: resume, couronnes: S.or, journal: log || [], partie: { ...partie, roll: null, pick: null } }
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }))
-  a.download = `trois-nuits_${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}_${z(d.getHours())}h${z(d.getMinutes())}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000)
+  a.download = `meme-pas-morts_${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}_${z(d.getHours())}h${z(d.getMinutes())}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000)
   toast('Partie enregistrée dans vos téléchargements')
 }
 const load = async file => {
   try { const d = JSON.parse(await file.text()), s = { ...d.partie, log: Array.isArray(d.journal) ? d.journal : [] }; if (!valid(s)) throw 0
     dispatch('load', [s]); toast('Partie rechargée')
-  } catch { toast('Ce fichier n’est pas une sauvegarde de Trois nuits pour mourir') }
+  } catch { toast('Ce fichier n’est pas une sauvegarde du jeu') }
 }
 let toastT; const toast = t => { const e = $('#toast'); e.textContent = t; e.classList.add('vu'); clearTimeout(toastT); toastT = setTimeout(() => e.classList.remove('vu'), 3500) }
 const SILENT = ['name', 'die', 'back', 'close']
@@ -2313,9 +2352,9 @@ const hud = () => S.heroes.map((h, i) => { const v = hp(h), f = scene().type ===
 function render() {
   if (MJ) return renderMJ()
   const sc = scene(), changed = lastScene !== S.i
-  if (changed) { Decor.go(sc.bg, lastScene < 0); Son.mood(sc.bg); if (lastScene >= 0) Son.play('page') }
+  if (changed) { Peinture.go(sc.id); Decor.go(sc.bg, lastScene < 0); Son.mood(sc.bg); if (lastScene >= 0) Son.play('page') }
   if (changed) ne = Date.now()
-  const st = $('#scene'); st.className = `t-${sc.type} ${changed ? 'entre' : ''} ${sc.fig ? 'avecfig' : ''}`; st.innerHTML = S.carte ? `<div class="large grandecarte">${head({ t: plan(sc.act).t }, 'Votre carte')}${carte(plan(sc.act))}</div>` : VIEW[sc.type](sc) + portrait(sc); lastScene = S.i
+  const st = $('#scene'); document.body.dataset.t = S.carte ? 'carte' : sc.type; st.className = `t-${sc.type} ${changed ? 'entre' : ''} ${sc.fig ? 'avecfig' : ''}`; st.innerHTML = S.carte ? `<div class="large grandecarte">${head({ t: plan(sc.act).t }, 'Votre carte')}${carte(plan(sc.act))}</div>` : VIEW[sc.type](sc) + portrait(sc); lastScene = S.i
   $('#jet').innerHTML = rollView(); document.body.classList.toggle('lance', !!S.roll)
   $('#heros').innerHTML = S.i > 2 && !['end'].includes(sc.type) ? hud() : ''
   Decor.dim(sc.type === 'title' ? 0 : sc.type === 'end' ? .35 : S.carte ? 1.3 : sc.bg[0] === 2 ? .35 : sc.type === 'text' ? .75 : 1)
@@ -2398,12 +2437,12 @@ addEventListener('message', e => {
 if (LIVRET) {
   const puis = (s, k, v) => { const t = (s.opts[k].puis || DIRE[s.id].suites?.[k])?.[v]; return t ? ` <i>Puis : ${esc(t)}</i>` : '' }
   document.body.className = 'livret'
-  $('#mj').innerHTML = `<h1>Trois nuits pour mourir</h1><p>Livret du maître de jeu. Contient toutes les solutions.</p><h2>La règle</h2><p>Deux dés + caractéristique, contre une difficulté de 7 (facile), 9 (difficile) ou 11 (héroïque). Manqué de 1 ou 2 : réussite, à un prix. Double 6 : exploit. Double 1 : catastrophe. Un point de Destin permet de relancer, ou de se relever à 6 Blessures.</p><h3>À tout moment, si…</h3>${cas(DIRE_PARTOUT)}${SCENES.map((s, i) => `<article>${!i || SCENES[i - 1].act !== s.act ? `<h2>${ACTS[s.act].n} : ${ACTS[s.act].t}</h2>` : ''}<h3>${esc(s.t)} <small>${s.notes.min}</small></h3>${oral(s)}${notes(s)}${s.type === 'fight' ? `<p>${s.foes.map(f => `${f.n} : ${f.hp} Blessures, défense ${f.def}, dégâts ${f.dmg}, ${f.atk} attaque${f.atk > 1 ? 's' : ''}`).join('. ')}.</p>` : ''}${(s.lieux || []).filter(l => !l.va && l.opts).map(l => `<h3>${esc(l.n)}</h3>${l.p.concat(l.q).map(t => phrase(t)).join('')}${cas(l.gens)}`).join('')}${s.opts ? '<h3>Selon le résultat</h3>' : ''}${(s.opts || []).map((o, k) => `<p><b>${esc(o.t)}</b>${o.s ? ` (${STATS[o.s]} ${o.d})` : ''} ${o.r ? `${o.r.map(esc).join(' ')}${puis(s, k, 'ok')}` : `<br>Réussite : ${esc(o.ok)}${puis(s, k, 'ok')}${o.prix ? `<br>À un prix : ${esc(o.prix)}${puis(s, k, 'prix')}` : ''}${o.ko ? `<br>Échec${o.dmg ? ` (−${o.dmg})` : ''} : ${esc(o.ko)}${puis(s, k, 'ko')}` : ''}`}</p>`).join('')}</article>`).join('')}`
+  $('#mj').innerHTML = `<h1>Même pas morts !</h1><p>Livret du maître de jeu. Contient toutes les solutions.</p><h2>La règle</h2><p>Deux dés + caractéristique, contre une difficulté de 7 (facile), 9 (difficile) ou 11 (héroïque). Manqué de 1 ou 2 : réussite, à un prix. Double 6 : exploit. Double 1 : catastrophe. Un point de Destin permet de relancer, ou de se relever à 6 Blessures.</p><h3>À tout moment, si…</h3>${cas(DIRE_PARTOUT)}${SCENES.map((s, i) => `<article>${!i || SCENES[i - 1].act !== s.act ? `<h2>${ACTS[s.act].n} : ${ACTS[s.act].t}</h2>` : ''}<h3>${esc(s.t)} <small>${s.notes.min}</small></h3>${oral(s)}${notes(s)}${s.type === 'fight' ? `<p>${s.foes.map(f => `${f.n} : ${f.hp} Blessures, défense ${f.def}, dégâts ${f.dmg}, ${f.atk} attaque${f.atk > 1 ? 's' : ''}`).join('. ')}.</p>` : ''}${(s.lieux || []).filter(l => !l.va && l.opts).map(l => `<h3>${esc(l.n)}</h3>${l.p.concat(l.q).map(t => phrase(t)).join('')}${cas(l.gens)}`).join('')}${s.opts ? '<h3>Selon le résultat</h3>' : ''}${(s.opts || []).map((o, k) => `<p><b>${esc(o.t)}</b>${o.s ? ` (${STATS[o.s]} ${o.d})` : ''} ${o.r ? `${o.r.map(esc).join(' ')}${puis(s, k, 'ok')}` : `<br>Réussite : ${esc(o.ok)}${puis(s, k, 'ok')}${o.prix ? `<br>À un prix : ${esc(o.prix)}${puis(s, k, 'prix')}` : ''}${o.ko ? `<br>Échec${o.dmg ? ` (−${o.dmg})` : ''} : ${esc(o.ko)}${puis(s, k, 'ko')}` : ''}`}</p>`).join('')}</article>`).join('')}`
 } else if (MJ) {
   document.body.className = 'mj'; document.title = 'Notes du MJ, ne pas projeter'
   $('#mj').className = 'seul'; $('#mj').innerHTML = '<p>En attente du spectacle. Ouvrez cette fenêtre depuis le jeu, avec la touche N.</p>'
   const hello = () => window.opener?.postMessage({ tn: 'hello' }, '*'); hello(); setInterval(() => { clock(); hello() }, 2000)
-} else { Decor.init($('#decor'), $('#poussiere')); Figures.init($('#figures')); if (S.i) S.roll = null; render() }
+} else { Peinture.init($('#peinture')); Decor.init($('#decor'), $('#poussiere')); Figures.init($('#figures')); if (S.i) S.roll = null; render() }
 
 let repos; const souris = () => { document.body.classList.add('souris'); document.body.classList.remove('fige'); clearTimeout(repos); repos = setTimeout(() => { document.body.classList.remove('souris'); if (!MJ && !LIVRET) document.body.classList.add('fige') }, 2500) }
 addEventListener('mousemove', souris); souris()
