@@ -22,7 +22,7 @@ const RECIT = {
     '« Vous… vous étiez morts. Tous les trois. Depuis ce matin. J’ai vérifié. » Il regarde son carnet. « J’ai vérifié deux fois. »',
     'Rouvrez les yeux.'],
   anselm: [
-    'C’est une cave voûtée. Trois dalles de pierre, les vôtres. Des draps pliés, des cierges, une petite table avec des outils qu’on préfère ne pas regarder. Dans un coin, un coffre fermé, avec vos affaires. Et une porte, au fond, avec de la neige dessous.',
+    'C’est une cave voûtée. Trois dalles de pierre, les vôtres. Des draps pliés, des cierges, une petite table avec des outils qu’on préfère ne pas regarder. Dans un coin, un coffre fermé, avec vos affaires. Et au fond, sous une voûte, une porte grande ouverte sur la ruelle.',
     'Le jeune homme s’appelle Anselm. Frère Anselm. Il est novice au temple de Morr, le dieu des morts. Il s’occupe des défunts, et d’habitude, c’est un travail calme.',
     'Il a reculé jusqu’au mur, et il brandit une petite cuillère en argent. Il semble croire que c’est une arme. « Je suis désolé, dit-il. Je ne sais pas si je dois vous saluer ou vous recoucher. »'],
   ville: [
@@ -39,8 +39,9 @@ const RECIT = {
   souvenirs: [
     'Greta pose trois chopes devant vous. La bière est tiède, elle est infecte, et vous connaissez ce goût. À la première gorgée, quelque chose remonte.',
     'Des images, dans le désordre. Une plume. Un escalier. Une chèvre. Chacun de vous en a gardé des morceaux, et aucun n’a les mêmes.',
-    'Le clavier est à vous. Chacun regarde ses souvenirs, tout seul. Les deux autres ferment les yeux, et sans tricher.'],
+    'Le clavier est à vous. Chacun regarde ses souvenirs, tout seul. Les deux autres ferment les yeux, sans tricher.'],
   echoppe: [
+    '(S’ils arrivent par la trappe des égouts, remplace le premier paragraphe par : « La trappe s’ouvre. Greta est déjà là, un balai à la main. Elle soupire, et elle vous montre les étagères. »)',
     'Greta regarde derrière elle, puis elle vous fait signe. Au fond de la réserve, elle pousse un énorme tonneau, d’une seule main. Derrière, il y a une pièce sans fenêtre.',
     'Du sol au plafond, des étagères. Des bottes, des gants, des bouteilles sans étiquette, une jambe de bois, un casque avec un trou devant et un autre derrière. Tout ce que ses clients ont oublié. Certains étaient pressés. Les autres étaient morts.',
     '« Vous cherchez des ennuis ? Alors équipez-vous. Et rapportez ma chèvre. »',
@@ -63,8 +64,8 @@ const RECIT = {
     'Le clavier est à vous.'],
   // Arrivés par la cave, sans passer par la porte
   'coffre:cave': [
-    'L’échelle débouche dans une cave. Il y a trois verres par terre, du sable, et des traces de pieds. Les vôtres. Au milieu, un petit sarcophage de pierre, pas plus grand qu’un berceau. Il est ouvert, et vide.',
-    'Vous montez l’escalier. Le salon est glacé. Le baron Kessel est assis dans son fauteuil, un verre à la main. Il ne se lève pas : il est entièrement en sable. Dans les vitrines, trois armures de bronze. Vous passez sur la pointe des pieds. Rien ne bouge.',
+    'L’échelle débouche dans une cave. Il y a trois lanternes éteintes par terre, du sable, et des traces de pieds. Les vôtres. Au milieu, un petit sarcophage de pierre, pas plus grand qu’un berceau. Il est ouvert, et vide.',
+    'Vous montez l’escalier. Le salon est glacé. Le baron Kessel est assis dans son fauteuil, un verre à la main. Il ne se lève pas : il est entièrement en sable. Dans les vitrines, des masques, des chats momifiés, et trois armures de bronze. Rien ne bouge. Pour l’instant.',
     'Au fond, son cabinet privé. Et sur le bureau, un coffre de pierre, gros comme un tonneau. Pas de serrure. Pas de poignée. Quatre sceaux à presser, six symboles, et une phrase gravée tout autour. Je vous la lis.',
     '« Le roi naît avec l’astre. Il grandit sous l’aile qui voit de haut. Il meurt de la bête sans pattes. Mais celui qui pousse le jour devant lui le ramène. »',
     'Le clavier est à vous.'],
@@ -73,12 +74,12 @@ const RECIT = {
     '(Donne le texte à un joueur, ou touche T pour l’afficher à l’écran.)',
     '« Lundi. Livré : un sarcophage, d’une taille ridicule. Il est froid. Monsieur V. veut qu’on l’ouvre. J’ai dit non. Il a souri. »',
     '« Mardi. Monsieur V. a trouvé trois volontaires au Griffon Borgne. Il dit qu’ils ne coûteront rien. Après. »',
-    '« Mercredi. C’est fait. Ils ont bu dans la coupe. Ils sont morts. Monsieur V. part pour la Bretonnie. Il m’a servi un verre, pour fêter ça. Il y a du sable au fond. »',
+    '« Mercredi. C’est fait. Ils ont bu le poison, dans la coupe. Ils sont morts. Monsieur V. part pour la Bretonnie. Il m’a servi un verre, pour fêter ça. Il y a du sable au fond. »',
     'La dernière ligne est presque illisible. L’écriture tremble. « Lui n’a pas bu. »'],
   incendie: [
     'Une odeur de lampe à huile. Vous levez la tête. Un homme se tient dans l’encadrement de la porte.',
     'Il est maigre, très poli, tout en noir, avec des gants et un petit sac de voyage. Il a l’air fatigué de quelqu’un qui a mal dormi et qui sait que c’est de votre faute.',
-    '« Morts ce matin, debout ce soir. Vous êtes épuisants. »',
+    '« Morts le matin, debout le soir. Vous êtes épuisants. »',
     'Il regarde la lampe dans sa main. Il regarde les rideaux. Et il ouvre les doigts.',
     '(Plus vite, plus fort.)',
     'Les rideaux prennent d’un coup ! La porte claque, la clé tourne ! Le feu court sur les tapis, les vitrines éclatent une par une, et au-dessus de vous, le plafond se met à pencher.'],
@@ -86,7 +87,7 @@ const RECIT = {
     '(Lentement.)',
     'Derrière vous, la maison Kessel s’effondre en étincelles. Les masques, les chats, le baron, tout y passe. Vous êtes dans la neige, noirs de suie. Vous toussez, vous avez mal partout, et vous êtes vivants.',
     'Au bout de la rue, quelqu’un court. C’est frère Anselm, écarlate, en sandales. Il tient trois étiquettes à la main. « Vous les aviez… oubliées. »',
-    'Il fait presque jour. Le premier rayon passe par-dessus les toits, et il vous touche le visage. C’est tiède. C’est agréable.',
+    'La nuit est passée sans prévenir. Il fait presque jour. Le premier rayon passe par-dessus les toits, et il vous touche le visage. C’est tiède. C’est agréable.',
     'Dans votre paume, le petit soleil a trois rayons. L’un des trois s’éteint.',
     'Vos genoux plient. Tous les trois, en même temps. La neige est douce. La dernière chose que vous entendez, c’est Anselm, très loin.',
     '« Oh non. Pas encore. »'],
@@ -102,8 +103,8 @@ const RECIT = {
     'Les autres restent assis. Ils ne sont pas payés pour ça. Combat !',
     'Deux dés pour toucher, un pour les dégâts. Vous lancez aussi vos esquives : moi, je ne lance rien.'],
   naufrage: [
-    'À l’avant, l’homme en noir referme son sac. Il vous regarde enfin, et il soupire.',
-    '« Morts ce matin, debout ce soir. Vous êtes épuisants. »',
+    'À l’avant, l’homme en noir referme son sac. Une étiquette y pend : « Bretonnie ». Il vous regarde, et il soupire.',
+    '« Morts le matin, debout le soir. Vous êtes épuisants. »',
     'Il lève sa canne. Il donne un petit coup sur le pont, un seul, comme on frappe à une porte. Et il s’effrite. Sa main, son bras, son sourire poli. Il ne reste qu’un tas de sable, et le vent s’en occupe.',
     '(Plus vite, plus fort.)',
     'Sous vos pieds, la coque s’ouvre ! L’eau monte, elle est noire, elle est à deux degrés ! Il n’y a personne à la barre, et la rive s’éloigne !'],
@@ -111,7 +112,7 @@ const RECIT = {
     '(Lentement.)',
     'La péniche s’enfonce sans un bruit, comme si elle s’excusait. Un dernier rameur vous fait au revoir de la main. Vous êtes sur la berge, trempés, vous claquez des dents, et vous êtes vivants.',
     'Une barque arrive, en zigzag. Frère Anselm rame très mal. Il a trois étiquettes entre les dents, alors il dit quelque chose comme : « Vous les aviez… oubliées. »',
-    'Il fait presque jour. Le premier rayon glisse sur l’eau, et il vous touche le visage. C’est tiède. C’est agréable.',
+    'La nuit est passée sans prévenir. Il fait presque jour. Le premier rayon glisse sur l’eau, et il vous touche le visage. C’est tiède. C’est agréable.',
     'Dans votre paume, le petit soleil a trois rayons. L’un des trois s’éteint.',
     'Vos genoux plient. Tous les trois, en même temps. La dernière chose que vous entendez, c’est Anselm, très loin.',
     '« Oh non. Pas encore. »'],
@@ -123,17 +124,17 @@ const RECIT = {
   miroir: [
     'Il s’accroupit. Il est si près que vous devriez sentir son haleine. Elle ne sent rien. Rien du tout.',
     'Il fouille dans son manteau. Quelque chose brille. C’est un petit miroir de poche. Il l’essuie avec sa manche, et il l’approche de vos lèvres. Un par un. Il attend la buée.',
-    'Vous retenez votre souffle. Lui, il a tout son temps.'],
+    'Le miroir descend. Lui, il a tout son temps.'],
   porteurs: [
-    'Les porteurs s’avancent. Ils sont trois, en longue robe, capuche baissée. D’un même geste, ils l’enlèvent. Ils sont très maigres. Ils sont même très, très maigres. Il n’y a que l’os.',
-    'Cinquante personnes se mettent à crier et courent vers la sortie. La vieille dame passe d’abord par le buffet. Le prêtre, lui, n’a pas levé les yeux de sa feuille. L’homme en noir a disparu, il ne reste qu’un peu de sable sur le tapis.',
+    'Les porteurs s’avancent. Ils sont trois, en longue robe, le visage caché sous une capuche. D’un même geste, ils rejettent la capuche en arrière. Ils sont très maigres. Ils sont même très, très maigres. Il n’y a que l’os.',
+    'Cinquante personnes se mettent à crier et courent vers la sortie. Une vieille dame passe d’abord par le buffet. Le prêtre, lui, n’a pas levé les yeux de sa feuille. L’homme en noir a disparu. Il reste un peu de sable sur le tapis, et un billet de voiture pour la Bretonnie.',
     'Combat !',
     'Deux dés pour toucher, un pour les dégâts. Vous lancez aussi vos esquives : moi, je ne lance rien.'],
   fin1c: [
     '(Lentement.)',
     'Le temple est vide. Des bancs renversés, des fleurs partout, et trois tas d’os. Au pupitre, le prêtre n’a jamais cessé de lire. « Ils étaient… comment dire… remuants. »',
     'La porte s’ouvre. Frère Anselm arrive en courant, trois étiquettes à la main. « Vous les aviez… oubliées. »',
-    'Il fait presque jour. Le premier rayon traverse les vitraux, et il vous touche le visage. C’est tiède. C’est agréable.',
+    'Son discours a duré toute la nuit. Il fait presque jour. Le premier rayon traverse les vitraux, et il vous touche le visage. C’est tiède. C’est agréable.',
     'Dans votre paume, le petit soleil a trois rayons. L’un des trois s’éteint.',
     'Vos genoux plient. Tous les trois, en même temps. Et vous retombez, bien rangés, dans vos cercueils. La dernière chose que vous entendez, c’est Anselm, très loin.',
     '« Oh non. Pas encore. »',
@@ -146,7 +147,7 @@ const RECIT = {
   payeur: [
     'Les derniers clients sortent. Greta est montée se coucher, le feu baisse. Il ne reste que vous trois, et une chaise vide à votre table.',
     'Elle n’est plus vide. Un homme maigre, tout en noir, s’y est assis. Vous ne l’avez pas entendu entrer. Il pose quatre bières, une devant chacun. Il a mis des dessous de verre.',
-    '« Morts ce matin, debout ce soir. Vous êtes épuisants. » Il dit ça presque gentiment.',
+    '« Morts le matin, debout le soir. Vous êtes épuisants. » Il dit ça presque gentiment.',
     'Il sort une montre, il la regarde, il la range. « Posez vos questions. Une chacun. Après, j’ai une voiture pour la Bretonnie. »'],
   fin1d: [
     '(Tout bas.)',
@@ -160,12 +161,12 @@ const RECIT = {
   // ── Les lieux de la ville
   'lieu:griffon': [
     'La salle s’est remise à parler, un peu plus bas qu’avant. On vous a laissé la table du coin, loin des autres. Quelqu’un y a gravé trois petites croix, avec vos noms. C’est tout frais.',
-    'Greta essuie le comptoir en vous surveillant. Le vieux Jurgen dort, la main sur sa chope. Dans la fumée, vous sentez les regards. On ne sait pas s’il faut trinquer avec vous ou appeler un prêtre.'],
+    'Greta essuie le comptoir en vous surveillant. Le vieux Jurgen fait semblant de dormir, la main sur sa chope. Dans la fumée, vous sentez les regards. On ne sait pas s’il faut trinquer avec vous ou appeler un prêtre.'],
   'lieu:boutique': [
     'Le tonneau se referme derrière vous, et il fait presque noir. Vous êtes dans un petit passage, entre la réserve et la cour.',
     'D’un côté, la salle, avec le bruit et la chaleur. De l’autre, une ruelle, avec la neige. Et sous vos pieds, une trappe. Elle sent très mauvais. Vous croyez entendre quelqu’un marcher, en dessous.'],
   'lieu:marches': [
-    'Plus vous montez, plus les rues sont propres, et plus elles sont vides. La maison Kessel est au bout. Grande, noire, trois étages, des volets fermés. Aucune fumée à la cheminée, alors qu’il gèle.',
+    'Plus vous montez, plus les rues sont propres, et plus elles sont vides. La maison Kessel est au bout. Grande, noire, trois étages, et tous les volets fermés, sauf un. Aucune fumée à la cheminée, alors qu’il gèle.',
     'Sur les marches, la neige n’est pas lisse. Il y a trois creux, côte à côte. Trois silhouettes. Les vôtres. C’est là qu’on vous a trouvés ce matin. Quelqu’un a posé une petite bougie à côté, et elle brûle encore.',
     'En face, un rideau bouge. Et un chien vous observe, assis, la tête penchée.'],
   'lieu:temple': [
@@ -192,7 +193,7 @@ const RECIT = {
     'Au loin, une lueur verte. Et des voix. Très rapides, très aiguës. Vous faites un pas, l’eau clapote. Elles se taisent, toutes en même temps.'],
   'lieu:apothicaire': [
     'Une boutique pas plus large qu’un couloir. Des bocaux jusqu’au plafond. Des racines, des poudres, des choses avec des pattes, et partout des petits panneaux : « Ne pas toucher ». Dans l’un des bocaux, un œil. Il vous suit du regard.',
-    'Derrière le comptoir, un petit homme pèse une poudre, avec une plume. Il lève la tête. Il vous reconnaît. La plume tombe.',
+    'Derrière le comptoir, un petit homme pèse une poudre, avec une plume. Il lève la tête. Il regarde vos yeux, vos lèvres, vos ongles. La plume tombe.',
     'Il devient très pâle. « Ah, dit-il. Il y a eu un problème avec le produit ? »'],
   'lieu:guet': [
     'Une grosse bâtisse carrée, avec des barreaux, même aux fenêtres des toilettes. Dedans, un poêle, des hallebardes, et une odeur de bouillon et de chaussettes.',
