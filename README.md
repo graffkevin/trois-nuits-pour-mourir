@@ -21,6 +21,8 @@ Projet amical non officiel, pour un usage privé. Textes et décors dessinés or
 
 **Illustrations** : captures officielles des jeux Warhammer, dans `images/` (`./images.sh` les retélécharge). Sans ce dossier, le jeu affiche ses propres décors. Pour changer une image, remplacer le fichier du même nom ; la liste par scène est dans `src/peintures.js`.
 
+**Musiques** : `sons/`, sept morceaux de Kevin MacLeod (incompetech.com, CC BY 4.0, crédits dans `sons/CREDITS.md`). Pour en changer, remplacer le fichier du même nom ; la liste par scène est au début de `Musique` dans `src/decor.js`.
+
 **Jouer sur un autre ordinateur** : cloner le dépôt, ou copier ensemble `trois-nuits-pour-mourir.html`, `images/` et `sons/`. Le fichier HTML seul marche, mais sans illustrations ni musique. La partie en cours est dans le navigateur : `S` l'enregistre dans un fichier, `O` la charge sur l'autre ordinateur.
 
 **L'écran montre, le MJ raconte** : les joueurs ne voient que l'image, le titre, les choix, la carte et les énigmes. Tout ce qui se raconte est dans la fenêtre du MJ. `T` affiche quand même le texte à l'écran.

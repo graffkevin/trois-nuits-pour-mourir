@@ -225,13 +225,13 @@ const SCENES = [
     notes: { min: '50 min', but: 'Ils vont où ils veulent. Chaque lieu ouvre des pistes vers d’autres lieux, et tout se recoupe. Il y a quatre fins possibles.', faire: [
       'Demande où ils vont et clique la piste. Tu peux aussi les envoyer n’importe où depuis ta carte.',
       'Chaque nouveau lieu fait avancer l’heure. À partir de onze heures (trois lieux visités), les quatre fins s’ouvrent. C’est eux qui choisissent laquelle, souvent sans le savoir.',
-      'Les fins : entrer chez Kessel (ou par la cave), monter sur la péniche, s’allonger dans les cercueils, rester boire. Les boutons « Lancer une fin », plus bas, marchent à tout moment.',
+      'Les fins : entrer chez Kessel (ou par la cave), monter sur la péniche, s’allonger dans les cercueils, rester boire. Les boutons « Lancer une fin », sous ta carte, marchent à tout moment.',
       'L’enquête : qui les a tués, et pourquoi ? Presque chaque lieu donne un bout de réponse. Personne en ville ne sait pourquoi ils sont revenus.',
       'LA VÉRITÉ, pour toi seul. Hier, dix heures du soir : l’homme en noir leur paie à boire au Griffon et leur fait signer un contrat. Minuit : ils volent la chèvre et partent en chantant. Deux heures : dans la cave de Kessel, ils sortent quelque chose d’un petit sarcophage, puis il leur sert à boire dans une coupe en or. Quatre heures : ils meurent, il les pose sur les marches. Il empoisonne aussi le baron. Au matin : le guet, puis la morgue. Ce soir : ils se relèvent.',
       'Ce qu’ils peuvent trouver ce soir, toujours à trois endroits au moins : c’était du poison (temple, apothicaire, journal). Un homme en noir a tout payé (Greta, guet, apothicaire, temple). Tout passe par la maison Kessel (Anselm, quais, apothicaire, guet). Il part en Bretonnie (dans chaque fin).',
       'Ce qu’ils ne trouveront pas : ce qu’il y avait dans le sarcophage, et qui les a relevés. C’est pour les deux autres soirées. S’ils demandent : « Bonne question. »',
       'L’homme en noir a fini son travail et prépare son départ. Il passe chez Kessel effacer ses traces, aux quais charger la caisse, au temple vérifier les corps, au Griffon boire un dernier verre. C’est pour ça qu’on peut le croiser à chaque fin.',
-      'Ils inventent un lieu ? Dis oui. « Ils vont ailleurs », plus bas, te donne quelqu’un et un problème.',
+      'Ils inventent un lieu ? Dis oui. « Ils vont ailleurs », sous ta carte, te donne quelqu’un et un problème.',
       'Compte une heure pour la fin, palmarès compris. S’il est tard, choisis la plus proche de là où ils sont.'],
       coince: 'Un homme en noir passe au bout de la rue. Il salue poliment, et tourne au coin. Il allait vers la fin la plus proche.' } },
 

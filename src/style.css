@@ -218,3 +218,11 @@ body:not(.peint) .avecfig .voie.idee{max-width:none}
 .t-approach .idee .qui{grid-template-columns:repeat(4,1fr)}.t-approach .idee .qui:has(>:nth-child(3):last-child){grid-template-columns:repeat(3,1fr)}
 .mj .voies{grid-template-columns:1fr!important}.mj .idee .qui{grid-template-columns:1fr 1fr!important}
 .t-lieux .endroit .voies,.t-lieux .rubrique{margin-top:1.2rem}
+
+/* Fenêtre du MJ : chaque colonne défile seule, la carte ne bouge pas */
+.mj{overflow:hidden;height:100%}.mj #mj:not(.seul){height:100vh;display:flex;flex-direction:column;box-sizing:border-box;padding-bottom:0}.mj header{flex:none;position:static}.mj header h1{font-size:30px}
+.onglets{flex:none;display:flex;gap:6px;align-items:center;border-bottom:1px solid var(--ligne);padding-top:8px}.onglets button{border-radius:6px 6px 0 0;border-bottom:0;background:none;opacity:.75}.onglets .sel{background:#3a2a1c;color:var(--or);opacity:1}.onglets span{margin-left:auto;font-size:15px}.onglets b{color:var(--or)}
+.mj main{flex:1;min-height:0;margin-top:0;align-items:stretch;gap:22px}.mj main.narration{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1.35fr)}.mj main.table{overflow:auto;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) 300px;align-items:start}
+.mj .narration>section{overflow-y:auto;min-height:0;padding:14px 8px 24px 0;scrollbar-width:thin}.mj .mcarte h3:first-child{margin-top:0}
+.livret #mj{height:auto;display:block}
+@media(max-width:1050px){.mj main.narration{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1.2fr) minmax(0,1fr)}.mj .mcarte{grid-column:2;grid-row:1/3}}

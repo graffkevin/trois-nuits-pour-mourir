@@ -277,6 +277,7 @@ const SILENT = ['name', 'die', 'back', 'close']
 function dispatch(name, args = [], src) {
   if (name === 'save') return save()
   if (name === 'open') return $('#fichier').click()
+  if (name === 'onglet') { onglet = +args[0]; return renderMJ() }
   if (name === 'notes') { leve = leve ? '' : scene().id; return renderMJ() }
   if (name === 'impro') { impro = null; return renderMJ() }
   if (MJ) { window.opener?.postMessage({ tn: 'act', name, args }, '*'); return }
@@ -461,7 +462,7 @@ const cas = l => `<dl class="mcas">${l.map(([q, t]) => `<dt>${esc(q)}</dt><dd>${
 // Le texte de l'écran est à sa place dans ce que dit le MJ ; le paragraphe affiché est surligné
 const personnages = l => l.gens?.length ? `<h3>Qui est là</h3>${cas(l.gens)}` : ''
 const oral = sc => { const ici = !LIVRET && sc.type === 'lieux' && sc.lieux[S.lieu]
-  if (ici) return `<h3>À dire</h3><div class="mecran"><small>Raconte</small>${ici.p.map(t => phrase(t)).join('')}</div>${ici.q.map(t => phrase(t)).join('')}${personnages(ici)}${ici.vers ? `<h3>Où mènent les pistes</h3>${cas(ici.vers.map(([id, t]) => { const x = sc.lieux.find(y => y.id === id); return [t, x.fin ? `${x.n}. ${x.d}` : x.n] }))}` : ''}`
+  if (ici) return `<h3>À dire</h3><div class="mecran"><small>Raconte</small>${ici.p.map(t => phrase(t)).join('')}</div>${ici.q.map(t => phrase(t)).join('')}${personnages(ici)}`
   const d = DIRE[sc.id], pas = ['text', 'end'].includes(sc.type)
   return `<h3>À dire</h3>${d.avant.map(t => phrase(t)).join('')}${sc.type !== 'title' && sc.p.length ? `<div class="mecran"><small>Raconte</small>${sc.p.map((t, i) => phrase(t, pas && !muet() && !LIVRET ? (i === S.step ? 'dit' : i > S.step ? 'apres' : '') : '')).join('')}${sc.q ? phrase(sc.q) : ''}</div>` : ''}${d.apres.map(t => phrase(t)).join('')}${d.si ? `<h3>Si…</h3>${cas(d.si)}` : ''}${VERS[sc.id] ? `<h3>Pour enchaîner</h3>${phrase(VERS[sc.id])}` : ''}` }
 const notes = sc => { const n = sc.notes
@@ -481,18 +482,27 @@ const carteMJ = sc => { const h = plan(sc.act); if (!h) return ''; if (impro?.ac
 let leve = ''
 const auClavier = sc => sc.type === 'puzzle' && sc.kind !== 'riddle' && !pz(sc.id).ok && !S.roll
 const rideau = sc => auClavier(sc) && leve !== sc.id
+// Deux onglets : la narration, avec la carte fixe à droite ; la table (héros, notes, réglages)
+let onglet = 0, pageMJ = ''
 function renderMJ() {
+  const page = scene().id + S.lieu + onglet, haut = page === pageMJ ? {} : { narr: 0, jeu: 0, table: 0 }; pageMJ = page
+  const pos = [...document.querySelectorAll('#mj [data-col]')].map(e => [e.dataset.col, e.scrollTop])
+  dessineMJ()
+  pos.forEach(([c, y]) => { const e = document.querySelector(`#mj [data-col="${c}"]`); if (e) e.scrollTop = haut[c] ?? y })
+}
+function dessineMJ() {
   const sc = scene(), now = maintenant(), nx = sc.type === 'lieux' ? (S.lieu != null ? sc : null) : sc.retour ? SCENES[idx(sc.retour)] : SCENES[suivante(sc)], ed = document.activeElement?.dataset?.n; if (ed != null && ed !== '') return
   if (rideau(sc)) { $('#mj').innerHTML = `<div class="rideau"><h1>${esc(sc.t)}</h1><p>Le clavier est aux joueurs, tes notes sont cachées.</p>${btn('notes', 'Voir mes notes et la solution', 'fort')}</div>`; return }
   $('#mj').innerHTML = `<header><div><small>${ACTS[sc.act].n}, scène ${S.i + 1} sur ${SCENES.length}</small><h1>${esc(sc.lieux?.[S.lieu]?.n || sc.t)}</h1></div><div class="mnav">${S.i ? btn('home', 'Accueil') : ''}<time></time><span>${esc(sc.notes.min)}</span>${btn('undo', 'Annuler')}${btn('prev', '←')}${btn('next', S.lieu != null || sc.retour && S.step >= steps(sc) - 1 ? 'Choisir un autre lieu' : nx || S.step < steps(sc) - 1 || sc.type === 'lieux' ? 'Suite →' : 'Fin', 'fort')}</div></header>
-  <main><section class="mnotes">${now.length ? `<div class="mnow"><small>Maintenant</small>${now.map(([q, t]) => `<p><b>${esc(q)}</b>${esc(t)}</p>`).join('')}</div>` : ''}${oral(sc)}${sc.type === 'fight' && REPLIQUES[sc.id] ? `<h3>Répliques à jouer</h3>${REPLIQUES[sc.id].map(([i, t], k) => `<p class="mlire ${(fight().round - 1) % REPLIQUES[sc.id].length === k ? 'dit' : ''}"><b>${esc(sc.foes[i].n)}.</b> ${esc(t)}</p>`).join('')}` : ''}${notes(sc)}<h3>À tout moment, si…</h3>${cas(DIRE_PARTOUT)}${nx ? `<p class="mnext">Ensuite : <b>${esc(nx.t)}</b></p>` : ''}</section>
-  <section class="mjeu">${S.roll ? rollView() : ['text', 'end', 'title'].includes(sc.type) || (sc.type === 'lieux' && S.lieu == null) ? '' : `<div class="miroir-mj">${VIEW[sc.type](sc)}</div>`}
+  <nav class="onglets">${['Narration et carte', 'Héros, notes et réglages'].map((t, i) => btn('onglet:' + i, t, i === onglet ? 'sel' : '')).join('')}<span>${S.heroes.map(h => `${esc(nom(h))} <b>${hp(h)}/${maxHp(h)}</b>`).join(' · ')} · <b>${S.or}</b> couronnes</span></nav>
+  ${onglet ? '' : `<main class="narration"><section class="mnotes" data-col="narr">${now.length ? `<div class="mnow"><small>Maintenant</small>${now.map(([q, t]) => `<p><b>${esc(q)}</b>${esc(t)}</p>`).join('')}</div>` : ''}${oral(sc)}${sc.type === 'fight' && REPLIQUES[sc.id] ? `<h3>Répliques à jouer</h3>${REPLIQUES[sc.id].map(([i, t], k) => `<p class="mlire ${(fight().round - 1) % REPLIQUES[sc.id].length === k ? 'dit' : ''}"><b>${esc(sc.foes[i].n)}.</b> ${esc(t)}</p>`).join('')}` : ''}${nx ? `<p class="mnext">Ensuite : <b>${esc(nx.t)}</b></p>` : ''}</section>
+  <section class="mjeu" data-col="jeu">${S.roll ? rollView() : ['text', 'end', 'title'].includes(sc.type) || (sc.type === 'lieux' && S.lieu == null) ? '' : `<div class="miroir-mj">${VIEW[sc.type](sc)}</div>`}
   ${sc.type === 'puzzle' && !pz(sc.id).ok ? `<div class="moutils">${sc.kind === 'riddle' ? '' : btn('notes', 'Cacher mes notes')}${btn('hint', `Indice (${pz(sc.id).hints}/${sc.hints.length})`)}${btn('solve', 'Résoudre', 'fort')}</div>` : ''}${sc.type === 'fight' && !fight().done ? `<div class="moutils">${btn('win', 'Terminer le combat')}</div>` : ''}
-  ${carteMJ(sc)}</section><aside><h3>Bourse commune</h3><div class="mh">${btn('or:-5', '−5')}<b>${S.or} couronnes</b>${btn('or:5', '+5')}</div><h3>Héros</h3>${S.heroes.map((h, i) => `<div class="mh"><strong>${esc(nom(h))}</strong> <small>${species(h).n}, ${career(h).n}</small><div>${btn(`hp:${i}:-1`, '−')}<b>${hp(h)}/${maxHp(h)}</b>${btn(`hp:${i}:1`, '+')} <span>Destin</span>${btn(`fp:${i}:-1`, '−')}<b>${fate(h)}</b>${btn(`fp:${i}:1`, '+')}</div><p>${Object.keys(STATS).map(k => `${STATS[k]} ${stat(h, k)}`).join(', ')}</p>${h.lot.voc ? `<p><b>Vocation.</b> ${vocation(h, h.lot.voc)}</p>` : ''}${h.lot.sec ? `<p><b>Secret.</b> ${SECRETS[h.lot.sec - 1]}</p>` : ''}${h.lot.obj ? `<p><b>Objet.</b> ${TRINKETS[h.lot.obj - 1]}</p>` : ''}${(h.inv || []).map((k, n) => `<p class="mobj"><b>${ITEMS[k].n}.</b> ${ITEMS[k].d} ${ITEMS[k].use ? btn(`use:${i}:${n}`, 'Utiliser') : ''}${btn(`donne:${i}:${n}`, 'Donner')}</p>`).join('')}${h.lot.lien ? `<p><b>Lien.</b> ${esc(lien(i, h.lot.lien))}</p>` : ''}</div>`).join('')}
+  </section><section class="mcarte" data-col="carte">${carteMJ(sc)}</section></main>`}${onglet ? `<main class="table" data-col="table"><section class="mnotes">${notes(sc)}</section><section class="mnotes"><h3>À tout moment, si…</h3>${cas(DIRE_PARTOUT)}</section><aside><h3>Bourse commune</h3><div class="mh">${btn('or:-5', '−5')}<b>${S.or} couronnes</b>${btn('or:5', '+5')}</div><h3>Héros</h3>${S.heroes.map((h, i) => `<div class="mh"><strong>${esc(nom(h))}</strong> <small>${species(h).n}, ${career(h).n}</small><div>${btn(`hp:${i}:-1`, '−')}<b>${hp(h)}/${maxHp(h)}</b>${btn(`hp:${i}:1`, '+')} <span>Destin</span>${btn(`fp:${i}:-1`, '−')}<b>${fate(h)}</b>${btn(`fp:${i}:1`, '+')}</div><p>${Object.keys(STATS).map(k => `${STATS[k]} ${stat(h, k)}`).join(', ')}</p>${h.lot.voc ? `<p><b>Vocation.</b> ${vocation(h, h.lot.voc)}</p>` : ''}${h.lot.sec ? `<p><b>Secret.</b> ${SECRETS[h.lot.sec - 1]}</p>` : ''}${h.lot.obj ? `<p><b>Objet.</b> ${TRINKETS[h.lot.obj - 1]}</p>` : ''}${(h.inv || []).map((k, n) => `<p class="mobj"><b>${ITEMS[k].n}.</b> ${ITEMS[k].d} ${ITEMS[k].use ? btn(`use:${i}:${n}`, 'Utiliser') : ''}${btn(`donne:${i}:${n}`, 'Donner')}</p>`).join('')}${h.lot.lien ? `<p><b>Lien.</b> ${esc(lien(i, h.lot.lien))}</p>` : ''}</div>`).join('')}
   <h3>Jet libre</h3><div class="mlibre"><select data-f="h">${S.heroes.map((h, i) => `<option value="${i}" ${free.h == i ? 'selected' : ''}>${esc(nom(h))}</option>`).join('')}</select><select data-f="s">${Object.entries(STATS).map(([k, n]) => `<option value="${k}" ${free.s === k ? 'selected' : ''}>${n}</option>`).join('')}</select><select data-f="d">${[[7, 'Facile, 7'], [9, 'Difficile, 9'], [11, 'Héroïque, 11']].map(([v, n]) => `<option value="${v}" ${free.d == v ? 'selected' : ''}>${n}</option>`).join('')}</select>${btn(`free:${free.h}:${free.s}:${free.d}`, 'Lancer', 'fort')}</div>
   <h3>Aller à</h3><select id="saut">${SCENES.map((s, i) => `<option value="${i}" ${i === S.i ? 'selected' : ''}>${ACTS[s.act].n.split(' ')[0]} : ${esc(s.t)}</option>`).join('')}</select>
   <h3>Sauvegarde</h3><p>${btn('save', 'Enregistrer (S)')} ${btn('open', 'Charger (O)')}</p>
-  <p>${btn('reset', 'Nouvelle partie', '', 'data-sur="1"')}</p></aside></main>`
+  <p>${btn('reset', 'Nouvelle partie', '', 'data-sur="1"')}</p></aside></main>` : ''}`
   clock()
 }
 const clock = () => { const t = $('#mj time'); if (t) { const m = Math.floor((Date.now() - t0) / 60000); t.textContent = `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, '0')}` } }

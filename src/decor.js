@@ -265,9 +265,10 @@ const MUSIQUES = {
   aube: ['fin1', 'fin1b', 'fin1c', 'fin1d', 'fin2', 'fin3', 'coeur'],
 }
 const Musique = (() => {
-  const FORT = .35, pistes = {}
+  // Volumes égalisés : les enregistrements n'ont pas tous le même niveau
+  const FORT = { mystere: .8, taverne: .22, temple: .42, egouts: .68, combat: .28, fuite: .55, aube: .45 }, pistes = {}
   let voulu = null, actif = false, muette = false
-  const fondu = setInterval(() => Object.entries(pistes).forEach(([k, a]) => { const but = actif && !muette && k === voulu ? FORT : 0
+  const fondu = setInterval(() => Object.entries(pistes).forEach(([k, a]) => { const but = actif && !muette && k === voulu ? FORT[k] : 0
     a.volume = Math.max(0, Math.min(1, a.volume + Math.sign(but - a.volume) * Math.min(.012, Math.abs(but - a.volume)))); if (!a.volume && !but && !a.paused) a.pause() }), 50)
   const jouer = () => { if (!actif || !voulu) return; const a = pistes[voulu] ||= Object.assign(new Audio(`sons/${voulu}.mp3`), { loop: true, volume: 0, onplaying: () => Son.sansBourdon() }); if (!muette && a.paused) a.play().catch(() => {}) }
   return {

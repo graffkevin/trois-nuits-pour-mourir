@@ -386,7 +386,7 @@ const maintenant = () => {
   if (sc.type === 'lieux' && S.flash) dit('Fermé, lis', S.flash)
   if (sc.type === 'lieux' && S.lieu != null) { const ici = res.filter(x => sc.opts[x.k].l === S.lieu), x = ici[ici.length - 1]
     if (x) { if (sc.opts[x.k].auto) { dit('Raconte', x.txt); dit('Puis', suite(x.k, 'ok')) } dit('Relance', 'Vous restez encore un peu ici, ou vous allez ailleurs ?') }
-    const l = sc.lieux[S.lieu]; if (l.vers) dit('Les pistes', `${l.vers.map(v => v[1]).join('. ')}. Vous suivez quoi ?`) }
+  }
   if (sc.type === 'lieux' && S.lieu == null && Object.keys(S.res).some(k => sc.lieux.some(l => k === 'vu' + l.id || k === 'vu' + l.va))) dit('De retour', 'Vous revoilà dehors. Où allez-vous, maintenant ?')
   if (sc.type === 'approach' && der) {
     if (sc.opts[der.k].auto) { dit('Raconte', der.txt); dit('Puis', suite(der.k, 'ok')) }
